@@ -1,7 +1,18 @@
 # Estado y decisiones — 2026-11-25
 
 ## Estado
-No existe todavía el proyecto Android ni el repo Git. Próximo: **Paso 1**.
+**Paso 1 terminado** (modelo, `calendario.json` mock, DataStore, desbloqueo 00:00, Modo Tester). Próximo: **Paso 2**.
+- Debug abre en el Modo Tester; release muestra "Falta poco" hasta el Paso 2.
+- El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`); no hay forma de que la app real use datos del Tester. Si el Paso 2 lo necesita, se agrega un interruptor.
+- Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
+
+## Reglas implementadas (Paso 1)
+- Una puerta abierta sigue abierta aunque después se atrase el reloj.
+- El código solo se valida con la puerta abierta; uno incorrecto no cambia nada. Abrir, validar y canjear no pisan fechas previas.
+- El vale se canjea sin código y puede volver a `Disponible`.
+- Progreso ilegible: se guarda una copia `*.corrupt-*.bak` junto al archivo y se arranca de cero.
+- Contenido inválido: la pantalla muestra el motivo en vez de cerrarse.
+- Dibujos y stickers del mock son rutas de assets todavía inexistentes.
 Contexto: `../paso_a_paso_y_prompts_para_claude_code.md` y `../ideas_y_prompt_de_easter_eggs.md`
 (otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
 
