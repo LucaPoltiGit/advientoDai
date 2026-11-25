@@ -18,6 +18,11 @@ class ClockDoorAccess(
         }
     }.distinctUntilChanged()
 
+    override suspend fun timeUntilUnlock(day: Int): Duration? {
+        val unlockAt = policy.dateOf(day).atStartOfDay(clock.zone()).toInstant()
+        return Duration.between(clock.now(), unlockAt).takeIf { !it.isNegative && !it.isZero }
+    }
+
     /** Apunta a la medianoche, con un tope para notar cambios manuales de hora o de zona. */
     private fun millisUntilNextCheck(): Long {
         val midnight = clock.today().plusDays(1).atStartOfDay(clock.zone()).toInstant()

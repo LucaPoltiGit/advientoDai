@@ -1,13 +1,18 @@
 package com.adviento.calendario
 
+import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.model.AdventProgress
+import com.adviento.calendario.model.AppSettings
 import com.adviento.calendario.model.TesterSettings
+import com.adviento.calendario.sound.SoundEffect
+import com.adviento.calendario.sound.SoundEffects
 import java.io.IOException
+import java.time.Duration
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -29,10 +34,28 @@ class FakeTesterSettingsRepository : TesterSettingsRepository {
     override suspend fun update(transform: (TesterSettings) -> TesterSettings) = settings.update(transform)
 }
 
+class FakeAppSettingsRepository : AppSettingsRepository {
+    override val settings = MutableStateFlow(AppSettings())
+
+    override suspend fun update(transform: (AppSettings) -> AppSettings) = settings.update(transform)
+}
+
 class FakeDoorAccess(vararg days: Int) : DoorAccess {
     override val unlockedDays = MutableStateFlow(days.toSet())
+    var waits: Map<Int, Duration> = emptyMap()
+
+    override suspend fun timeUntilUnlock(day: Int): Duration? =
+        if (day in unlockedDays.value) null else waits[day] ?: Duration.ofDays(1)
 }
 
 class FakeContentRepository(var result: ContentResult = ContentResult.Ready(testCalendar())) : ContentRepository {
     override suspend fun load(): ContentResult = result
+}
+
+class FakeSoundEffects : SoundEffects {
+    val played = mutableListOf<SoundEffect>()
+
+    override fun play(effect: SoundEffect) {
+        played += effect
+    }
 }
