@@ -1,0 +1,517 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "code": "ESTRELLA01",
+      "drawing": {
+        "asset": "drawings/dia_01.webp",
+        "title": "Estrella"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_01_1.webp",
+          "description": "Sticker de estrella"
+        }
+      ],
+      "voucher": {
+        "title": "Un desayuno en la cama",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Hoy empieza la cuenta regresiva.",
+      "hint": "Buscá donde guardamos las tazas.",
+      "gift": {
+        "description": "Una taza"
+      }
+    },
+    {
+      "day": 2,
+      "code": "MATE02",
+      "drawing": {
+        "asset": "drawings/dia_02.webp",
+        "title": "Mate"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_02_1.webp",
+          "description": "Sticker de mate"
+        }
+      ],
+      "voucher": {
+        "title": "Una ronda de mates sin apuro",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Lo bueno se comparte calentito.",
+      "hint": "Está cerca de la yerba."
+    },
+    {
+      "day": 3,
+      "code": "NUBE03",
+      "drawing": {
+        "asset": "drawings/dia_03.webp",
+        "title": "Nube"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_03_1.webp",
+          "description": "Sticker de nube"
+        }
+      ],
+      "voucher": {
+        "title": "Una siesta sin despertador",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "También se celebra descansando.",
+      "hint": "Mirá debajo de una almohada."
+    },
+    {
+      "day": 4,
+      "code": "COMETA04",
+      "drawing": {
+        "asset": "drawings/dia_04.webp",
+        "title": "Cometa"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_04_1.webp",
+          "description": "Sticker de cometa"
+        }
+      ],
+      "voucher": {
+        "title": "Elegís la película de hoy",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Que la noche traiga una buena historia.",
+      "hint": "Revisá junto al control remoto."
+    },
+    {
+      "day": 5,
+      "code": "FARO05",
+      "drawing": {
+        "asset": "drawings/dia_05.webp",
+        "title": "Faro"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_05_1.webp",
+          "description": "Sticker de faro"
+        }
+      ],
+      "voucher": {
+        "title": "Una salida sorpresa",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Siempre hay una luz que guía.",
+      "hint": "Se esconde al lado de una lámpara."
+    },
+    {
+      "day": 6,
+      "code": "GATO06",
+      "drawing": {
+        "asset": "drawings/dia_06.webp",
+        "title": "Gato"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_06_1.webp",
+          "description": "Sticker de gato"
+        },
+        {
+          "asset": "stickers/dia_06_2.webp",
+          "description": "Otro sticker de gato"
+        }
+      ],
+      "voucher": {
+        "title": "Veinte minutos de mimos",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Un día ideal para hacerse ovillo.",
+      "hint": "Buscá en el rincón más cómodo.",
+      "gift": {
+        "description": "Un par de medias"
+      }
+    },
+    {
+      "day": 7,
+      "code": "LUNA07",
+      "drawing": {
+        "asset": "drawings/dia_07.webp",
+        "title": "Luna"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_07_1.webp",
+          "description": "Sticker de luna"
+        }
+      ],
+      "voucher": {
+        "title": "Una caminata nocturna",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "La luna también cuenta los días.",
+      "hint": "Está cerca de una ventana."
+    },
+    {
+      "day": 8,
+      "code": "PINO08",
+      "drawing": {
+        "asset": "drawings/dia_08.webp",
+        "title": "Pino"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_08_1.webp",
+          "description": "Sticker de pino"
+        }
+      ],
+      "voucher": {
+        "title": "Armamos el arbolito con música",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Hoy la casa se pone de fiesta.",
+      "hint": "Mirá entre las ramas."
+    },
+    {
+      "day": 9,
+      "code": "LIMONADA09",
+      "drawing": {
+        "asset": "drawings/dia_09.webp",
+        "title": "Limonada"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_09_1.webp",
+          "description": "Sticker de limonada"
+        }
+      ],
+      "voucher": {
+        "title": "Una bebida fresca a pedido",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Diciembre pide hielo y sombra.",
+      "hint": "Buscá donde hace más frío."
+    },
+    {
+      "day": 10,
+      "code": "BARCO10",
+      "drawing": {
+        "asset": "drawings/dia_10.webp",
+        "title": "Barco"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_10_1.webp",
+          "description": "Sticker de barco"
+        }
+      ],
+      "voucher": {
+        "title": "Un paseo cerca del agua",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "A buen viento, buena compañía.",
+      "hint": "Está donde corre el agua."
+    },
+    {
+      "day": 11,
+      "code": "LIBRO11",
+      "drawing": {
+        "asset": "drawings/dia_11.webp",
+        "title": "Libro"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_11_1.webp",
+          "description": "Sticker de libro"
+        }
+      ],
+      "voucher": {
+        "title": "Una hora de lectura compartida",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Cada página esconde otra.",
+      "hint": "Se hace pasar por señalador."
+    },
+    {
+      "day": 12,
+      "code": "CAMPANA12",
+      "drawing": {
+        "asset": "drawings/dia_12.webp",
+        "title": "Campana"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_12_1.webp",
+          "description": "Sticker de campana"
+        },
+        {
+          "asset": "stickers/dia_12_2.webp",
+          "description": "Otro sticker de campana"
+        }
+      ],
+      "voucher": {
+        "title": "Mitad de camino: postre doble",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Ya vamos por la mitad.",
+      "hint": "Buscá cerca de la puerta.",
+      "gift": {
+        "description": "Una caja de chocolates"
+      },
+      "easterEggRef": "ejemplo_12"
+    },
+    {
+      "day": 13,
+      "code": "HOJA13",
+      "drawing": {
+        "asset": "drawings/dia_13.webp",
+        "title": "Hoja"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_13_1.webp",
+          "description": "Sticker de hoja"
+        }
+      ],
+      "voucher": {
+        "title": "Una planta nueva para casa",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Todo crece a su tiempo.",
+      "hint": "Está debajo de una maceta."
+    },
+    {
+      "day": 14,
+      "code": "GUITARRA14",
+      "drawing": {
+        "asset": "drawings/dia_14.webp",
+        "title": "Guitarra"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_14_1.webp",
+          "description": "Sticker de guitarra"
+        }
+      ],
+      "voucher": {
+        "title": "Armamos una lista de canciones",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Hoy suena nuestra canción.",
+      "hint": "Seguí la música."
+    },
+    {
+      "day": 15,
+      "code": "PAN15",
+      "drawing": {
+        "asset": "drawings/dia_15.webp",
+        "title": "Pan"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_15_1.webp",
+          "description": "Sticker de pan"
+        }
+      ],
+      "voucher": {
+        "title": "Cocinamos algo juntos",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "La cocina también es un abrazo.",
+      "hint": "Mirá junto al horno."
+    },
+    {
+      "day": 16,
+      "code": "BICICLETA16",
+      "drawing": {
+        "asset": "drawings/dia_16.webp",
+        "title": "Bicicleta"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_16_1.webp",
+          "description": "Sticker de bicicleta"
+        }
+      ],
+      "voucher": {
+        "title": "Una vuelta en bici",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Paso a paso, o pedal a pedal.",
+      "hint": "Buscá algo con ruedas."
+    },
+    {
+      "day": 17,
+      "code": "CARACOL17",
+      "drawing": {
+        "asset": "drawings/dia_17.webp",
+        "title": "Caracol"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_17_1.webp",
+          "description": "Sticker de caracol"
+        }
+      ],
+      "voucher": {
+        "title": "Una tarde sin celular",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Sin apuro también se llega.",
+      "hint": "Está muy cerca del piso."
+    },
+    {
+      "day": 18,
+      "code": "HELADO18",
+      "drawing": {
+        "asset": "drawings/dia_18.webp",
+        "title": "Helado"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_18_1.webp",
+          "description": "Sticker de helado"
+        },
+        {
+          "asset": "stickers/dia_18_2.webp",
+          "description": "Otro sticker de helado"
+        }
+      ],
+      "voucher": {
+        "title": "Un cuarto de helado a elección",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Dos gustos son mejor que uno.",
+      "hint": "Revisá el cajón de las cucharas.",
+      "gift": {
+        "description": "Un juego de mesa"
+      }
+    },
+    {
+      "day": 19,
+      "code": "MAPA19",
+      "drawing": {
+        "asset": "drawings/dia_19.webp",
+        "title": "Mapa"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_19_1.webp",
+          "description": "Sticker de mapa"
+        }
+      ],
+      "voucher": {
+        "title": "Planeamos una escapada",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "El próximo viaje empieza acá.",
+      "hint": "Buscá en una mochila."
+    },
+    {
+      "day": 20,
+      "code": "RELOJ20",
+      "drawing": {
+        "asset": "drawings/dia_20.webp",
+        "title": "Reloj"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_20_1.webp",
+          "description": "Sticker de reloj"
+        }
+      ],
+      "voucher": {
+        "title": "Una hora extra de sobremesa",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Falta cada vez menos.",
+      "hint": "Mirá detrás de la hora."
+    },
+    {
+      "day": 21,
+      "code": "SOL21",
+      "drawing": {
+        "asset": "drawings/dia_21.webp",
+        "title": "Sol"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_21_1.webp",
+          "description": "Sticker de sol"
+        }
+      ],
+      "voucher": {
+        "title": "Un picnic de verano",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Llegó la estación de los días largos.",
+      "hint": "Está donde da el sol."
+    },
+    {
+      "day": 22,
+      "code": "FAROL22",
+      "drawing": {
+        "asset": "drawings/dia_22.webp",
+        "title": "Farol"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_22_1.webp",
+          "description": "Sticker de farol"
+        }
+      ],
+      "voucher": {
+        "title": "Una cena con velas",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Hasta una luz chiquita se nota.",
+      "hint": "Buscá entre las velas."
+    },
+    {
+      "day": 23,
+      "code": "MOÑO23",
+      "drawing": {
+        "asset": "drawings/dia_23.webp",
+        "title": "Moño"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_23_1.webp",
+          "description": "Sticker de moño"
+        }
+      ],
+      "voucher": {
+        "title": "Envolvemos los regalos juntos",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Casi todo está listo.",
+      "hint": "Está con el papel de regalo."
+    },
+    {
+      "day": 24,
+      "code": "NOCHEBUENA24",
+      "drawing": {
+        "asset": "drawings/dia_24.webp",
+        "title": "Nochebuena"
+      },
+      "stickers": [
+        {
+          "asset": "stickers/dia_24_1.webp",
+          "description": "Sticker de nochebuena"
+        },
+        {
+          "asset": "stickers/dia_24_2.webp",
+          "description": "Otro sticker de nochebuena"
+        }
+      ],
+      "voucher": {
+        "title": "Un deseo a elección",
+        "description": "Vale de ejemplo: canjealo cuando quieras."
+      },
+      "phrase": "Gracias por abrir cada puerta.",
+      "hint": "Volvé a donde empezó todo.",
+      "gift": {
+        "description": "El regalo final"
+      },
+      "easterEggRef": "ejemplo_24"
+    }
+  ]
+}
