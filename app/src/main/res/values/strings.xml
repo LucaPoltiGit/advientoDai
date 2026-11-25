@@ -1,4 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Calendario de Adviento</string>
+
+    <string name="coming_soon_title">Falta poco</string>
+    <string name="coming_soon_body">Las puertas del calendario todavía se están preparando.</string>
+
+    <string name="content_error_title">No se pudo leer el calendario</string>
+    <string name="content_error_body">Revisá calendario.json. Detalle: %1$s</string>
+    <string name="storage_error_title">No se pudo leer el progreso</string>
+    <string name="storage_error_body">Cerrá la app y volvé a abrirla.</string>
+
+    <string name="tester_title">Modo Tester</string>
+    <string name="tester_intro">Probá las puertas sin tocar el progreso real.</string>
+    <string name="tester_simulate">Simular un día</string>
+    <string name="tester_simulated_day">%1$d de diciembre</string>
+    <string name="tester_force">Forzar desbloqueo de esta puerta</string>
+    <string name="tester_open">Abrir puerta</string>
+    <string name="tester_expected_code">Código correcto: %1$s</string>
+    <string name="tester_reset">Resetear pruebas</string>
+    <string name="reset_dialog_title">¿Resetear las pruebas?</string>
+    <string name="reset_dialog_body">Se borran las puertas abiertas, el día simulado y los desbloqueos forzados del Tester. El progreso real no cambia.</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="door_description">Puerta %1$d: %2$s</string>
+    <string name="door_locked">bloqueada</string>
+    <string name="door_available">lista para abrir</string>
+    <string name="door_opened">abierta</string>
+    <string name="door_revealed">revelada</string>
+
+    <string name="day_hint">Pista: %1$s</string>
+    <string name="day_phrase">Frase: %1$s</string>
+    <string name="day_voucher">Vale: %1$s</string>
+    <string name="voucher_redeemed">Vale canjeado</string>
+    <string name="day_drawing">Dibujo: %1$s</string>
+    <plurals name="day_stickers">
+        <item quantity="one">%1$d sticker</item>
+        <item quantity="many">%1$d de stickers</item>
+        <item quantity="other">%1$d stickers</item>
+    </plurals>
+    <string name="day_gift">Regalo: %1$s</string>
+    <string name="code_label">Código del día</string>
+    <string name="code_submit">Probar código</string>
+
+    <string name="feedback_opened">Puerta abierta.</string>
+    <string name="feedback_already_open">La puerta ya estaba abierta.</string>
+    <string name="feedback_locked">La puerta sigue bloqueada. Simulá otro día o forzá el desbloqueo.</string>
+    <string name="feedback_closed">Primero abrí la puerta.</string>
+    <string name="feedback_wrong_code">Ese código no es. Revisalo y probá de nuevo.</string>
+    <string name="feedback_revealed">Código correcto: se revelaron el dibujo y los stickers.</string>
+    <string name="feedback_revealed_gift">Código correcto: se revelaron el dibujo y los stickers, y hay regalo.</string>
+    <string name="feedback_already_revealed">Este día ya estaba revelado.</string>
+    <string name="feedback_reset">Pruebas reseteadas.</string>
+    <string name="feedback_storage">No se pudo guardar el cambio. Probá de nuevo.</string>
 </resources>
