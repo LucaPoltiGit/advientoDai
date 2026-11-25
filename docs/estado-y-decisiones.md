@@ -1,9 +1,9 @@
 # Estado y decisiones — 2026-11-25
 
 ## Estado
-**Paso 1 terminado** (modelo, `calendario.json` mock, DataStore, desbloqueo 00:00, Modo Tester). Próximo: **Paso 2**.
-- Debug abre en el Modo Tester; release muestra "Falta poco" hasta el Paso 2.
-- El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`); no hay forma de que la app real use datos del Tester. Si el Paso 2 lo necesita, se agrega un interruptor.
+**Pasos 1 y 2 terminados.** Próximo: **Paso 3** (Álbum de Dibujos, Galería de Vales, Stickers + WhatsApp, barra inferior).
+- La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
+- En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
 - Contexto: `paso_a_paso_y_prompts_para_claude_code.md` e `ideas_y_prompt_de_easter_eggs.md` en la raíz del repo
   (otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
@@ -15,6 +15,14 @@
 - Progreso ilegible: se guarda una copia `*.corrupt-*.bak` junto al archivo y se arranca de cero.
 - Contenido inválido: la pantalla muestra el motivo en vez de cerrarse.
 - Dibujos y stickers del mock son rutas de assets todavía inexistentes.
+
+## Reglas implementadas (Paso 2)
+- Puerta bloqueada: aviso con la fecha si falta un día o más; si falta menos, horas y minutos redondeados hacia arriba.
+- Puerta disponible: levanta la solapa (450 ms) y abre el día; con animaciones del sistema desactivadas, abre directo.
+- Al entrar al día se registra la apertura; suena solo la primera vez.
+- Código correcto: lluvia dorada (sin regalo) o papelitos de colores (con regalo) y la vista baja hasta lo revelado. El regalo va primero.
+- Sonidos sintetizados en `sound/GeneratedSoundEffects.kt` (reemplazables); el silencio se guarda en `app_settings.json`.
+- Dibujos y stickers muestran un marcador de lugar con el título hasta que existan los archivos.
 
 ## Estética (aprobada en curso)
 - Cajitas cuadradas tipo calendario de regalo (referencia local en `ejemplos de estilo/`, fuera de Git): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
