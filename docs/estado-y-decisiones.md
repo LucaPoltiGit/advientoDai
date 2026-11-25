@@ -17,7 +17,7 @@
 - Dibujos y stickers del mock son rutas de assets todavía inexistentes.
 
 ## Estética (aprobada en curso)
-- Cajitas cuadradas tipo calendario de regalo (referencia: `ejemplos de estilo/`): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
+- Cajitas cuadradas tipo calendario de regalo (referencia local en `ejemplos de estilo/`, fuera de Git): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
 - Estado por detalle: bloqueada = apagada; abierta = esquina doblada; revelada = cinta dorada con moño.
 - Formas rectas con esquinas apenas suavizadas; las curvas quedan en detalles (guirnalda, moño). Títulos en Fraunces (OFL, licencia en `assets/licenses/`).
 - Colores en `ui/theme/Color.kt` (Material) y `ui/theme/DoorColors.kt` (cajitas).
