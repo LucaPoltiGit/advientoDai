@@ -14,6 +14,8 @@
     <string name="tester_intro">Probá las puertas sin tocar el progreso real.</string>
     <string name="tester_simulate">Simular un día</string>
     <string name="tester_simulated_day">%1$d de diciembre</string>
+    <string name="tester_real_date">Usa la fecha real del celular.</string>
+    <string name="tester_day_title">Puerta %1$d</string>
     <string name="tester_force">Forzar desbloqueo de esta puerta</string>
     <string name="tester_open">Abrir puerta</string>
     <string name="tester_expected_code">Código correcto: %1$s</string>
@@ -28,17 +30,18 @@
     <string name="door_opened">abierta</string>
     <string name="door_revealed">revelada</string>
 
-    <string name="day_hint">Pista: %1$s</string>
-    <string name="day_phrase">Frase: %1$s</string>
-    <string name="day_voucher">Vale: %1$s</string>
+    <string name="label_hint">Pista</string>
+    <string name="label_phrase">Frase</string>
+    <string name="label_voucher">Vale</string>
+    <string name="label_drawing">Dibujo</string>
+    <string name="label_stickers">Stickers</string>
+    <string name="label_gift">Regalo</string>
     <string name="voucher_redeemed">Vale canjeado</string>
-    <string name="day_drawing">Dibujo: %1$s</string>
     <plurals name="day_stickers">
         <item quantity="one">%1$d sticker</item>
         <item quantity="many">%1$d de stickers</item>
         <item quantity="other">%1$d stickers</item>
     </plurals>
-    <string name="day_gift">Regalo: %1$s</string>
     <string name="code_label">Código del día</string>
     <string name="code_submit">Probar código</string>
 

@@ -13,6 +13,12 @@
 - Progreso ilegible: se guarda una copia `*.corrupt-*.bak` junto al archivo y se arranca de cero.
 - Contenido inválido: la pantalla muestra el motivo en vez de cerrarse.
 - Dibujos y stickers del mock son rutas de assets todavía inexistentes.
+
+## Estética (aprobada en curso)
+- Cajitas cuadradas tipo calendario de regalo (referencia: `ejemplos de estilo/`): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
+- Estado por detalle: bloqueada = apagada; abierta = esquina doblada; revelada = cinta dorada con moño.
+- Formas rectas con esquinas apenas suavizadas; las curvas quedan en detalles (guirnalda, moño). Títulos en Fraunces (OFL, licencia en `assets/licenses/`).
+- Colores en `ui/theme/Color.kt` (Material) y `ui/theme/DoorColors.kt` (cajitas).
 Contexto: `../paso_a_paso_y_prompts_para_claude_code.md` y `../ideas_y_prompt_de_easter_eggs.md`
 (otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
 
