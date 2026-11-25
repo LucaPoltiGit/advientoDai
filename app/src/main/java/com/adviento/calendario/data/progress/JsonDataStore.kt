@@ -1,0 +1,59 @@
+package com.adviento.calendario.data.progress
+
+import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.DataStoreFactory
+import androidx.datastore.core.Serializer
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import com.adviento.calendario.model.TesterSettings
+import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+
+internal fun progressDataStore(file: File, scope: CoroutineScope): DataStore<ProgressDto> =
+    jsonDataStore(file, scope, ProgressDto.serializer(), ProgressDto())
+
+internal fun testerSettingsDataStore(file: File, scope: CoroutineScope): DataStore<TesterSettings> =
+    jsonDataStore(file, scope, TesterSettings.serializer(), TesterSettings())
+
+private fun <T> jsonDataStore(
+    file: File,
+    scope: CoroutineScope,
+    serializer: KSerializer<T>,
+    defaultValue: T,
+): DataStore<T> = DataStoreFactory.create(
+    serializer = JsonSerializer(serializer, defaultValue),
+    corruptionHandler = ReplaceFileCorruptionHandler {
+        backUpCorruptFile(file)
+        defaultValue
+    },
+    scope = scope,
+    produceFile = { file },
+)
+
+/** Guarda el archivo ilegible al lado del original para poder rescatarlo a mano. */
+private fun backUpCorruptFile(file: File) {
+    val backup = File.createTempFile("${file.name}.corrupt-", ".bak", file.absoluteFile.parentFile)
+    file.copyTo(backup, overwrite = true)
+}
+
+private class JsonSerializer<T>(
+    private val serializer: KSerializer<T>,
+    override val defaultValue: T,
+) : Serializer<T> {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    override suspend fun readFrom(input: InputStream): T = try {
+        json.decodeFromString(serializer, input.readBytes().decodeToString())
+    } catch (e: SerializationException) {
+        throw CorruptionException("JSON ilegible", e)
+    }
+
+    override suspend fun writeTo(t: T, output: OutputStream) {
+        output.write(json.encodeToString(serializer, t).encodeToByteArray())
+    }
+}
