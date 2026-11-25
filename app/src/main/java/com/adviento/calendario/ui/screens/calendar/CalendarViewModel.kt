@@ -1,0 +1,86 @@
+package com.adviento.calendario.ui.screens.calendar
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.adviento.calendario.core.helper.ceilMinutes
+import com.adviento.calendario.domain.repository.AppSettingsRepository
+import com.adviento.calendario.domain.repository.ContentRepository
+import com.adviento.calendario.domain.repository.ContentResult
+import com.adviento.calendario.domain.repository.ProgressRepository
+import com.adviento.calendario.domain.time.DoorAccess
+import com.adviento.calendario.ui.components.doorStatus
+import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+class CalendarViewModel(
+    contentRepository: ContentRepository,
+    progressRepository: ProgressRepository,
+    private val doorAccess: DoorAccess,
+    private val appSettingsRepository: AppSettingsRepository,
+    usingTesterData: Flow<Boolean>,
+) : ViewModel() {
+
+    private val notice = MutableStateFlow<LockedNotice?>(null)
+
+    private val extras = combine(appSettingsRepository.settings, usingTesterData, notice, ::Triple)
+
+    val uiState: StateFlow<CalendarUiState> = combine(
+        flow { emit(contentRepository.load()) },
+        progressRepository.progress,
+        doorAccess.unlockedDays,
+        extras,
+    ) { content, progress, unlocked, (settings, usingTester, notice) ->
+        when (content) {
+            is ContentResult.Invalid -> CalendarUiState.ContentError(content.reason)
+            is ContentResult.Ready -> CalendarUiState.Ready(
+                doors = content.calendar.days.sortedBy { it.day }.map {
+                    CalendarDoor(it.day, doorStatus(progress.day(it.day), it.day in unlocked))
+                },
+                soundEnabled = settings.soundEnabled,
+                usingTesterData = usingTester,
+                lockedNotice = notice,
+            )
+        }
+    }.catch { error ->
+        if (error is IOException) emit(CalendarUiState.StorageError) else throw error
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), CalendarUiState.Loading)
+
+    fun onLockedDoorClick(day: Int) {
+        viewModelScope.launch {
+            val wait = doorAccess.timeUntilUnlock(day) ?: return@launch
+            val minutes = wait.ceilMinutes()
+            notice.value = if (minutes >= MINUTES_PER_DAY) {
+                LockedNotice.OnDate(day)
+            } else {
+                LockedNotice.InTime(day, hours = (minutes / 60).toInt(), minutes = (minutes % 60).toInt())
+            }
+        }
+    }
+
+    fun onNoticeDismissed() {
+        notice.value = null
+    }
+
+    fun onSoundToggled() {
+        viewModelScope.launch {
+            try {
+                appSettingsRepository.update { it.copy(soundEnabled = !it.soundEnabled) }
+            } catch (_: IOException) {
+                // El ajuste conserva su valor anterior y el botón sigue mostrándolo.
+            }
+        }
+    }
+
+    private companion object {
+        const val STOP_TIMEOUT_MILLIS = 5_000L
+        const val MINUTES_PER_DAY = 24 * 60L
+    }
+}

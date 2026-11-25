@@ -13,7 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.adviento.calendario.ui.screens.tester.DoorStatus
+import com.adviento.calendario.ui.components.DoorStatus
+import com.adviento.calendario.ui.components.AdventDoor
+import com.adviento.calendario.ui.components.labelRes
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
@@ -31,7 +33,7 @@ fun DoorLegend(modifier: Modifier = Modifier) {
                 // Día 1 siempre usa papel rojo: así el estado es lo único que cambia entre muestras.
                 AdventDoor(day = 1, status = status, showNumber = false, modifier = Modifier.size(24.dp))
                 Text(
-                    stringResource(status.label()),
+                    stringResource(status.labelRes()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -18,6 +18,7 @@ fun TesterNavigation(container: AppContainer) {
             onDaySelected = viewModel::onDaySelected,
             onSimulatedDayChanged = viewModel::onSimulatedDayChanged,
             onForcedChanged = viewModel::onForcedChanged,
+            onUseInAppChanged = viewModel::onUseInAppChanged,
             onOpenDoor = viewModel::onOpenDoor,
             onCodeChanged = viewModel::onCodeChanged,
             onCodeSubmitted = viewModel::onCodeSubmitted,
@@ -32,12 +33,12 @@ private fun testerViewModelFactory(container: AppContainer) = viewModelFactory {
         val tester = container.tester
         TesterViewModel(
             contentRepository = container.contentRepository,
-            progressRepository = tester.progressRepository,
+            progressRepository = tester.session.progressRepository,
             settingsRepository = tester.settingsRepository,
-            doorAccess = tester.doorAccess,
-            openDoor = tester.openDoor,
-            validateCode = tester.validateCode,
-            setVoucherRedeemed = tester.setVoucherRedeemed,
+            doorAccess = tester.session.doorAccess,
+            openDoor = tester.session.openDoor,
+            validateCode = tester.session.validateCode,
+            setVoucherRedeemed = tester.session.setVoucherRedeemed,
         )
     }
 }

@@ -10,7 +10,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
-import com.adviento.calendario.ui.screens.tester.DoorStatus
+import com.adviento.calendario.ui.components.DoorStatus
+import com.adviento.calendario.ui.components.AdventDoor
+import com.adviento.calendario.ui.components.labelRes
 import com.adviento.calendario.ui.screens.tester.TesterDoor
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -29,7 +31,7 @@ fun TesterDoorGrid(
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 row.forEach { door ->
                     val description =
-                        stringResource(R.string.door_description, door.day, stringResource(door.status.label()))
+                        stringResource(R.string.door_description, door.day, stringResource(door.status.labelRes()))
                     AdventDoor(
                         day = door.day,
                         status = door.status,
@@ -43,13 +45,6 @@ fun TesterDoorGrid(
             }
         }
     }
-}
-
-internal fun DoorStatus.label(): Int = when (this) {
-    DoorStatus.Locked -> R.string.door_locked
-    DoorStatus.Available -> R.string.door_available
-    DoorStatus.Opened -> R.string.door_opened
-    DoorStatus.Revealed -> R.string.door_revealed
 }
 
 @Preview(showBackground = true)

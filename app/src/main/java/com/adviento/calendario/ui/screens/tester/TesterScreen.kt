@@ -21,12 +21,14 @@ import com.adviento.calendario.model.Drawing
 import com.adviento.calendario.model.Sticker
 import com.adviento.calendario.model.Voucher
 import com.adviento.calendario.ui.components.Garland
+import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.screens.tester.components.DoorLegend
 import com.adviento.calendario.ui.screens.tester.components.ResetButton
 import com.adviento.calendario.ui.screens.tester.components.SimulatedDayControl
 import com.adviento.calendario.ui.screens.tester.components.TesterDayPanel
 import com.adviento.calendario.ui.screens.tester.components.TesterDoorGrid
+import com.adviento.calendario.ui.screens.tester.components.UseInAppControl
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
@@ -34,6 +36,7 @@ data class TesterActions(
     val onDaySelected: (Int) -> Unit = {},
     val onSimulatedDayChanged: (Int?) -> Unit = {},
     val onForcedChanged: (Boolean) -> Unit = {},
+    val onUseInAppChanged: (Boolean) -> Unit = {},
     val onOpenDoor: () -> Unit = {},
     val onCodeChanged: (String) -> Unit = {},
     val onCodeSubmitted: () -> Unit = {},
@@ -82,6 +85,7 @@ private fun TesterContent(state: TesterUiState.Ready, actions: TesterActions, mo
             )
         }
         SimulatedDayControl(state.simulatedDay, actions.onSimulatedDayChanged)
+        UseInAppControl(state.useInApp, actions.onUseInAppChanged)
         TesterDoorGrid(state.doors, state.selected.day.day, actions.onDaySelected)
         DoorLegend()
         TesterDayPanel(state, actions)
@@ -105,6 +109,7 @@ private fun TesterPreview() {
         TesterScreen(
             uiState = TesterUiState.Ready(
                 simulatedDay = 6,
+                useInApp = false,
                 doors = (1..24).map { TesterDoor(it, DoorStatus.entries[it % DoorStatus.entries.size]) },
                 selected = TesterDay(day, DayProgress(openedAt = java.time.Instant.EPOCH), isForced = false),
                 codeInput = "",

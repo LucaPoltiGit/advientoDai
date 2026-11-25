@@ -6,40 +6,77 @@ import com.adviento.calendario.core.constants.CALENDAR_YEAR
 import com.adviento.calendario.data.content.JsonContentRepository
 import com.adviento.calendario.data.progress.DataStoreProgressRepository
 import com.adviento.calendario.data.progress.DataStoreTesterSettingsRepository
+import com.adviento.calendario.data.progress.SwitchingProgressRepository
+import com.adviento.calendario.data.progress.appSettingsDataStore
 import com.adviento.calendario.data.progress.progressDataStore
 import com.adviento.calendario.data.progress.testerSettingsDataStore
+import com.adviento.calendario.data.settings.DataStoreAppSettingsRepository
+import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.AppClock
 import com.adviento.calendario.domain.time.ClockDoorAccess
 import com.adviento.calendario.domain.time.DoorAccess
+import com.adviento.calendario.domain.time.SwitchingDoorAccess
 import com.adviento.calendario.domain.time.SystemAppClock
 import com.adviento.calendario.domain.time.TesterDoorAccess
 import com.adviento.calendario.domain.time.UnlockPolicy
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
 import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
+import com.adviento.calendario.sound.GeneratedSoundEffects
+import com.adviento.calendario.sound.SoundEffects
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val clock: AppClock = SystemAppClock()
     private val unlockPolicy = UnlockPolicy(CALENDAR_YEAR)
+    private val realDoorAccess: DoorAccess = ClockDoorAccess(clock, unlockPolicy)
+    private val realProgress: ProgressRepository by lazy {
+        DataStoreProgressRepository(progressDataStore(dataFile("progress.json"), ioScope))
+    }
 
     val contentRepository: ContentRepository = JsonContentRepository(
         readText = { appContext.assets.open(CALENDAR_ASSET).bufferedReader().use { it.readText() } },
         ioDispatcher = Dispatchers.IO,
     )
 
-    val doorAccess: DoorAccess = ClockDoorAccess(clock, unlockPolicy)
+    val appSettingsRepository: AppSettingsRepository by lazy {
+        DataStoreAppSettingsRepository(appSettingsDataStore(dataFile("app_settings.json"), ioScope))
+    }
 
-    val progressRepository: ProgressRepository by lazy {
-        DataStoreProgressRepository(progressDataStore(dataFile("progress.json"), ioScope))
+    val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
+
+    /** Solo la versión debug puede mostrar en la app los datos del Tester. */
+    val usingTesterData: Flow<Boolean> by lazy {
+        if (BuildConfig.DEBUG) {
+            tester.settingsRepository.settings.map { it.useInApp }.distinctUntilChanged()
+        } else {
+            flowOf(false)
+        }
+    }
+
+    /** Lo que usan el calendario y el detalle del día. */
+    val calendar: CalendarSession by lazy {
+        if (BuildConfig.DEBUG) {
+            CalendarSession(
+                SwitchingProgressRepository(realProgress, tester.session.progressRepository, usingTesterData),
+                SwitchingDoorAccess(realDoorAccess, tester.session.doorAccess, usingTesterData),
+                clock,
+            )
+        } else {
+            CalendarSession(realProgress, realDoorAccess, clock)
+        }
     }
 
     /** Solo lo usa la versión debug; nunca comparte el progreso real. */
@@ -48,14 +85,13 @@ class AppContainer(context: Context) {
             testerSettingsDataStore(dataFile("tester_settings.json"), ioScope),
         )
         val progress = DataStoreProgressRepository(progressDataStore(dataFile("tester_progress.json"), ioScope))
-        TesterContainer(settings, progress, TesterDoorAccess(settings, doorAccess, unlockPolicy), clock)
+        TesterContainer(settings, CalendarSession(progress, TesterDoorAccess(settings, realDoorAccess, unlockPolicy), clock))
     }
 
     private fun dataFile(name: String) = File(appContext.filesDir, "datastore/$name")
 }
 
-class TesterContainer(
-    val settingsRepository: TesterSettingsRepository,
+class CalendarSession(
     val progressRepository: ProgressRepository,
     val doorAccess: DoorAccess,
     clock: AppClock,
@@ -64,3 +100,8 @@ class TesterContainer(
     val validateCode = ValidateCodeUseCase(progressRepository, clock)
     val setVoucherRedeemed = SetVoucherRedeemedUseCase(progressRepository, clock)
 }
+
+class TesterContainer(
+    val settingsRepository: TesterSettingsRepository,
+    val session: CalendarSession,
+)

@@ -2,8 +2,6 @@
 <resources>
     <string name="app_name">Calendario de Adviento</string>
 
-    <string name="coming_soon_title">Falta poco</string>
-    <string name="coming_soon_body">Las puertas del calendario todavía se están preparando.</string>
 
     <string name="content_error_title">No se pudo leer el calendario</string>
     <string name="content_error_body">Revisá calendario.json. Detalle: %1$s</string>
@@ -55,4 +53,30 @@
     <string name="feedback_already_revealed">Este día ya estaba revelado.</string>
     <string name="feedback_reset">Pruebas reseteadas.</string>
     <string name="feedback_storage">No se pudo guardar el cambio. Probá de nuevo.</string>
+    <string name="calendar_title">Calendario de Adviento</string>
+    <string name="calendar_subtitle">Una puerta por día hasta Nochebuena.</string>
+    <string name="calendar_tester_banner">Estás viendo las pruebas del Modo Tester. El progreso real no cambia.</string>
+    <string name="sound_mute">Silenciar sonidos</string>
+    <string name="sound_unmute">Activar sonidos</string>
+    <string name="open_tester">Abrir el Modo Tester</string>
+    <string name="back">Volver</string>
+    <string name="understood">Entendido</string>
+
+    <string name="locked_title">Todavía no</string>
+    <string name="locked_on_date">La puerta %1$d se abre el %1$d de diciembre a las 00:00.</string>
+    <string name="locked_in_time">La puerta %1$d se abre en %2$d h %3$d min.</string>
+    <string name="locked_in_minutes">La puerta %1$d se abre en %2$d min.</string>
+    <string name="day_locked_title">Esta puerta sigue cerrada</string>
+
+    <string name="quoted">“%1$s”</string>
+    <string name="voucher_state_available">Disponible</string>
+    <string name="voucher_state_redeemed">Canjeado</string>
+    <string name="reveal_title">Dibujo y stickers</string>
+    <string name="reveal_body">Buscá el código escondido junto al dibujo y los stickers.</string>
+    <string name="code_try">Probar</string>
+    <string name="drawing_placeholder">Acá va a aparecer el dibujo del día.</string>
+    <string name="gift_title">Hoy hay regalo</string>
+
+    <string name="tester_use_in_app">Usar las pruebas en la app</string>
+    <string name="tester_use_in_app_body">El calendario muestra el día simulado y el progreso del Tester. Resetear lo apaga.</string>
 </resources>

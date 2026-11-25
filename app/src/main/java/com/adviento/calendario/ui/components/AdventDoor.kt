@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.tester.components
+package com.adviento.calendario.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.adviento.calendario.ui.screens.tester.DoorStatus
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.AdvientoThemeExtras
 import com.adviento.calendario.ui.theme.DoorColors
@@ -34,10 +33,19 @@ import com.adviento.calendario.ui.theme.Spacing
 private enum class Paper { Red, Green, White }
 private enum class Motif { Snow, Stripes, Stars }
 
-/** Alterna papeles para que ninguna puerta tenga al lado ni arriba una del mismo color en una grilla de 6. */
-private fun paperFor(day: Int): Paper = Paper.entries[(day - 1 + (day - 1) / 6) % Paper.entries.size]
+/**
+ * Alterna papeles para que, en la grilla de [CALENDAR_COLUMNS] del calendario, ninguna puerta tenga
+ * al lado ni arriba otra del mismo color. Cada día conserva su papel en todas las pantallas.
+ */
+private fun paperFor(day: Int, columns: Int = CALENDAR_COLUMNS): Paper {
+    val row = (day - 1) / columns
+    val column = (day - 1) % columns
+    return Paper.entries[(row + column) % Paper.entries.size]
+}
 
 private fun motifFor(day: Int): Motif = Motif.entries[(day * 2 + day / 4) % Motif.entries.size]
+
+const val CALENDAR_COLUMNS = 4
 
 private const val LOCKED_ALPHA = 0.38f
 
@@ -55,15 +63,16 @@ fun AdventDoor(
     onClick: (() -> Unit)? = null,
     showNumber: Boolean = true,
 ) {
+    val paper = paperFor(day)
     val colors = AdvientoThemeExtras.doorColors
-    val (container, content) = when (paperFor(day)) {
+    val (container, content) = when (paper) {
         Paper.Red -> colors.red to colors.onRed
         Paper.Green -> colors.green to colors.onGreen
         Paper.White -> colors.paper to colors.onPaper
     }
     val border = when {
         selected -> BorderStroke(2.5.dp, MaterialTheme.colorScheme.onBackground)
-        paperFor(day) == Paper.White -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        paper == Paper.White -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         else -> null
     }
     val body: @Composable () -> Unit = {

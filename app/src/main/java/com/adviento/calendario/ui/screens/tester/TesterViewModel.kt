@@ -16,6 +16,7 @@ import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventCalendar
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.TesterSettings
+import com.adviento.calendario.ui.components.doorStatus
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -67,6 +68,10 @@ class TesterViewModel(
     fun onSimulatedDayChanged(day: Int?) = launchWrite {
         settingsRepository.update { it.copy(simulatedDay = day) }
         if (day != null) onDaySelected(day)
+    }
+
+    fun onUseInAppChanged(useInApp: Boolean) = launchWrite {
+        settingsRepository.update { it.copy(useInApp = useInApp) }
     }
 
     fun onForcedChanged(forced: Boolean) {
@@ -144,15 +149,9 @@ class TesterViewModel(
         form: Form,
     ) = TesterUiState.Ready(
         simulatedDay = settings.simulatedDay,
-        doors = calendar.days.sortedBy { it.day }.map { day ->
-            val dayProgress = progress.day(day.day)
-            val status = when {
-                dayProgress.isRevealed -> DoorStatus.Revealed
-                dayProgress.isOpened -> DoorStatus.Opened
-                day.day in unlocked -> DoorStatus.Available
-                else -> DoorStatus.Locked
-            }
-            TesterDoor(day.day, status)
+        useInApp = settings.useInApp,
+        doors = calendar.days.sortedBy { it.day }.map {
+            TesterDoor(it.day, doorStatus(progress.day(it.day), it.day in unlocked))
         },
         selected = TesterDay(
             day = calendar.day(form.selectedDay),

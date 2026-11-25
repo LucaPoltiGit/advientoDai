@@ -13,6 +13,7 @@ import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.TesterSettings
+import com.adviento.calendario.ui.components.DoorStatus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -146,5 +147,15 @@ class TesterViewModelTest {
         progress.failWrites = true
         viewModel.onOpenDoor()
         assertEquals(TesterFeedback.StorageFailed, viewModel.ready.feedback)
+    }
+
+    @Test
+    fun `el interruptor lleva las pruebas a la app y resetear lo apaga`() = test {
+        val viewModel = viewModel()
+        viewModel.onUseInAppChanged(true)
+        assertTrue(settings.settings.value.useInApp)
+        assertTrue(viewModel.ready.useInApp)
+        viewModel.onReset()
+        assertFalse(settings.settings.value.useInApp)
     }
 }

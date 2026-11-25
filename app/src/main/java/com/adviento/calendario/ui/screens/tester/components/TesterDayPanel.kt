@@ -19,6 +19,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.components.SwitchRow
+import com.adviento.calendario.ui.components.labelRes
 import com.adviento.calendario.ui.screens.tester.TesterActions
 import com.adviento.calendario.ui.screens.tester.TesterDay
 import com.adviento.calendario.ui.screens.tester.TesterUiState
@@ -36,7 +37,7 @@ fun TesterDayPanel(state: TesterUiState.Ready, actions: TesterActions, modifier:
             color = MaterialTheme.colorScheme.primary,
         )
         Text(
-            stringResource(status.label()),
+            stringResource(status.labelRes()),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
