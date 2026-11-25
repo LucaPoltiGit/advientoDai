@@ -5,6 +5,8 @@
 - Debug abre en el Modo Tester; release muestra "Falta poco" hasta el Paso 2.
 - El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`); no hay forma de que la app real use datos del Tester. Si el Paso 2 lo necesita, se agrega un interruptor.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
+- Contexto: `paso_a_paso_y_prompts_para_claude_code.md` e `ideas_y_prompt_de_easter_eggs.md` en la raíz del repo
+  (otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
 
 ## Reglas implementadas (Paso 1)
 - Una puerta abierta sigue abierta aunque después se atrase el reloj.
@@ -19,8 +21,6 @@
 - Estado por detalle: bloqueada = apagada; abierta = esquina doblada; revelada = cinta dorada con moño.
 - Formas rectas con esquinas apenas suavizadas; las curvas quedan en detalles (guirnalda, moño). Títulos en Fraunces (OFL, licencia en `assets/licenses/`).
 - Colores en `ui/theme/Color.kt` (Material) y `ui/theme/DoorColors.kt` (cajitas).
-Contexto: `../paso_a_paso_y_prompts_para_claude_code.md` y `../ideas_y_prompt_de_easter_eggs.md`
-(otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
 
 ## Decidido por la persona a cargo
 - Revelación por etapas: al abrir la puerta se ven **pista, frase y vale**. **Dibujo y stickers se revelan con un código, todos los días**, haya o no regalo.
