@@ -60,7 +60,6 @@
     <string name="sound_unmute">Activar sonidos</string>
     <string name="open_tester">Abrir el Modo Tester</string>
     <string name="back">Volver</string>
-    <string name="understood">Entendido</string>
 
     <string name="locked_title">Todavía no</string>
     <string name="locked_on_date">La puerta %1$d se abre el %1$d de diciembre a las 00:00.</string>
