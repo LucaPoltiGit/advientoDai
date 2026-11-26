@@ -1,8 +1,8 @@
 # Estado y decisiones — 2026-11-25
 
 ## Estado
-**Pasos 1 a 4 terminados**, pendientes de la revisión funcional de la persona a cargo. Próximo: easter eggs (a definir), contenido real e instalación firmada en el celular.
-- Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Stickers (`stickers/`). El detalle del día, el del dibujo y el Tester van sin barra.
+**Pasos 1 a 5 terminados** (Paso 5 = easter eggs), pendientes de la revisión funcional de la persona a cargo. Próximo: contenido real e instalación firmada en el celular.
+- Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
@@ -28,10 +28,22 @@
 ## Reglas implementadas (Paso 3)
 - Álbum: solo dibujos revelados, en orden de día. Nota (en blanco = sin nota) y foto de la galería con permiso persistente; ambas solo para dibujos revelados.
 - Vales: los de puertas abiertas, separados en disponibles y canjeados.
-- Stickers: los de días revelados, acumulados en packs de hasta 30 (`adviento_1`, `adviento_2`…). Un pack se puede agregar si tiene 3 o más, todos los archivos cumplen las reglas y WhatsApp está instalado.
-- Reglas de WhatsApp en `stickers/StickerRules.kt`: sticker WebP 512 × 512 ≤ 100 KB con 1 a 3 emojis; ícono PNG 96 × 96 ≤ 50 KB. La pantalla lista cada archivo con problemas.
-- `stickers/StickerContentProvider.kt` expone los packs a WhatsApp (lee el progreso que muestra la app; en debug puede ser el del Tester). `webp` y `png` quedan sin comprimir en el APK.
 - Imágenes con Coil desde `assets/`; si falta el archivo se ve el marcador de lugar.
+- La pestaña Stickers y el pack de WhatsApp se quitaron por decisión de la persona a cargo; los stickers se ven en el detalle del día.
+
+## Reglas implementadas (Paso 5: easter eggs)
+- Cada apertura de la app (no al rotar) sortea uno entre gatito negro, palomita, cablecito, Roma y gatito uiiai, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
+- Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas). Al completar la interacción quedan encontrados.
+  - Gatito negro: se asoma desde el borde y respira/parpadea; al tocarlo sale corriendo.
+  - Palomita: picotea; al tocarla entra el gatito naranja y blanco y se la lleva.
+  - Cablecito: chisporrotea; al tocarlo, destello blanco en toda la pantalla, chispas, "tuxi" y zumbido.
+  - Roma: farditos para dar tocándolos o arrastrándolos; salta, mastica y le salen corazones. Al terminarlos queda encontrada.
+  - Gatito uiiai: 5 toques en 3 s → gira 6 s, suena una melodía propia (no la del meme) y el fondo cambia de color.
+- Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
+- Pestaña Encontrados: los 6, con silueta y pista para los que faltan.
+- Personajes dibujados con formas simples (`ui/eastereggs/EggArt.kt`); se reemplazan dejando `assets/eggs/<archivo>.webp` (`gato_negro`, `gato_naranja`, `palomita`, `cable`, `roma`, `fardito`, `gato_uiiai`). Las animaciones son transformaciones, así que funcionan igual con imágenes propias.
+- Con animaciones del sistema desactivadas: sin movimientos de reposo, reacciones instantáneas y destello más suave.
+- Tester: elegir qué easter egg mostrar y reiniciar encontrados.
 
 ## Reglas implementadas (Paso 4)
 - Configurable en la pantalla "Avisos" (campanita del calendario): prender/apagar y hora del aviso (por defecto 00:00). Las puertas siempre se habilitan a las 00:00; la hora solo mueve el aviso. Se guarda en `app_settings.json`.
@@ -45,8 +57,9 @@
 
 ## Cómo cargar el contenido real
 - Dibujos: `app/src/main/assets/drawings/dia_01.webp` … `dia_24.webp` (o cambiar la ruta en `calendario.json`). Cualquier formato que Android lea sirve; se ven cuadrados.
-- Stickers: los archivos que nombra cada día en `calendario.json` (`stickers/dia_NN_M.webp`), más el ícono `stickers/tray.png`.
-- Textos, códigos, vales, regalos, emojis y datos del pack: `app/src/main/assets/calendario.json`.
+- Stickers: los archivos que nombra cada día en `calendario.json` (`stickers/dia_NN_M.webp`); por ahora solo se listan con su descripción.
+- Personajes de los easter eggs (opcional): `app/src/main/assets/eggs/<archivo>.webp`, con fondo transparente.
+- Textos, códigos, vales y regalos: `app/src/main/assets/calendario.json`.
 
 ## Estética (aprobada en curso)
 - Cajitas cuadradas tipo calendario de regalo (referencia local en `ejemplos de estilo/`, fuera de Git): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
@@ -84,14 +97,14 @@ com.adviento.calendario/
 ├─ model/
 ├─ domain/{repository,usecase,time}
 ├─ data/{content,progress}
-├─ notifications/   (Paso 4)
-├─ stickers/        (Paso 3)
-└─ ui/{theme,components,navigation,scaffold,screens}
+├─ domain/eastereggs, data/{eastereggs,settings}
+├─ notifications/
+├─ sound/
+└─ ui/{theme,components,navigation,scaffold,screens,eastereggs}
 ```
-Paso 1 incluye una sola pantalla: `ui/screens/tester/`.
 
 ## Entorno (esta PC)
 - El Java del PATH es 8: no sirve para Gradle. Usar `C:\Program Files\Android\Android Studio1\jbr` (21).
-- SDK: `%LOCALAPPDATA%\Android\Sdk` (API 36). Gradle 8.13 en caché. AVD sin probar.
+- SDK: `%LOCALAPPDATA%\Android\Sdk` (API 36). Gradle 8.13 en caché. AVD `Medium_Phone_API_35` (Android 15) funciona.
 - `kotlin-lsp` 271.2085.0 en `%LOCALAPPDATA%\Programs\kotlin-lsp`; lanzador en `~/.local/bin/kotlin-lsp.cmd`.
-- WhatsApp: 3 a 30 stickers por pack; con más de uno por día pueden hacer falta varios packs.
+- `uiautomator dump` no responde mientras hay animaciones infinitas (easter eggs): para probarlos, tocar por coordenadas.
