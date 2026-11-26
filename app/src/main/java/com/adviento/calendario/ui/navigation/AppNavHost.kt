@@ -12,6 +12,7 @@ import com.adviento.calendario.ui.screens.album.AlbumNavigation
 import com.adviento.calendario.ui.screens.calendar.CalendarNavigation
 import com.adviento.calendario.ui.screens.day.DayNavigation
 import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
+import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.stickers.StickersNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
@@ -28,6 +29,7 @@ fun AppNavHost(
             CalendarNavigation(
                 container = container,
                 onOpenDay = { navController.navigate(DayRoute(it)) },
+                onOpenSettings = { navController.navigate(SettingsRoute) },
                 onOpenTester = if (BuildConfig.DEBUG) ({ navController.navigate(TesterRoute) }) else null,
             )
         }
@@ -36,6 +38,7 @@ fun AppNavHost(
         composable<DrawingRoute> { entry ->
             DrawingNavigation(container, entry.toRoute<DrawingRoute>().day, onBack = back)
         }
+        composable<SettingsRoute> { SettingsNavigation(container, onBack = back) }
         composable<VouchersRoute> { VouchersNavigation(container) }
         composable<StickersRoute> { StickersNavigation(container) }
         if (BuildConfig.DEBUG) {

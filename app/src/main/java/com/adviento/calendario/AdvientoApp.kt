@@ -8,7 +8,7 @@ class AdvientoApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container.doorNotifier.createChannel()
-        // Cada arranque deja programada la próxima puerta, por si algo canceló la alarma.
-        container.unlockAlarms.scheduleNext()
+        // Programa el próximo aviso al arrancar y cada vez que cambian los ajustes de avisos.
+        container.startReminders()
     }
 }

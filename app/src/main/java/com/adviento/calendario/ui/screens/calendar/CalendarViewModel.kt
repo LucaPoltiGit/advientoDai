@@ -50,6 +50,7 @@ class CalendarViewModel(
                 lockedNotice = notice,
                 notificationPromptDismissed = settings.notificationPromptDismissed,
                 notificationPermissionAsked = settings.notificationPermissionAsked,
+                notificationsEnabled = settings.notificationsEnabled,
             )
         }
     }.catch { error ->

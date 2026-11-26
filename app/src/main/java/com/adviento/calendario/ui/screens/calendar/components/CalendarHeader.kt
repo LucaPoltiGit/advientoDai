@@ -24,44 +24,56 @@ import com.adviento.calendario.ui.theme.Spacing
 fun CalendarHeader(
     soundEnabled: Boolean,
     onSoundToggled: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenTester: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier, verticalAlignment = Alignment.Top) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Garland(Modifier.width(132.dp), swags = 3)
-            Text(
-                stringResource(R.string.calendar_title),
-                style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-                stringResource(R.string.calendar_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        IconButton(onClick = onSoundToggled) {
-            Icon(
-                painter = painterResource(if (soundEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off),
-                contentDescription = stringResource(if (soundEnabled) R.string.sound_mute else R.string.sound_unmute),
-                tint = MaterialTheme.colorScheme.primary,
-            )
-        }
-        if (onOpenTester != null) {
-            IconButton(onClick = onOpenTester) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_tester),
-                    contentDescription = stringResource(R.string.open_tester),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
+                IconButton(onClick = onSoundToggled) {
+                    Icon(
+                        painter = painterResource(if (soundEnabled) R.drawable.ic_sound_on else R.drawable.ic_sound_off),
+                        contentDescription = stringResource(
+                            if (soundEnabled) R.string.sound_mute else R.string.sound_unmute,
+                        ),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_notifications),
+                        contentDescription = stringResource(R.string.settings_open),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                if (onOpenTester != null) {
+                    IconButton(onClick = onOpenTester) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_tester),
+                            contentDescription = stringResource(R.string.open_tester),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
         }
+        Text(
+            stringResource(R.string.calendar_title),
+            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Text(
+            stringResource(R.string.calendar_subtitle),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun CalendarHeaderPreview() {
-    AdvientoTheme { CalendarHeader(soundEnabled = true, onSoundToggled = {}, onOpenTester = {}) }
+    AdvientoTheme { CalendarHeader(soundEnabled = true, onSoundToggled = {}, onOpenSettings = {}, onOpenTester = {}) }
 }

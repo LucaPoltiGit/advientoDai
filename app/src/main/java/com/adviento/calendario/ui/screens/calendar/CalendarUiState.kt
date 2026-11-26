@@ -13,6 +13,7 @@ sealed interface CalendarUiState {
         val lockedNotice: LockedNotice?,
         val notificationPromptDismissed: Boolean,
         val notificationPermissionAsked: Boolean,
+        val notificationsEnabled: Boolean,
     ) : CalendarUiState
 }
 

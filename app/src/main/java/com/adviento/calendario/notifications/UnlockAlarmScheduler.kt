@@ -6,33 +6,22 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import com.adviento.calendario.domain.time.AppClock
-import com.adviento.calendario.domain.time.UnlockPolicy
+import com.adviento.calendario.domain.time.UpcomingUnlock
 import java.time.Instant
 
 /**
- * Programa una sola alarma: la de la próxima puerta. Al sonar, el receptor avisa y programa la siguiente.
- * Usa alarmas exactas si el sistema lo permite; si no, una aproximada que igual despierta al celular.
+ * Alarma del sistema para el próximo aviso. Usa alarmas exactas si el sistema lo permite;
+ * si no, una aproximada que igual despierta al celular.
  */
 class UnlockAlarmScheduler(
     private val context: Context,
     private val clock: AppClock,
-    private val policy: UnlockPolicy,
-) {
+) : ReminderAlarms {
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-    fun scheduleNext() {
-        val next = policy.nextUnlock(clock.now(), clock.zone())
-        if (next == null) {
-            alarmManager.cancel(alarmIntent(day = 0, force = false))
-            return
-        }
-        setAlarm(next.at, alarmIntent(next.day, force = false))
-    }
+    override fun set(next: UpcomingUnlock) = setAlarm(next.at, alarmIntent(next.day, force = false))
 
-    fun hasUpcoming(): Boolean = policy.nextUnlock(clock.now(), clock.zone()) != null
-
-    /** El aviso corresponde si la puerta ya está habilitada; protege de alarmas adelantadas. */
-    fun isUnlockedNow(day: Int): Boolean = day in policy.unlockedDays(clock.today())
+    override fun cancel() = alarmManager.cancel(alarmIntent(day = 0, force = false))
 
     /** Solo para el Modo Tester: avisa de [day] dentro de unos segundos, esté habilitada o no. */
     fun scheduleTest(day: Int, delaySeconds: Long) {

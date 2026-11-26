@@ -21,4 +21,7 @@ data object VouchersRoute
 data object StickersRoute
 
 @Serializable
+data object SettingsRoute
+
+@Serializable
 data object TesterRoute

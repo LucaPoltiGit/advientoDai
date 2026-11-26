@@ -15,7 +15,7 @@ import com.adviento.calendario.MainActivity
 import com.adviento.calendario.R
 
 /** Publica el aviso de "puerta nueva". Si no hay permiso, no hace nada. */
-class DoorNotifier(private val context: Context) {
+class DoorNotifier(private val context: Context) : DoorNotifications {
 
     fun createChannel() {
         val channel = NotificationChannel(
@@ -33,7 +33,7 @@ class DoorNotifier(private val context: Context) {
                 PackageManager.PERMISSION_GRANTED
             )
 
-    fun notifyDoorOpened(day: Int) {
+    override fun notifyDoorOpened(day: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED

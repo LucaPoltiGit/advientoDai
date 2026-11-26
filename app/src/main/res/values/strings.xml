@@ -146,10 +146,20 @@
     <string name="notification_channel_description">Avisa a las 00:00 cuando se habilita una puerta nueva.</string>
     <string name="notification_title">Se abrió la puerta %1$d</string>
     <string name="notification_text">Ya podés abrirla y buscar su sorpresa.</string>
-    <string name="notification_prompt_title">Enterate a las 00:00</string>
+    <string name="notification_prompt_title">Enterate de cada puerta nueva</string>
     <string name="notification_prompt_body">Activá los avisos y el celular te cuenta cuando se habilita cada puerta.</string>
     <string name="notification_prompt_enable">Activar avisos</string>
     <string name="notification_prompt_dismiss">Ahora no</string>
     <string name="tester_test_notification">Probar aviso en 10 segundos</string>
     <string name="tester_test_notification_body">Programa la alarma real para la puerta elegida. Si no llega, revisá que los avisos estén activados.</string>
+    <string name="settings_open">Ajustes de avisos</string>
+    <string name="settings_title">Avisos</string>
+    <string name="settings_enabled">Avisar cuando se abre una puerta</string>
+    <string name="settings_time">Hora del aviso</string>
+    <string name="settings_time_body">Las puertas se habilitan a las 00:00. El aviso puede llegar más tarde, por ejemplo cuando te levantás.</string>
+    <string name="settings_disabled_body">No vas a recibir avisos. Las puertas igual se habilitan cada día a las 00:00.</string>
+    <string name="settings_blocked">El celular tiene bloqueados los avisos de esta app.</string>
+    <string name="settings_allow">Permitir avisos</string>
+    <string name="time_of_day">%1$02d:%2$02d</string>
+    <string name="done">Listo</string>
 </resources>

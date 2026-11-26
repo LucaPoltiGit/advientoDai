@@ -8,9 +8,9 @@ import com.adviento.calendario.AdvientoApp
 /** Las alarmas se pierden al reiniciar y quedan corridas si cambia la hora o la zona: se reprograman. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action in HANDLED_ACTIONS) {
-            (context.applicationContext as AdvientoApp).container.unlockAlarms.scheduleNext()
-        }
+        if (intent.action !in HANDLED_ACTIONS) return
+        val pending = goAsync()
+        (context.applicationContext as AdvientoApp).container.runReminderWork(pending::finish) { reschedule() }
     }
 
     private companion object {

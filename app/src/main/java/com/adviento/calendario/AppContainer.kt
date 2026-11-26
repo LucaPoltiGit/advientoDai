@@ -28,11 +28,14 @@ import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
 import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.notifications.DoorNotifier
+import com.adviento.calendario.notifications.ReminderController
 import com.adviento.calendario.notifications.UnlockAlarmScheduler
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffects
 import com.adviento.calendario.stickers.AssetStickerInspector
 import com.adviento.calendario.stickers.StickerInspector
+import android.util.Log
+import java.io.IOException
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +44,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
@@ -68,7 +72,28 @@ class AppContainer(context: Context) {
     val doorNotifier = DoorNotifier(appContext)
 
     /** Avisos a las 00:00 con el reloj real; el Tester no los cambia. */
-    val unlockAlarms = UnlockAlarmScheduler(appContext, clock, unlockPolicy)
+    val unlockAlarms = UnlockAlarmScheduler(appContext, clock)
+
+    val reminders: ReminderController by lazy {
+        ReminderController(clock, unlockPolicy, appSettingsRepository, unlockAlarms, doorNotifier)
+    }
+
+    fun startReminders() {
+        reminders.watchSettings(ioScope)
+    }
+
+    /** Trabajo corto de los receptores de alarmas: corre fuera del hilo principal y avisa al terminar. */
+    fun runReminderWork(onDone: () -> Unit, block: suspend ReminderController.() -> Unit) {
+        ioScope.launch {
+            try {
+                reminders.block()
+            } catch (e: IOException) {
+                Log.w(TAG, "No se pudieron leer los ajustes de avisos", e)
+            } finally {
+                onDone()
+            }
+        }
+    }
 
     /** Solo la versión debug puede mostrar en la app los datos del Tester. */
     val usingTesterData: Flow<Boolean> by lazy {
@@ -99,6 +124,10 @@ class AppContainer(context: Context) {
         )
         val progress = DataStoreProgressRepository(progressDataStore(dataFile("tester_progress.json"), ioScope))
         TesterContainer(settings, CalendarSession(progress, TesterDoorAccess(settings, realDoorAccess, unlockPolicy), clock))
+    }
+
+    private companion object {
+        const val TAG = "AppContainer"
     }
 
     private fun dataFile(name: String) = File(appContext.filesDir, "datastore/$name")
