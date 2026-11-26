@@ -34,11 +34,13 @@
 - Imágenes con Coil desde `assets/`; si falta el archivo se ve el marcador de lugar.
 
 ## Reglas implementadas (Paso 4)
-- Una sola alarma a la vez: la de la próxima puerta (`UnlockPolicy.nextUnlock`). Al sonar avisa y programa la siguiente; después de la 24 no queda ninguna.
+- Configurable en la pantalla "Avisos" (campanita del calendario): prender/apagar y hora del aviso (por defecto 00:00). Las puertas siempre se habilitan a las 00:00; la hora solo mueve el aviso. Se guarda en `app_settings.json`.
+- Una sola alarma a la vez: el próximo aviso (`UnlockPolicy.nextReminder`). Al sonar avisa (si los avisos siguen prendidos y la puerta ya está habilitada) y programa la siguiente; después del aviso de la 24 no queda ninguna. Con los avisos apagados no hay alarma.
+- `notifications/ReminderController.kt` decide qué programar y reprograma solo al cambiar los ajustes; los receptores trabajan fuera del hilo principal con `goAsync`.
 - Se reprograma al abrir la app, al reiniciar el celular, al cambiar hora o zona y al actualizar la app (`notifications/RescheduleReceiver.kt`).
 - Alarma exacta con `USE_EXACT_ALARM` (Android 13+) o `SCHEDULE_EXACT_ALARM` (12); si el sistema no la permite, una aproximada que igual despierta al celular.
 - Siempre usa el reloj real, aunque el Tester simule otro día. El Tester tiene "Probar aviso en 10 segundos".
-- Permiso de avisos (Android 13+): tarjeta en el calendario mientras falten puertas; la primera vez pide el permiso y después abre los ajustes. "Ahora no" la oculta para siempre.
+- Permiso de avisos (Android 13+): tarjeta en el calendario mientras falten puertas y los avisos estén prendidos, y aviso en la pantalla "Avisos"; la primera vez pide el permiso y después abre los ajustes. "Ahora no" la oculta para siempre.
 - Verificado en el emulador (Android 15): alarma exacta para el 1/12 00:00, aviso de prueba recibido y alarma reprogramada después de reiniciar.
 
 ## Cómo cargar el contenido real
