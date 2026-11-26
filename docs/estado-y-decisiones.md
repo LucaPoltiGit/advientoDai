@@ -1,7 +1,7 @@
 # Estado y decisiones — 2026-11-25
 
 ## Estado
-**Pasos 1, 2 y 3 terminados**, pendientes de la revisión funcional de la persona a cargo. Próximo: **Paso 4** (notificaciones a las 00:00).
+**Pasos 1 a 4 terminados**, pendientes de la revisión funcional de la persona a cargo. Próximo: easter eggs (a definir), contenido real e instalación firmada en el celular.
 - Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Stickers (`stickers/`). El detalle del día, el del dibujo y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
@@ -32,6 +32,14 @@
 - Reglas de WhatsApp en `stickers/StickerRules.kt`: sticker WebP 512 × 512 ≤ 100 KB con 1 a 3 emojis; ícono PNG 96 × 96 ≤ 50 KB. La pantalla lista cada archivo con problemas.
 - `stickers/StickerContentProvider.kt` expone los packs a WhatsApp (lee el progreso que muestra la app; en debug puede ser el del Tester). `webp` y `png` quedan sin comprimir en el APK.
 - Imágenes con Coil desde `assets/`; si falta el archivo se ve el marcador de lugar.
+
+## Reglas implementadas (Paso 4)
+- Una sola alarma a la vez: la de la próxima puerta (`UnlockPolicy.nextUnlock`). Al sonar avisa y programa la siguiente; después de la 24 no queda ninguna.
+- Se reprograma al abrir la app, al reiniciar el celular, al cambiar hora o zona y al actualizar la app (`notifications/RescheduleReceiver.kt`).
+- Alarma exacta con `USE_EXACT_ALARM` (Android 13+) o `SCHEDULE_EXACT_ALARM` (12); si el sistema no la permite, una aproximada que igual despierta al celular.
+- Siempre usa el reloj real, aunque el Tester simule otro día. El Tester tiene "Probar aviso en 10 segundos".
+- Permiso de avisos (Android 13+): tarjeta en el calendario mientras falten puertas; la primera vez pide el permiso y después abre los ajustes. "Ahora no" la oculta para siempre.
+- Verificado en el emulador (Android 15): alarma exacta para el 1/12 00:00, aviso de prueba recibido y alarma reprogramada después de reiniciar.
 
 ## Cómo cargar el contenido real
 - Dibujos: `app/src/main/assets/drawings/dia_01.webp` … `dia_24.webp` (o cambiar la ruta en `calendario.json`). Cualquier formato que Android lea sirve; se ven cuadrados.
