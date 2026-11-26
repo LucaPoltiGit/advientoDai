@@ -25,10 +25,11 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import kotlinx.coroutines.launch
 
-/** Se asoma desde el borde derecho, respira y parpadea; al tocarlo da media vuelta y se va corriendo. */
+/** Pistacho se asoma desde el borde derecho, respira y parpadea; al tocarlo sale corriendo. */
 @Composable
 fun BlackCatEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
     val reduced = rememberReducedMotion()
@@ -37,7 +38,7 @@ fun BlackCatEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
     var gone by rememberSaveable { mutableStateOf(false) }
     if (gone) return
 
-    val idle = rememberInfiniteTransition(label = "gato negro")
+    val idle = rememberInfiniteTransition(label = "pistacho")
     val breath by idle.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -59,15 +60,14 @@ fun BlackCatEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
     )
     val running = run.value > 0f
     EggSpriteImage(
-        sprite = EggSprite.BlackCat,
-        frame = if (reduced || running) 0f else blink,
+        sprite = EggSprite.PistachoPeeking,
+        pose = EggPose(blink = if (reduced || running) 0f else blink),
         contentDescription = stringResource(R.string.egg_black_cat_name),
         modifier = modifier
-            .size(92.dp)
+            .size(100.dp)
             .graphicsLayer {
-                translationX = size.width * (0.3f + run.value * 1.4f)
+                translationX = size.width * (0.28f + run.value * 1.4f)
                 translationY = if (reduced || running) 0f else -breath * 3.dp.toPx()
-                scaleX = if (running) -1f else 1f
             }
             .eggClickable(stringResource(R.string.egg_touch)) {
                 if (!running) {

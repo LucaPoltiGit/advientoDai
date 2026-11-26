@@ -7,23 +7,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import com.adviento.calendario.ui.components.AppImage
 import com.adviento.calendario.ui.components.ImageSource
+import com.adviento.calendario.ui.eastereggs.art.EggPose
 
-/** Cada personaje se puede reemplazar dejando `assets/eggs/<archivo>.webp`. */
+/** Cada personaje se puede reemplazar dejando `assets/eggs/<archivo>.webp` con fondo transparente. */
 enum class EggSprite(val file: String) {
-    BlackCat("gato_negro"),
-    OrangeCat("gato_naranja"),
+    PistachoPeeking("pistacho_asomado"),
+    PistachoWalking("pistacho"),
+    Almendra("almendra"),
+    GrayCat("gato_gris"),
+    Uiiai("gato_uiiai"),
     Pigeon("palomita"),
+    Cockroach("cucaracha"),
     Wire("cable"),
     Roma("roma"),
     Hay("fardito"),
-    Uiiai("gato_uiiai"),
+    Bowl("plato"),
+    Granny("abuela"),
+    Cane("baston"),
+    Alexa("alexa"),
 }
 
 @Composable
 fun EggSpriteImage(
     sprite: EggSprite,
     modifier: Modifier = Modifier,
-    frame: Float = 0f,
+    pose: EggPose = EggPose(),
     contentDescription: String? = null,
 ) {
     AppImage(
@@ -31,5 +39,5 @@ fun EggSpriteImage(
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
         modifier = modifier,
-    ) { Canvas(Modifier.fillMaxSize()) { drawEggSprite(sprite, frame) } }
+    ) { Canvas(Modifier.fillMaxSize()) { drawEggSprite(sprite, pose) } }
 }

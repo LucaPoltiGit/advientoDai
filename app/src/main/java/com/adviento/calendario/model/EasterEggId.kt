@@ -7,6 +7,10 @@ enum class EasterEggId {
     Wire,
     Roma,
     Uiiai,
+    Granny,
+    Cockroach,
+    SadCat,
+    Alexa,
 
     /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
     ImpatientDoor,

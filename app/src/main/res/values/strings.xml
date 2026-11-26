@@ -148,11 +148,11 @@
 
     <string name="egg_touch">Tocar</string>
     <string name="egg_heart">♥</string>
-    <string name="egg_black_cat_name">Gatito negro</string>
+    <string name="egg_black_cat_name">Pistacho</string>
     <string name="egg_black_cat_found">Se asoma a espiar y sale corriendo si lo tocás.</string>
     <string name="egg_black_cat_hint">Le gusta espiar desde un costado.</string>
     <string name="egg_pigeon_name">Palomita</string>
-    <string name="egg_pigeon_found">Picoteaba tranquila hasta que llegó el gatito naranja.</string>
+    <string name="egg_pigeon_found">Picoteaba tranquila hasta que llegó Almendra.</string>
     <string name="egg_pigeon_hint">Alguien come migas por ahí.</string>
     <string name="egg_wire_name">Cablecito pelado</string>
     <string name="egg_wire_word">tuxi</string>
@@ -161,7 +161,7 @@
     <string name="egg_roma_name">Roma</string>
     <string name="egg_roma_hay">Fardito</string>
     <string name="egg_roma_feed">Darle el fardito a Roma</string>
-    <string name="egg_roma_found">La cabrita come farditos de tu mano.</string>
+    <string name="egg_roma_found">La cabrita marroncita come farditos de tu mano.</string>
     <string name="egg_roma_hint">Alguien tiene hambre.</string>
     <string name="egg_uiiai_name">Gatito uiiai</string>
     <string name="egg_uiiai_found">Con muchos toques seguidos se pone a girar.</string>
@@ -183,4 +183,18 @@
     <string name="tester_eggs_title">Easter eggs</string>
     <string name="tester_eggs_body">Elegí cuál mostrar ahora en el calendario. La puerta impaciente se prueba tocando tres veces una puerta bloqueada.</string>
     <string name="tester_eggs_reset">Reiniciar encontrados</string>
+    <string name="egg_granny_name">La abuela</string>
+    <string name="egg_granny_found">Se cayó con bastón y todo.</string>
+    <string name="egg_granny_hint">Alguien camina con bastón.</string>
+    <string name="egg_cockroach_name">Cucaracha</string>
+    <string name="egg_cockroach_ok">¡Listo, todo bien!</string>
+    <string name="egg_cockroach_found">Almendra y Pistacho se encargaron.</string>
+    <string name="egg_cockroach_hint">Algo camina por el piso…</string>
+    <string name="egg_sadcat_name">Gatito gris</string>
+    <string name="egg_sadcat_feed">Llenar el plato</string>
+    <string name="egg_sadcat_found">Le llenaste el plato y se fue igual.</string>
+    <string name="egg_sadcat_hint">Un plato vacío.</string>
+    <string name="egg_alexa_name">Alexa</string>
+    <string name="egg_alexa_found">Habló y se largó a llover.</string>
+    <string name="egg_alexa_hint">Está escuchando.</string>
 </resources>

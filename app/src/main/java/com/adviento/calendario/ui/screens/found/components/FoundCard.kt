@@ -72,11 +72,15 @@ fun FoundCard(item: FoundItem, modifier: Modifier = Modifier) {
 @Composable
 private fun EggPicture(id: EasterEggId) {
     val sprite = when (id) {
-        EasterEggId.BlackCat -> EggSprite.BlackCat
+        EasterEggId.BlackCat -> EggSprite.PistachoPeeking
         EasterEggId.Pigeon -> EggSprite.Pigeon
         EasterEggId.Wire -> EggSprite.Wire
         EasterEggId.Roma -> EggSprite.Roma
         EasterEggId.Uiiai -> EggSprite.Uiiai
+        EasterEggId.Granny -> EggSprite.Granny
+        EasterEggId.Cockroach -> EggSprite.Cockroach
+        EasterEggId.SadCat -> EggSprite.GrayCat
+        EasterEggId.Alexa -> EggSprite.Alexa
         EasterEggId.ImpatientDoor -> null
     }
     if (sprite == null) {
@@ -94,6 +98,10 @@ private fun EasterEggId.texts() = when (this) {
     EasterEggId.Wire -> EggTexts(R.string.egg_wire_name, R.string.egg_wire_found, R.string.egg_wire_hint)
     EasterEggId.Roma -> EggTexts(R.string.egg_roma_name, R.string.egg_roma_found, R.string.egg_roma_hint)
     EasterEggId.Uiiai -> EggTexts(R.string.egg_uiiai_name, R.string.egg_uiiai_found, R.string.egg_uiiai_hint)
+    EasterEggId.Granny -> EggTexts(R.string.egg_granny_name, R.string.egg_granny_found, R.string.egg_granny_hint)
+    EasterEggId.Cockroach -> EggTexts(R.string.egg_cockroach_name, R.string.egg_cockroach_found, R.string.egg_cockroach_hint)
+    EasterEggId.SadCat -> EggTexts(R.string.egg_sadcat_name, R.string.egg_sadcat_found, R.string.egg_sadcat_hint)
+    EasterEggId.Alexa -> EggTexts(R.string.egg_alexa_name, R.string.egg_alexa_found, R.string.egg_alexa_hint)
     EasterEggId.ImpatientDoor -> EggTexts(R.string.egg_door_name, R.string.egg_door_found, R.string.egg_door_hint)
 }
 

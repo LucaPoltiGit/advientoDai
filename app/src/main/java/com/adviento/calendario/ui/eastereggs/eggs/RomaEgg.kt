@@ -35,13 +35,14 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import com.adviento.calendario.ui.theme.EggPalette
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-private val ROMA_SIZE = 108.dp
+private val ROMA_SIZE = 118.dp
 private val HAY_SIZE = 44.dp
 private const val BALES = 3
 
@@ -87,7 +88,7 @@ fun RomaEgg(onEat: () -> Unit, onFound: () -> Unit, modifier: Modifier = Modifie
 
         EggSpriteImage(
             sprite = EggSprite.Roma,
-            frame = if (reduced) 0f else chew * happy.value.let { if (it in 0.01f..0.99f) 1f else 0.3f },
+            pose = EggPose(mouth = if (reduced) 0f else chew * happy.value.let { if (it in 0.01f..0.99f) 1f else 0.3f }),
             contentDescription = stringResource(R.string.egg_roma_name),
             modifier = Modifier
                 .align(Alignment.BottomEnd)

@@ -1,0 +1,8 @@
+Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
+
+  mala_persona.mp3  -> la abuela que se cae (se reproduce una vez)
+  melancolico.mp3   -> el gatito gris que se va (el gato tarda lo que dure el audio)
+  uiiai.mp3         -> la fiesta del gatito uiiai (tres toques en la pantalla la cortan)
+  no_rey.mp3        -> Alexa (llueve desde la mitad del audio hasta que termina)
+
+Si falta alguno, la app funciona igual con duraciones por defecto.

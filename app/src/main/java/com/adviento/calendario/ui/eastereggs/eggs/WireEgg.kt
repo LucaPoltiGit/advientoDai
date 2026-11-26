@@ -26,6 +26,7 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import com.adviento.calendario.ui.theme.EggPalette
 import kotlinx.coroutines.launch
@@ -58,18 +59,21 @@ fun WireEgg(onZap: () -> Unit, modifier: Modifier = Modifier) {
         ),
         label = "chispa",
     )
-    Box(modifier.size(width = 150.dp, height = 96.dp)) {
+    Box(modifier.size(width = 170.dp, height = 110.dp)) {
         EggSpriteImage(
             sprite = EggSprite.Wire,
-            frame = when {
-                burst.value > 0f -> 1f
-                reduced -> 0f
-                else -> flicker
-            },
+            pose = EggPose(
+                glow = when {
+                    burst.value > 0f -> 1f - burst.value * 0.5f
+                    reduced -> 0f
+                    else -> flicker
+                },
+                spin = burst.value,
+            ),
             contentDescription = stringResource(R.string.egg_wire_name),
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .size(width = 132.dp, height = 66.dp)
+                .size(width = 150.dp, height = 75.dp)
                 .graphicsLayer {
                     transformOrigin = TransformOrigin(0f, 0.7f)
                     rotationZ = if (reduced) 0f else sway * 3f

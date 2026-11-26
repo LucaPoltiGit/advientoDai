@@ -48,6 +48,10 @@ private fun EasterEggId.testerLabel(): Int = when (this) {
     EasterEggId.Wire -> R.string.egg_wire_name
     EasterEggId.Roma -> R.string.egg_roma_name
     EasterEggId.Uiiai -> R.string.egg_uiiai_name
+    EasterEggId.Granny -> R.string.egg_granny_name
+    EasterEggId.Cockroach -> R.string.egg_cockroach_name
+    EasterEggId.SadCat -> R.string.egg_sadcat_name
+    EasterEggId.Alexa -> R.string.egg_alexa_name
     EasterEggId.ImpatientDoor -> R.string.egg_door_name
 }
 

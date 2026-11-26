@@ -56,6 +56,7 @@ fun CalendarNavigation(
             onDismissNotificationPrompt = viewModel::onNotificationPromptDismissed,
             onEasterEggFound = viewModel::onEasterEggFound,
             onEasterEggSound = { effect -> if (ready?.soundEnabled == true) container.soundEffects.play(effect) },
+            onPlayClip = container.clipPlayer,
         ),
     )
 }

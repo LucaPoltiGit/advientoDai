@@ -1,15 +1,17 @@
 package com.adviento.calendario.ui.eastereggs.eggs
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
@@ -18,38 +20,37 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import kotlinx.coroutines.launch
 
 private const val TAPS_TO_SPIN = 5
 private const val TAP_WINDOW_MILLIS = 3_000L
-private const val SPIN_MILLIS = 6_000
-private const val TURNS = 14
 
-/** Gatito sentado. Con varios toques seguidos se pone a girar, suena música y el fondo cambia de color. */
+/** Gatito uiiai sentado; con varios toques seguidos arranca la fiesta (la dibuja [UiiaiParty]). */
 @Composable
-fun UiiaiEgg(onPartyStart: () -> Unit, onPartyEnd: () -> Unit, modifier: Modifier = Modifier) {
+fun UiiaiEgg(onPartyStart: () -> Unit, modifier: Modifier = Modifier) {
     val reduced = rememberReducedMotion()
     val scope = rememberCoroutineScope()
     val squish = remember { Animatable(0f) }
-    val spin = remember { Animatable(0f) }
     val taps = remember { ArrayDeque<Long>() }
-    var spinning by remember { mutableStateOf(false) }
-
+    val wave by rememberInfiniteTransition(label = "uiiai").animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "cola",
+    )
     EggSpriteImage(
         sprite = EggSprite.Uiiai,
+        pose = EggPose(wave = if (reduced) 0.5f else wave),
         contentDescription = stringResource(R.string.egg_uiiai_name),
         modifier = modifier
-            .size(96.dp)
+            .size(110.dp)
             .graphicsLayer {
-                rotationY = spin.value * 360f * TURNS
-                cameraDistance = 14f * density
-                val s = 1f - squish.value * 0.12f
-                scaleX = s
+                scaleX = 1f - squish.value * 0.12f
                 scaleY = 1f + squish.value * 0.06f
             }
             .eggClickable(stringResource(R.string.egg_touch)) {
-                if (spinning) return@eggClickable
                 val now = System.currentTimeMillis()
                 taps.addLast(now)
                 while (taps.isNotEmpty() && now - taps.first() > TAP_WINDOW_MILLIS) taps.removeFirst()
@@ -59,19 +60,7 @@ fun UiiaiEgg(onPartyStart: () -> Unit, onPartyEnd: () -> Unit, modifier: Modifie
                 }
                 if (taps.size >= TAPS_TO_SPIN) {
                     taps.clear()
-                    spinning = true
                     onPartyStart()
-                    scope.launch {
-                        spin.snapTo(0f)
-                        if (reduced) {
-                            kotlinx.coroutines.delay(SPIN_MILLIS.toLong())
-                        } else {
-                            spin.animateTo(1f, tween(SPIN_MILLIS, easing = LinearEasing))
-                        }
-                        spin.snapTo(0f)
-                        spinning = false
-                        onPartyEnd()
-                    }
                 }
             },
     )

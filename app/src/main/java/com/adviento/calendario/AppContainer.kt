@@ -36,7 +36,11 @@ import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.notifications.DoorNotifier
 import com.adviento.calendario.notifications.ReminderController
 import com.adviento.calendario.notifications.UnlockAlarmScheduler
+import com.adviento.calendario.sound.AssetClipPlayer
+import com.adviento.calendario.sound.ClipPlayer
+import com.adviento.calendario.sound.EggClip
 import com.adviento.calendario.sound.GeneratedSoundEffects
+import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.sound.SoundEffects
 import android.util.Log
 import java.io.IOException
@@ -47,6 +51,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -71,6 +76,14 @@ class AppContainer(context: Context) {
     }
 
     val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
+
+    /** Audios de los easter eggs; respetan el silencio y sin archivo usan una duración por defecto. */
+    val clipPlayer: ClipPlayer = AssetClipPlayer(
+        context = appContext,
+        isSoundEnabled = { appSettingsRepository.settings.first().soundEnabled },
+        onMissing = { if (it == EggClip.Uiiai) soundEffects.play(SoundEffect.UiiaiMusic) },
+        ioDispatcher = Dispatchers.IO,
+    )
 
     val easterEggRepository: EasterEggRepository by lazy {
         DataStoreEasterEggRepository(easterEggDataStore(dataFile("eggs.json"), ioScope))

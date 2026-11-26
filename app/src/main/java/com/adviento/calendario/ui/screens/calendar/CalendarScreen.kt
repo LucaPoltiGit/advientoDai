@@ -31,7 +31,12 @@ import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.MessagePanel
+import com.adviento.calendario.sound.ClipPlayer
+import com.adviento.calendario.sound.SilentClipSession
+import com.adviento.calendario.ui.eastereggs.EggEffects
 import com.adviento.calendario.ui.eastereggs.EasterEggStage
+import com.adviento.calendario.ui.eastereggs.RainOverlay
+import com.adviento.calendario.ui.eastereggs.UiiaiParty
 import com.adviento.calendario.ui.eastereggs.WhiteFlash
 import com.adviento.calendario.ui.screens.calendar.components.CalendarDoorGrid
 import com.adviento.calendario.ui.screens.calendar.components.CalendarHeader
@@ -53,6 +58,7 @@ data class CalendarActions(
     val onDismissNotificationPrompt: () -> Unit = {},
     val onEasterEggFound: (EasterEggId) -> Unit = {},
     val onEasterEggSound: (SoundEffect) -> Unit = {},
+    val onPlayClip: ClipPlayer = ClipPlayer { SilentClipSession(it.fallbackMillis) },
 )
 
 @Composable
@@ -87,6 +93,7 @@ private fun CalendarContent(
 ) {
     var party by remember { mutableStateOf(false) }
     var flashes by remember { mutableIntStateOf(0) }
+    var rain by remember { mutableStateOf(false) }
     Box(
         modifier
             .fillMaxSize()
@@ -111,12 +118,19 @@ private fun CalendarContent(
             )
             EasterEggStage(
                 egg = state.easterEgg,
+                partyActive = party,
+                effects = EggEffects(
+                    playClip = actions.onPlayClip,
+                    onSound = actions.onEasterEggSound,
+                    onFlash = { flashes++ },
+                    onRainChange = { rain = it },
+                    onPartyStart = { party = true },
+                ),
                 onFound = actions.onEasterEggFound,
-                onSound = actions.onEasterEggSound,
-                onPartyChange = { party = it },
-                onFlash = { flashes++ },
             )
         }
+        RainOverlay(rain)
+        if (party) UiiaiParty(actions.onPlayClip, onFinished = { party = false })
         state.lockedNotice?.let {
             LockedNoticeBanner(
                 notice = it,

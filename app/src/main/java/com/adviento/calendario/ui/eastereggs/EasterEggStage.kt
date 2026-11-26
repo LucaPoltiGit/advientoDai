@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -15,68 +14,79 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.adviento.calendario.model.EasterEggId
+import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.rememberReducedMotion
+import com.adviento.calendario.ui.eastereggs.eggs.AlexaEgg
 import com.adviento.calendario.ui.eastereggs.eggs.BlackCatEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CockroachEgg
+import com.adviento.calendario.ui.eastereggs.eggs.GrannyEgg
 import com.adviento.calendario.ui.eastereggs.eggs.PigeonEgg
 import com.adviento.calendario.ui.eastereggs.eggs.RomaEgg
+import com.adviento.calendario.ui.eastereggs.eggs.SadCatEgg
 import com.adviento.calendario.ui.eastereggs.eggs.UiiaiEgg
 import com.adviento.calendario.ui.eastereggs.eggs.WireEgg
 import com.adviento.calendario.ui.theme.EggPalette
 
+/** Lo que un easter egg puede pedirle a la pantalla que lo contiene. */
+data class EggEffects(
+    val playClip: ClipPlayer,
+    val onSound: (SoundEffect) -> Unit,
+    val onFlash: () -> Unit,
+    val onRainChange: (Boolean) -> Unit,
+    val onPartyStart: () -> Unit,
+)
+
 /**
- * Escenario al pie del calendario con el easter egg de la sesión. El destello del cable lo dibuja
- * quien lo contiene con [WhiteFlash], para que cubra toda la pantalla.
+ * Escenario al pie del calendario con el easter egg de la sesión. Los efectos que ocupan toda la
+ * pantalla (destello, lluvia, fiesta del uiiai) los dibuja quien lo contiene.
  */
 @Composable
 fun EasterEggStage(
     egg: EasterEggId?,
+    partyActive: Boolean,
+    effects: EggEffects,
     onFound: (EasterEggId) -> Unit,
-    onSound: (SoundEffect) -> Unit,
-    onPartyChange: (Boolean) -> Unit,
-    onFlash: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (egg == null || egg == EasterEggId.ImpatientDoor) return
+    val found = { onFound(egg) }
     Box(modifier.fillMaxWidth().height(STAGE_HEIGHT)) {
-        val edge = Modifier.padding(bottom = 8.dp)
         when (egg) {
-            EasterEggId.BlackCat -> BlackCatEgg(
-                onFound = { onFound(egg) },
-                modifier = Modifier.align(Alignment.CenterEnd),
-            )
-            EasterEggId.Pigeon -> PigeonEgg(
-                onFound = { onFound(egg) },
-                modifier = edge.align(Alignment.BottomStart),
-            )
+            EasterEggId.BlackCat -> BlackCatEgg(found, Modifier.align(Alignment.CenterEnd))
+            EasterEggId.Pigeon -> PigeonEgg(found, Modifier.align(Alignment.BottomStart))
             EasterEggId.Wire -> WireEgg(
                 onZap = {
-                    onFlash()
-                    onSound(SoundEffect.Zap)
-                    onFound(egg)
+                    effects.onFlash()
+                    effects.onSound(SoundEffect.Zap)
+                    found()
                 },
-                modifier = edge.align(Alignment.BottomStart),
+                modifier = Modifier.align(Alignment.BottomStart),
             )
             EasterEggId.Roma -> RomaEgg(
-                onEat = { onSound(SoundEffect.Munch) },
-                onFound = { onFound(egg) },
-                modifier = edge.align(Alignment.BottomEnd),
+                onEat = { effects.onSound(SoundEffect.Munch) },
+                onFound = found,
+                modifier = Modifier.align(Alignment.BottomEnd),
             )
-            EasterEggId.Uiiai -> UiiaiEgg(
-                onPartyStart = {
-                    onPartyChange(true)
-                    onSound(SoundEffect.UiiaiMusic)
-                    onFound(egg)
-                },
-                onPartyEnd = { onPartyChange(false) },
-                modifier = edge.align(Alignment.BottomEnd),
-            )
+            EasterEggId.Uiiai -> if (!partyActive) {
+                UiiaiEgg(
+                    onPartyStart = {
+                        found()
+                        effects.onPartyStart()
+                    },
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                )
+            }
+            EasterEggId.Granny -> GrannyEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Cockroach -> CockroachEgg(found, Modifier.align(Alignment.BottomStart))
+            EasterEggId.SadCat -> SadCatEgg(effects.playClip, found, Modifier.align(Alignment.BottomStart))
+            EasterEggId.Alexa -> AlexaEgg(effects.playClip, effects.onRainChange, found, Modifier.align(Alignment.BottomEnd))
             EasterEggId.ImpatientDoor -> Unit
         }
     }
 }
 
-private val STAGE_HEIGHT = 136.dp
+private val STAGE_HEIGHT = 156.dp
 
 /** Destello blanco breve; con animaciones reducidas es más suave. */
 @Composable
