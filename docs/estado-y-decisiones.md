@@ -1,7 +1,8 @@
 # Estado y decisiones — 2026-11-25
 
 ## Estado
-**Pasos 1 y 2 terminados.** Próximo: **Paso 3** (Álbum de Dibujos, Galería de Vales, Stickers + WhatsApp, barra inferior).
+**Pasos 1, 2 y 3 terminados**, pendientes de la revisión funcional de la persona a cargo. Próximo: **Paso 4** (notificaciones a las 00:00).
+- Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Stickers (`stickers/`). El detalle del día, el del dibujo y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
@@ -23,6 +24,19 @@
 - Código correcto: lluvia dorada (sin regalo) o papelitos de colores (con regalo) y la vista baja hasta lo revelado. El regalo va primero.
 - Sonidos sintetizados en `sound/GeneratedSoundEffects.kt` (reemplazables); el silencio se guarda en `app_settings.json`.
 - Dibujos y stickers muestran un marcador de lugar con el título hasta que existan los archivos.
+
+## Reglas implementadas (Paso 3)
+- Álbum: solo dibujos revelados, en orden de día. Nota (en blanco = sin nota) y foto de la galería con permiso persistente; ambas solo para dibujos revelados.
+- Vales: los de puertas abiertas, separados en disponibles y canjeados.
+- Stickers: los de días revelados, acumulados en packs de hasta 30 (`adviento_1`, `adviento_2`…). Un pack se puede agregar si tiene 3 o más, todos los archivos cumplen las reglas y WhatsApp está instalado.
+- Reglas de WhatsApp en `stickers/StickerRules.kt`: sticker WebP 512 × 512 ≤ 100 KB con 1 a 3 emojis; ícono PNG 96 × 96 ≤ 50 KB. La pantalla lista cada archivo con problemas.
+- `stickers/StickerContentProvider.kt` expone los packs a WhatsApp (lee el progreso que muestra la app; en debug puede ser el del Tester). `webp` y `png` quedan sin comprimir en el APK.
+- Imágenes con Coil desde `assets/`; si falta el archivo se ve el marcador de lugar.
+
+## Cómo cargar el contenido real
+- Dibujos: `app/src/main/assets/drawings/dia_01.webp` … `dia_24.webp` (o cambiar la ruta en `calendario.json`). Cualquier formato que Android lea sirve; se ven cuadrados.
+- Stickers: los archivos que nombra cada día en `calendario.json` (`stickers/dia_NN_M.webp`), más el ícono `stickers/tray.png`.
+- Textos, códigos, vales, regalos, emojis y datos del pack: `app/src/main/assets/calendario.json`.
 
 ## Estética (aprobada en curso)
 - Cajitas cuadradas tipo calendario de regalo (referencia local en `ejemplos de estilo/`, fuera de Git): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
