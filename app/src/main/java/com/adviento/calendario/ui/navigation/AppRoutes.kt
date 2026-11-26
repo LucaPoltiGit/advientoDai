@@ -9,4 +9,16 @@ data object CalendarRoute
 data class DayRoute(val day: Int)
 
 @Serializable
+data object AlbumRoute
+
+@Serializable
+data class DrawingRoute(val day: Int)
+
+@Serializable
+data object VouchersRoute
+
+@Serializable
+data object StickersRoute
+
+@Serializable
 data object TesterRoute

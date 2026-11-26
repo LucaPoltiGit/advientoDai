@@ -1,4 +1,9 @@
 {
+  "stickerPack": {
+    "name": "Calendario de Adviento",
+    "publisher": "Con cariño",
+    "trayIcon": "stickers/tray.png"
+  },
   "days": [
     {
       "day": 1,
@@ -10,7 +15,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_01_1.webp",
-          "description": "Sticker de estrella"
+          "description": "Sticker de estrella",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -33,7 +41,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_02_1.webp",
-          "description": "Sticker de mate"
+          "description": "Sticker de mate",
+          "emojis": [
+            "🎁"
+          ]
         }
       ],
       "voucher": {
@@ -53,7 +64,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_03_1.webp",
-          "description": "Sticker de nube"
+          "description": "Sticker de nube",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -73,7 +87,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_04_1.webp",
-          "description": "Sticker de cometa"
+          "description": "Sticker de cometa",
+          "emojis": [
+            "🎄"
+          ]
         }
       ],
       "voucher": {
@@ -93,7 +110,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_05_1.webp",
-          "description": "Sticker de faro"
+          "description": "Sticker de faro",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -113,11 +133,18 @@
       "stickers": [
         {
           "asset": "stickers/dia_06_1.webp",
-          "description": "Sticker de gato"
+          "description": "Sticker de gato",
+          "emojis": [
+            "🎁"
+          ]
         },
         {
           "asset": "stickers/dia_06_2.webp",
-          "description": "Otro sticker de gato"
+          "description": "Otro sticker de gato",
+          "emojis": [
+            "🎁",
+            "✨"
+          ]
         }
       ],
       "voucher": {
@@ -140,7 +167,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_07_1.webp",
-          "description": "Sticker de luna"
+          "description": "Sticker de luna",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -160,7 +190,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_08_1.webp",
-          "description": "Sticker de pino"
+          "description": "Sticker de pino",
+          "emojis": [
+            "🎄"
+          ]
         }
       ],
       "voucher": {
@@ -180,7 +213,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_09_1.webp",
-          "description": "Sticker de limonada"
+          "description": "Sticker de limonada",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -200,7 +236,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_10_1.webp",
-          "description": "Sticker de barco"
+          "description": "Sticker de barco",
+          "emojis": [
+            "🎁"
+          ]
         }
       ],
       "voucher": {
@@ -220,7 +259,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_11_1.webp",
-          "description": "Sticker de libro"
+          "description": "Sticker de libro",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -240,11 +282,18 @@
       "stickers": [
         {
           "asset": "stickers/dia_12_1.webp",
-          "description": "Sticker de campana"
+          "description": "Sticker de campana",
+          "emojis": [
+            "🎄"
+          ]
         },
         {
           "asset": "stickers/dia_12_2.webp",
-          "description": "Otro sticker de campana"
+          "description": "Otro sticker de campana",
+          "emojis": [
+            "🎄",
+            "✨"
+          ]
         }
       ],
       "voucher": {
@@ -268,7 +317,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_13_1.webp",
-          "description": "Sticker de hoja"
+          "description": "Sticker de hoja",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -288,7 +340,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_14_1.webp",
-          "description": "Sticker de guitarra"
+          "description": "Sticker de guitarra",
+          "emojis": [
+            "🎁"
+          ]
         }
       ],
       "voucher": {
@@ -308,7 +363,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_15_1.webp",
-          "description": "Sticker de pan"
+          "description": "Sticker de pan",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -328,7 +386,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_16_1.webp",
-          "description": "Sticker de bicicleta"
+          "description": "Sticker de bicicleta",
+          "emojis": [
+            "🎄"
+          ]
         }
       ],
       "voucher": {
@@ -348,7 +409,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_17_1.webp",
-          "description": "Sticker de caracol"
+          "description": "Sticker de caracol",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -368,11 +432,18 @@
       "stickers": [
         {
           "asset": "stickers/dia_18_1.webp",
-          "description": "Sticker de helado"
+          "description": "Sticker de helado",
+          "emojis": [
+            "🎁"
+          ]
         },
         {
           "asset": "stickers/dia_18_2.webp",
-          "description": "Otro sticker de helado"
+          "description": "Otro sticker de helado",
+          "emojis": [
+            "🎁",
+            "✨"
+          ]
         }
       ],
       "voucher": {
@@ -395,7 +466,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_19_1.webp",
-          "description": "Sticker de mapa"
+          "description": "Sticker de mapa",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -415,7 +489,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_20_1.webp",
-          "description": "Sticker de reloj"
+          "description": "Sticker de reloj",
+          "emojis": [
+            "🎄"
+          ]
         }
       ],
       "voucher": {
@@ -435,7 +512,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_21_1.webp",
-          "description": "Sticker de sol"
+          "description": "Sticker de sol",
+          "emojis": [
+            "⭐"
+          ]
         }
       ],
       "voucher": {
@@ -455,7 +535,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_22_1.webp",
-          "description": "Sticker de farol"
+          "description": "Sticker de farol",
+          "emojis": [
+            "🎁"
+          ]
         }
       ],
       "voucher": {
@@ -475,7 +558,10 @@
       "stickers": [
         {
           "asset": "stickers/dia_23_1.webp",
-          "description": "Sticker de moño"
+          "description": "Sticker de moño",
+          "emojis": [
+            "❤️"
+          ]
         }
       ],
       "voucher": {
@@ -495,11 +581,18 @@
       "stickers": [
         {
           "asset": "stickers/dia_24_1.webp",
-          "description": "Sticker de nochebuena"
+          "description": "Sticker de nochebuena",
+          "emojis": [
+            "🎄"
+          ]
         },
         {
           "asset": "stickers/dia_24_2.webp",
-          "description": "Otro sticker de nochebuena"
+          "description": "Otro sticker de nochebuena",
+          "emojis": [
+            "🎄",
+            "✨"
+          ]
         }
       ],
       "voucher": {

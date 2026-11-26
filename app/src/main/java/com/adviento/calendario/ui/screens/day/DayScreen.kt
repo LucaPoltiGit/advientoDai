@@ -40,7 +40,7 @@ import com.adviento.calendario.ui.screens.day.components.CodeEntryCard
 import com.adviento.calendario.ui.screens.day.components.HintCard
 import com.adviento.calendario.ui.screens.day.components.PhraseBlock
 import com.adviento.calendario.ui.screens.day.components.RevealedContent
-import com.adviento.calendario.ui.screens.day.components.VoucherTicket
+import com.adviento.calendario.ui.components.VoucherTicket
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 import java.time.Instant

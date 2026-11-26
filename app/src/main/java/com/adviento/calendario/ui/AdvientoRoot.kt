@@ -1,9 +1,16 @@
 package com.adviento.calendario.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.adviento.calendario.AppContainer
 import com.adviento.calendario.ui.navigation.AppNavHost
+import com.adviento.calendario.ui.navigation.TopLevelDestination
+import com.adviento.calendario.ui.scaffold.AppBottomBar
 import com.adviento.calendario.ui.scaffold.AppScaffold
 import com.adviento.calendario.ui.theme.AdvientoTheme
 
@@ -11,6 +18,23 @@ import com.adviento.calendario.ui.theme.AdvientoTheme
 fun AdvientoRoot(container: AppContainer) {
     AdvientoTheme {
         val navController = rememberNavController()
-        AppScaffold { modifier -> AppNavHost(navController, container, modifier) }
+        val entry by navController.currentBackStackEntryAsState()
+        val current = TopLevelDestination.entries.firstOrNull { destination ->
+            entry?.destination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
+        }
+        AppScaffold(
+            bottomBar = {
+                // Solo en las pantallas principales; el detalle y el Tester ocupan toda la pantalla.
+                if (current != null) {
+                    AppBottomBar(current) { destination ->
+                        navController.navigate(destination.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                }
+            },
+        ) { modifier -> AppNavHost(navController, container, modifier) }
     }
 }

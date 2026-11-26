@@ -17,6 +17,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -28,6 +30,9 @@ import com.adviento.calendario.model.PhysicalGift
 import com.adviento.calendario.model.Sticker
 import com.adviento.calendario.model.Voucher
 import com.adviento.calendario.ui.components.AdventDoor
+import com.adviento.calendario.ui.components.AppImage
+import com.adviento.calendario.ui.components.DrawingPlaceholder
+import com.adviento.calendario.ui.components.ImageSource
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.theme.AdvientoTheme
@@ -46,27 +51,15 @@ fun RevealedContent(day: AdventDay, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.secondary,
             )
-            Surface(
+            AppImage(
+                source = ImageSource.Asset(day.drawing.asset),
+                contentDescription = day.drawing.title,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .aspectRatio(4f / 3f),
-                shape = MaterialTheme.shapes.medium,
-                color = AdvientoThemeExtras.doorColors.paper,
-                contentColor = AdvientoThemeExtras.doorColors.onPaper,
-            ) {
-                Column(
-                    Modifier.padding(Spacing.md),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(Spacing.sm, Alignment.CenterVertically),
-                ) {
-                    Text(day.drawing.title, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-                    Text(
-                        stringResource(R.string.drawing_placeholder),
-                        style = MaterialTheme.typography.bodyMedium,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
+                    .aspectRatio(1f)
+                    .clip(MaterialTheme.shapes.medium),
+            ) { DrawingPlaceholder(day.drawing.title, stringResource(R.string.drawing_placeholder)) }
         }
         SectionCard {
             Text(

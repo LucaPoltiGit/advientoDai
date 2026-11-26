@@ -11,9 +11,10 @@ import androidx.compose.ui.Modifier
 @Composable
 fun AppScaffold(
     modifier: Modifier = Modifier,
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (Modifier) -> Unit,
 ) {
-    Scaffold(modifier = modifier.fillMaxSize()) { padding ->
+    Scaffold(modifier = modifier.fillMaxSize(), bottomBar = bottomBar) { padding ->
         content(
             Modifier
                 .fillMaxSize()

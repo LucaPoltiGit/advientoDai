@@ -8,9 +8,13 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.adviento.calendario.AppContainer
 import com.adviento.calendario.BuildConfig
+import com.adviento.calendario.ui.screens.album.AlbumNavigation
 import com.adviento.calendario.ui.screens.calendar.CalendarNavigation
 import com.adviento.calendario.ui.screens.day.DayNavigation
+import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
+import com.adviento.calendario.ui.screens.stickers.StickersNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
+import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
 
 @Composable
 fun AppNavHost(
@@ -18,6 +22,7 @@ fun AppNavHost(
     container: AppContainer,
     modifier: Modifier = Modifier,
 ) {
+    val back: () -> Unit = { navController.popBackStack() }
     NavHost(navController, startDestination = CalendarRoute, modifier = modifier) {
         composable<CalendarRoute> {
             CalendarNavigation(
@@ -26,9 +31,13 @@ fun AppNavHost(
                 onOpenTester = if (BuildConfig.DEBUG) ({ navController.navigate(TesterRoute) }) else null,
             )
         }
-        composable<DayRoute> { entry ->
-            DayNavigation(container, entry.toRoute<DayRoute>().day, onBack = { navController.popBackStack() })
+        composable<DayRoute> { entry -> DayNavigation(container, entry.toRoute<DayRoute>().day, onBack = back) }
+        composable<AlbumRoute> { AlbumNavigation(container, onOpenDrawing = { navController.navigate(DrawingRoute(it)) }) }
+        composable<DrawingRoute> { entry ->
+            DrawingNavigation(container, entry.toRoute<DrawingRoute>().day, onBack = back)
         }
+        composable<VouchersRoute> { VouchersNavigation(container) }
+        composable<StickersRoute> { StickersNavigation(container) }
         if (BuildConfig.DEBUG) {
             composable<TesterRoute> { TesterNavigation(container) }
         }

@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.day.components
+package com.adviento.calendario.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
 import com.adviento.calendario.model.Voucher
-import com.adviento.calendario.ui.components.SwitchRow
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 import com.adviento.calendario.ui.theme.TicketShape

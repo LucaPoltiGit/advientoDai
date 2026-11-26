@@ -23,10 +23,14 @@ import com.adviento.calendario.domain.time.SystemAppClock
 import com.adviento.calendario.domain.time.TesterDoorAccess
 import com.adviento.calendario.domain.time.UnlockPolicy
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
+import com.adviento.calendario.domain.usecase.SaveDrawingNoteUseCase
+import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
 import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffects
+import com.adviento.calendario.stickers.AssetStickerInspector
+import com.adviento.calendario.stickers.StickerInspector
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +60,8 @@ class AppContainer(context: Context) {
     }
 
     val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
+
+    val stickerInspector: StickerInspector = AssetStickerInspector(appContext.assets, Dispatchers.IO)
 
     /** Solo la versión debug puede mostrar en la app los datos del Tester. */
     val usingTesterData: Flow<Boolean> by lazy {
@@ -99,6 +105,8 @@ class CalendarSession(
     val openDoor = OpenDoorUseCase(progressRepository, doorAccess, clock)
     val validateCode = ValidateCodeUseCase(progressRepository, clock)
     val setVoucherRedeemed = SetVoucherRedeemedUseCase(progressRepository, clock)
+    val saveDrawingNote = SaveDrawingNoteUseCase(progressRepository)
+    val setDrawingPhoto = SetDrawingPhotoUseCase(progressRepository)
 }
 
 class TesterContainer(

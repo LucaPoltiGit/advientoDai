@@ -79,4 +79,67 @@
 
     <string name="tester_use_in_app">Usar las pruebas en la app</string>
     <string name="tester_use_in_app_body">El calendario muestra el día simulado y el progreso del Tester. Resetear lo apaga.</string>
+    <string name="nav_calendar">Calendario</string>
+    <string name="nav_album">Dibujos</string>
+    <string name="nav_vouchers">Vales</string>
+    <string name="nav_stickers">Stickers</string>
+    <string name="list_separator">, </string>
+
+    <string name="album_title">Álbum de dibujos</string>
+    <plurals name="album_count">
+        <item quantity="one">%1$d de %2$d dibujos</item>
+        <item quantity="many">%1$d de %2$d dibujos</item>
+        <item quantity="other">%1$d de %2$d dibujos</item>
+    </plurals>
+    <string name="album_empty">Todavía no hay dibujos. Cada uno se suma cuando acertás el código de su día.</string>
+    <string name="album_has_note">con nota</string>
+    <string name="album_has_photo">con foto</string>
+
+    <string name="drawing_unavailable_title">Este dibujo todavía no se reveló</string>
+    <string name="drawing_unavailable_body">Abrí su puerta en el calendario y probá el código del día.</string>
+    <string name="drawing_note_title">Nota</string>
+    <string name="drawing_note_hint">¿Qué te hizo acordar este dibujo?</string>
+    <string name="drawing_note_save">Guardar nota</string>
+    <string name="drawing_note_saved">Nota guardada</string>
+    <string name="drawing_photo_title">Foto del día</string>
+    <string name="drawing_photo_hint">Sumá una foto de cuando lo encontraste.</string>
+    <string name="drawing_photo_add">Elegir foto</string>
+    <string name="drawing_photo_change">Cambiar foto</string>
+    <string name="drawing_photo_remove">Quitar foto</string>
+    <string name="drawing_photo_missing">No se pudo abrir la foto</string>
+
+    <string name="vouchers_title">Vales</string>
+    <plurals name="vouchers_pending">
+        <item quantity="one">Falta salir %1$d vale.</item>
+        <item quantity="many">Faltan salir %1$d de vales.</item>
+        <item quantity="other">Faltan salir %1$d vales.</item>
+    </plurals>
+    <string name="vouchers_empty">Todavía no hay vales. Cada puerta que abras trae uno.</string>
+    <string name="vouchers_available_section">Disponibles</string>
+    <string name="vouchers_redeemed_section">Canjeados</string>
+
+    <string name="stickers_title">Stickers</string>
+    <plurals name="stickers_count">
+        <item quantity="one">%1$d sticker</item>
+        <item quantity="many">%1$d de stickers</item>
+        <item quantity="other">%1$d stickers</item>
+    </plurals>
+    <string name="stickers_empty">Todavía no hay stickers. Se suman cuando acertás el código de cada día.</string>
+    <string name="stickers_pack_label">Pack para WhatsApp</string>
+    <plurals name="stickers_missing">
+        <item quantity="one">Falta %1$d sticker para el mínimo de 3.</item>
+        <item quantity="many">Faltan %1$d de stickers para el mínimo de 3.</item>
+        <item quantity="other">Faltan %1$d stickers para el mínimo de 3.</item>
+    </plurals>
+    <string name="stickers_problems_title">Hay archivos para corregir:</string>
+    <string name="stickers_add">Agregar a WhatsApp</string>
+    <string name="stickers_whatsapp_missing">WhatsApp no está instalado en este celular.</string>
+    <string name="stickers_added">Listo: el pack quedó en WhatsApp.</string>
+    <string name="stickers_cancelled">El pack no se agregó. Podés volver a intentarlo cuando quieras.</string>
+    <string name="stickers_add_failed">WhatsApp no pudo agregar el pack. Revisá los archivos y probá de nuevo.</string>
+    <string name="sticker_problem_missing">%1$s: falta el archivo.</string>
+    <string name="sticker_problem_format">%1$s: tiene que ser %2$s.</string>
+    <string name="sticker_problem_size">%1$s: mide %2$d × %3$d px y tiene que medir %4$d × %4$d.</string>
+    <string name="sticker_problem_weight">%1$s: pesa %2$d KB y el máximo es %3$d KB.</string>
+    <string name="sticker_problem_emojis">%1$s: necesita entre 1 y 3 emojis (ahora: %2$d).</string>
 </resources>

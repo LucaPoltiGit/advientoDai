@@ -26,6 +26,10 @@ android {
         compose = true
         buildConfig = true
     }
+    androidResources {
+        // WhatsApp lee los stickers con openFd: tienen que quedar sin comprimir en el APK.
+        noCompress += listOf("webp", "png")
+    }
 }
 
 kotlin {
@@ -44,6 +48,7 @@ dependencies {
     implementation(libs.androidx.datastore)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.coil.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
