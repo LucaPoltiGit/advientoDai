@@ -32,16 +32,21 @@
 - La pestaña Stickers y el pack de WhatsApp se quitaron por decisión de la persona a cargo; los stickers se ven en el detalle del día.
 
 ## Reglas implementadas (Paso 5: easter eggs)
-- Cada apertura de la app (no al rotar) sortea uno entre gatito negro, palomita, cablecito, Roma y gatito uiiai, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
-- Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas). Al completar la interacción quedan encontrados.
-  - Gatito negro: se asoma desde el borde y respira/parpadea; al tocarlo sale corriendo.
-  - Palomita: picotea; al tocarla entra el gatito naranja y blanco y se la lleva.
+- Cada apertura de la app (no al rotar) sortea uno de los 9 del sorteo, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
+- Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas). Al completar la interacción quedan encontrados. Gatos con nombre: **Pistacho** (negro, más chiquito, ojos verdes) y **Almendra** (naranja y blanca).
+  - Pistacho: se asoma desde el borde y respira/parpadea; al tocarlo sale corriendo.
+  - Palomita: picotea; al tocarla entra Almendra y se la lleva.
   - Cablecito: chisporrotea; al tocarlo, destello blanco en toda la pantalla, chispas, "tuxi" y zumbido.
-  - Roma: farditos para dar tocándolos o arrastrándolos; salta, mastica y le salen corazones. Al terminarlos queda encontrada.
-  - Gatito uiiai: 5 toques en 3 s → gira 6 s, suena una melodía propia (no la del meme) y el fondo cambia de color.
+  - Roma (cabrita marroncita clara): farditos para dar tocándolos o arrastrándolos; salta, mastica y le salen corazones.
+  - Gatito uiiai (gris, como Ethel del meme): 5 toques en 3 s → fiesta a pantalla completa con `uiiai.mp3` (sin archivo: 20 s con la melodía generada), gira con la boca abierta, el fondo cambia de color y a los 4 s sale a pasearse por lugares al azar. 3 toques en la pantalla cortan todo.
+  - Abuela con bastón: tambalea; al tocarla se caen el bastón y ella y suena `mala_persona.mp3` una vez. Queda en el piso: no se repite.
+  - Cucaracha: camina de lado a lado; al tocarla entran Almendra y Pistacho atrás, la agarran, dicen "¡Listo, todo bien!" saltando y se van.
+  - Gatito gris: mira su plato vacío; al tocarlo el plato se llena y él se va cabizbajo mientras suena `melancolico.mp3` (tarda lo que dure el audio; sin archivo, 6 s).
+  - Alexa: al tocarla se prende el anillo y suena `no_rey.mp3`; desde la mitad del audio llueve en toda la pantalla hasta que termina (sin archivo, 11 s).
+- Audios en `app/src/main/assets/audios/` (ver `LEEME.txt`). Respetan el silencio de la app; si falta un archivo o el sonido está apagado, todo dura lo mismo sin sonido (`sound/EggClips.kt`).
 - Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
-- Pestaña Encontrados: los 6, con silueta y pista para los que faltan.
-- Personajes dibujados con formas simples (`ui/eastereggs/EggArt.kt`); se reemplazan dejando `assets/eggs/<archivo>.webp` (`gato_negro`, `gato_naranja`, `palomita`, `cable`, `roma`, `fardito`, `gato_uiiai`). Las animaciones son transformaciones, así que funcionan igual con imágenes propias.
+- Pestaña Encontrados: los 10, con silueta y pista para los que faltan.
+- Personajes vectoriales con contorno, sombras y partes animadas por separado (patas, colas, antenas, boca, ojos) en `ui/eastereggs/art/`. Se reemplazan dejando `assets/eggs/<archivo>.webp` (nombres en `ui/eastereggs/EggSprite.kt`); con imagen propia se pierden las partes animadas por separado, pero se mantienen los movimientos de conjunto.
 - Con animaciones del sistema desactivadas: sin movimientos de reposo, reacciones instantáneas y destello más suave.
 - Tester: elegir qué easter egg mostrar y reiniciar encontrados.
 
@@ -59,6 +64,7 @@
 - Dibujos: `app/src/main/assets/drawings/dia_01.webp` … `dia_24.webp` (o cambiar la ruta en `calendario.json`). Cualquier formato que Android lea sirve; se ven cuadrados.
 - Stickers: los archivos que nombra cada día en `calendario.json` (`stickers/dia_NN_M.webp`); por ahora solo se listan con su descripción.
 - Personajes de los easter eggs (opcional): `app/src/main/assets/eggs/<archivo>.webp`, con fondo transparente.
+- Audios de los easter eggs: `app/src/main/assets/audios/` (`mala_persona.mp3`, `melancolico.mp3`, `uiiai.mp3`, `no_rey.mp3`).
 - Textos, códigos, vales y regalos: `app/src/main/assets/calendario.json`.
 
 ## Estética (aprobada en curso)
