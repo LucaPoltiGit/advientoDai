@@ -28,6 +28,7 @@ import com.adviento.calendario.ui.screens.tester.components.ResetButton
 import com.adviento.calendario.ui.screens.tester.components.SimulatedDayControl
 import com.adviento.calendario.ui.screens.tester.components.TesterDayPanel
 import com.adviento.calendario.ui.screens.tester.components.TesterDoorGrid
+import com.adviento.calendario.ui.screens.tester.components.TestNotificationCard
 import com.adviento.calendario.ui.screens.tester.components.UseInAppControl
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -42,6 +43,7 @@ data class TesterActions(
     val onCodeSubmitted: () -> Unit = {},
     val onVoucherRedeemedChanged: (Boolean) -> Unit = {},
     val onReset: () -> Unit = {},
+    val onTestNotification: (Int) -> Unit = {},
 )
 
 @Composable
@@ -89,6 +91,7 @@ private fun TesterContent(state: TesterUiState.Ready, actions: TesterActions, mo
         TesterDoorGrid(state.doors, state.selected.day.day, actions.onDaySelected)
         DoorLegend()
         TesterDayPanel(state, actions)
+        TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
         ResetButton(actions.onReset)
     }
 }

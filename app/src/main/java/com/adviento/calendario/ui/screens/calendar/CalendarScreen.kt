@@ -16,6 +16,7 @@ import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.screens.calendar.components.CalendarDoorGrid
 import com.adviento.calendario.ui.screens.calendar.components.CalendarHeader
 import com.adviento.calendario.ui.screens.calendar.components.LockedNoticeDialog
+import com.adviento.calendario.ui.screens.calendar.components.NotificationPromptCard
 import com.adviento.calendario.ui.screens.calendar.components.TesterDataBanner
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -26,10 +27,17 @@ data class CalendarActions(
     val onNoticeDismissed: () -> Unit = {},
     val onSoundToggled: () -> Unit = {},
     val onOpenTester: (() -> Unit)? = null,
+    val onEnableNotifications: () -> Unit = {},
+    val onDismissNotificationPrompt: () -> Unit = {},
 )
 
 @Composable
-fun CalendarScreen(uiState: CalendarUiState, actions: CalendarActions, modifier: Modifier = Modifier) {
+fun CalendarScreen(
+    uiState: CalendarUiState,
+    actions: CalendarActions,
+    modifier: Modifier = Modifier,
+    showNotificationPrompt: Boolean = false,
+) {
     when (uiState) {
         CalendarUiState.Loading -> Unit
         is CalendarUiState.ContentError -> MessagePanel(
@@ -42,12 +50,17 @@ fun CalendarScreen(uiState: CalendarUiState, actions: CalendarActions, modifier:
             body = stringResource(R.string.storage_error_body),
             modifier = modifier,
         )
-        is CalendarUiState.Ready -> CalendarContent(uiState, actions, modifier)
+        is CalendarUiState.Ready -> CalendarContent(uiState, actions, showNotificationPrompt, modifier)
     }
 }
 
 @Composable
-private fun CalendarContent(state: CalendarUiState.Ready, actions: CalendarActions, modifier: Modifier = Modifier) {
+private fun CalendarContent(
+    state: CalendarUiState.Ready,
+    actions: CalendarActions,
+    showNotificationPrompt: Boolean,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -57,6 +70,9 @@ private fun CalendarContent(state: CalendarUiState.Ready, actions: CalendarActio
     ) {
         CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenTester)
         if (state.usingTesterData) TesterDataBanner()
+        if (showNotificationPrompt) {
+            NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)
+        }
         CalendarDoorGrid(
             doors = state.doors,
             onOpenDay = actions.onOpenDay,
@@ -86,8 +102,11 @@ private fun CalendarPreview() {
                 soundEnabled = true,
                 usingTesterData = true,
                 lockedNotice = null,
+                notificationPromptDismissed = false,
+                notificationPermissionAsked = false,
             ),
             actions = CalendarActions(onOpenTester = {}),
+            showNotificationPrompt = true,
         )
     }
 }

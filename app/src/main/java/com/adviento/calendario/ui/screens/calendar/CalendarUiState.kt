@@ -11,6 +11,8 @@ sealed interface CalendarUiState {
         val soundEnabled: Boolean,
         val usingTesterData: Boolean,
         val lockedNotice: LockedNotice?,
+        val notificationPromptDismissed: Boolean,
+        val notificationPermissionAsked: Boolean,
     ) : CalendarUiState
 }
 

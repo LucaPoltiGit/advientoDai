@@ -142,4 +142,14 @@
     <string name="sticker_problem_size">%1$s: mide %2$d × %3$d px y tiene que medir %4$d × %4$d.</string>
     <string name="sticker_problem_weight">%1$s: pesa %2$d KB y el máximo es %3$d KB.</string>
     <string name="sticker_problem_emojis">%1$s: necesita entre 1 y 3 emojis (ahora: %2$d).</string>
+    <string name="notification_channel_name">Puertas del calendario</string>
+    <string name="notification_channel_description">Avisa a las 00:00 cuando se habilita una puerta nueva.</string>
+    <string name="notification_title">Se abrió la puerta %1$d</string>
+    <string name="notification_text">Ya podés abrirla y buscar su sorpresa.</string>
+    <string name="notification_prompt_title">Enterate a las 00:00</string>
+    <string name="notification_prompt_body">Activá los avisos y el celular te cuenta cuando se habilita cada puerta.</string>
+    <string name="notification_prompt_enable">Activar avisos</string>
+    <string name="notification_prompt_dismiss">Ahora no</string>
+    <string name="tester_test_notification">Probar aviso en 10 segundos</string>
+    <string name="tester_test_notification_body">Programa la alarma real para la puerta elegida. Si no llega, revisá que los avisos estén activados.</string>
 </resources>

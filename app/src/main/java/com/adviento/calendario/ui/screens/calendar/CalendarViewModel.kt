@@ -8,6 +8,7 @@ import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.time.DoorAccess
+import com.adviento.calendario.model.AppSettings
 import com.adviento.calendario.ui.components.doorStatus
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -47,6 +48,8 @@ class CalendarViewModel(
                 soundEnabled = settings.soundEnabled,
                 usingTesterData = usingTester,
                 lockedNotice = notice,
+                notificationPromptDismissed = settings.notificationPromptDismissed,
+                notificationPermissionAsked = settings.notificationPermissionAsked,
             )
         }
     }.catch { error ->
@@ -69,12 +72,18 @@ class CalendarViewModel(
         notice.value = null
     }
 
-    fun onSoundToggled() {
+    fun onSoundToggled() = updateSettings { it.copy(soundEnabled = !it.soundEnabled) }
+
+    fun onNotificationPromptDismissed() = updateSettings { it.copy(notificationPromptDismissed = true) }
+
+    fun onNotificationPermissionRequested() = updateSettings { it.copy(notificationPermissionAsked = true) }
+
+    private fun updateSettings(transform: (AppSettings) -> AppSettings) {
         viewModelScope.launch {
             try {
-                appSettingsRepository.update { it.copy(soundEnabled = !it.soundEnabled) }
+                appSettingsRepository.update(transform)
             } catch (_: IOException) {
-                // El ajuste conserva su valor anterior y el botón sigue mostrándolo.
+                // El ajuste conserva su valor anterior y la pantalla sigue mostrándolo.
             }
         }
     }

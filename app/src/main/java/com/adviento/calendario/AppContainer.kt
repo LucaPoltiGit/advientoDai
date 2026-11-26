@@ -27,6 +27,8 @@ import com.adviento.calendario.domain.usecase.SaveDrawingNoteUseCase
 import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
 import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
+import com.adviento.calendario.notifications.DoorNotifier
+import com.adviento.calendario.notifications.UnlockAlarmScheduler
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffects
 import com.adviento.calendario.stickers.AssetStickerInspector
@@ -62,6 +64,11 @@ class AppContainer(context: Context) {
     val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
 
     val stickerInspector: StickerInspector = AssetStickerInspector(appContext.assets, Dispatchers.IO)
+
+    val doorNotifier = DoorNotifier(appContext)
+
+    /** Avisos a las 00:00 con el reloj real; el Tester no los cambia. */
+    val unlockAlarms = UnlockAlarmScheduler(appContext, clock, unlockPolicy)
 
     /** Solo la versión debug puede mostrar en la app los datos del Tester. */
     val usingTesterData: Flow<Boolean> by lazy {

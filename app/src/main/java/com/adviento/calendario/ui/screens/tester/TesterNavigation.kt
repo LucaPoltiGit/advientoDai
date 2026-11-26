@@ -24,6 +24,7 @@ fun TesterNavigation(container: AppContainer) {
             onCodeSubmitted = viewModel::onCodeSubmitted,
             onVoucherRedeemedChanged = viewModel::onVoucherRedeemedChanged,
             onReset = viewModel::onReset,
+            onTestNotification = { day -> container.unlockAlarms.scheduleTest(day, delaySeconds = 10) },
         ),
     )
 }
