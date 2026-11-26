@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <queries>
-        <package android:name="com.whatsapp" />
-        <package android:name="com.whatsapp.w4b" />
-    </queries>
-
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Alarmas exactas para avisar justo a las 00:00. En Android 13+ alcanza con USE_EXACT_ALARM. -->
@@ -46,13 +41,5 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
-
-        <!-- WhatsApp lee los packs desde acá; solo puede hacerlo quien tenga su permiso de lectura. -->
-        <provider
-            android:name=".stickers.StickerContentProvider"
-            android:authorities="${applicationId}.stickercontentprovider"
-            android:enabled="true"
-            android:exported="true"
-            android:readPermission="com.whatsapp.sticker.READ" />
     </application>
 </manifest>

@@ -1,24 +1,45 @@
 package com.adviento.calendario.ui.screens.calendar
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
+import com.adviento.calendario.model.EasterEggId
+import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.MessagePanel
+import com.adviento.calendario.ui.eastereggs.EasterEggStage
+import com.adviento.calendario.ui.eastereggs.WhiteFlash
 import com.adviento.calendario.ui.screens.calendar.components.CalendarDoorGrid
 import com.adviento.calendario.ui.screens.calendar.components.CalendarHeader
-import com.adviento.calendario.ui.screens.calendar.components.LockedNoticeDialog
+import com.adviento.calendario.ui.screens.calendar.components.LockedNoticeBanner
 import com.adviento.calendario.ui.screens.calendar.components.NotificationPromptCard
 import com.adviento.calendario.ui.screens.calendar.components.TesterDataBanner
 import com.adviento.calendario.ui.theme.AdvientoTheme
+import com.adviento.calendario.ui.theme.EggPalette
 import com.adviento.calendario.ui.theme.Spacing
 
 data class CalendarActions(
@@ -30,6 +51,8 @@ data class CalendarActions(
     val onOpenTester: (() -> Unit)? = null,
     val onEnableNotifications: () -> Unit = {},
     val onDismissNotificationPrompt: () -> Unit = {},
+    val onEasterEggFound: (EasterEggId) -> Unit = {},
+    val onEasterEggSound: (SoundEffect) -> Unit = {},
 )
 
 @Composable
@@ -62,25 +85,63 @@ private fun CalendarContent(
     showNotificationPrompt: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
+    var party by remember { mutableStateOf(false) }
+    var flashes by remember { mutableIntStateOf(0) }
+    Box(
+        modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = Spacing.md, vertical = Spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+            .background(if (party) partyColor() else Color.Transparent),
     ) {
-        CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenSettings, actions.onOpenTester)
-        if (state.usingTesterData) TesterDataBanner()
-        if (showNotificationPrompt) {
-            NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.md, vertical = Spacing.lg),
+            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+        ) {
+            CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenSettings, actions.onOpenTester)
+            if (state.usingTesterData) TesterDataBanner()
+            if (showNotificationPrompt) {
+                NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)
+            }
+            CalendarDoorGrid(
+                doors = state.doors,
+                onOpenDay = actions.onOpenDay,
+                onLockedDoorClick = actions.onLockedDoorClick,
+            )
+            EasterEggStage(
+                egg = state.easterEgg,
+                onFound = actions.onEasterEggFound,
+                onSound = actions.onEasterEggSound,
+                onPartyChange = { party = it },
+                onFlash = { flashes++ },
+            )
         }
-        CalendarDoorGrid(
-            doors = state.doors,
-            onOpenDay = actions.onOpenDay,
-            onLockedDoorClick = actions.onLockedDoorClick,
-        )
+        state.lockedNotice?.let {
+            LockedNoticeBanner(
+                notice = it,
+                onDismiss = actions.onNoticeDismissed,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(Spacing.md),
+            )
+        }
+        if (flashes > 0) WhiteFlash(flashes)
     }
-    state.lockedNotice?.let { LockedNoticeDialog(it, actions.onNoticeDismissed) }
+}
+
+/** Fondo que va cambiando de color mientras gira el gatito uiiai. */
+@Composable
+private fun partyColor(): Color {
+    val colors = EggPalette.party
+    val phase by rememberInfiniteTransition(label = "fiesta").animateFloat(
+        initialValue = 0f,
+        targetValue = colors.size.toFloat(),
+        animationSpec = infiniteRepeatable(tween(colors.size * 600, easing = LinearEasing), RepeatMode.Restart),
+        label = "color",
+    )
+    val index = phase.toInt() % colors.size
+    return lerp(colors[index], colors[(index + 1) % colors.size], phase - phase.toInt())
 }
 
 @Preview(showBackground = true, heightDp = 900)
@@ -106,6 +167,7 @@ private fun CalendarPreview() {
                 notificationPromptDismissed = false,
                 notificationPermissionAsked = false,
                 notificationsEnabled = true,
+                easterEgg = EasterEggId.BlackCat,
             ),
             actions = CalendarActions(onOpenTester = {}),
             showNotificationPrompt = true,

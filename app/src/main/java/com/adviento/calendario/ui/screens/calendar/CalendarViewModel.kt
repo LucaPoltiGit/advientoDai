@@ -3,12 +3,16 @@ package com.adviento.calendario.ui.screens.calendar
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.core.helper.ceilMinutes
+import com.adviento.calendario.domain.eastereggs.ImpatienceDetector
+import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.repository.ProgressRepository
+import com.adviento.calendario.domain.time.AppClock
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.model.AppSettings
+import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.components.doorStatus
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -27,30 +31,43 @@ class CalendarViewModel(
     private val doorAccess: DoorAccess,
     private val appSettingsRepository: AppSettingsRepository,
     usingTesterData: Flow<Boolean>,
+    sessionEasterEgg: Flow<EasterEggId?>,
+    private val markEasterEggFound: MarkEasterEggFoundUseCase,
+    private val clock: AppClock,
 ) : ViewModel() {
 
-    private val notice = MutableStateFlow<LockedNotice?>(null)
+    private data class Extras(
+        val settings: AppSettings,
+        val usingTester: Boolean,
+        val notice: LockedNotice?,
+        val egg: EasterEggId?,
+    )
 
-    private val extras = combine(appSettingsRepository.settings, usingTesterData, notice, ::Triple)
+    private val notice = MutableStateFlow<LockedNotice?>(null)
+    private val impatience = ImpatienceDetector()
+    private var impatientCount = 0
+
+    private val extras = combine(appSettingsRepository.settings, usingTesterData, notice, sessionEasterEgg, ::Extras)
 
     val uiState: StateFlow<CalendarUiState> = combine(
         flow { emit(contentRepository.load()) },
         progressRepository.progress,
         doorAccess.unlockedDays,
         extras,
-    ) { content, progress, unlocked, (settings, usingTester, notice) ->
+    ) { content, progress, unlocked, extras ->
         when (content) {
             is ContentResult.Invalid -> CalendarUiState.ContentError(content.reason)
             is ContentResult.Ready -> CalendarUiState.Ready(
                 doors = content.calendar.days.sortedBy { it.day }.map {
                     CalendarDoor(it.day, doorStatus(progress.day(it.day), it.day in unlocked))
                 },
-                soundEnabled = settings.soundEnabled,
-                usingTesterData = usingTester,
-                lockedNotice = notice,
-                notificationPromptDismissed = settings.notificationPromptDismissed,
-                notificationPermissionAsked = settings.notificationPermissionAsked,
-                notificationsEnabled = settings.notificationsEnabled,
+                soundEnabled = extras.settings.soundEnabled,
+                usingTesterData = extras.usingTester,
+                lockedNotice = extras.notice,
+                notificationPromptDismissed = extras.settings.notificationPromptDismissed,
+                notificationPermissionAsked = extras.settings.notificationPermissionAsked,
+                notificationsEnabled = extras.settings.notificationsEnabled,
+                easterEgg = extras.egg,
             )
         }
     }.catch { error ->
@@ -58,6 +75,11 @@ class CalendarViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS), CalendarUiState.Loading)
 
     fun onLockedDoorClick(day: Int) {
+        if (impatience.register(day, clock.now().toEpochMilli())) {
+            notice.value = LockedNotice.Impatient(day, impatientCount++)
+            onEasterEggFound(EasterEggId.ImpatientDoor)
+            return
+        }
         viewModelScope.launch {
             val wait = doorAccess.timeUntilUnlock(day) ?: return@launch
             val minutes = wait.ceilMinutes()
@@ -71,6 +93,16 @@ class CalendarViewModel(
 
     fun onNoticeDismissed() {
         notice.value = null
+    }
+
+    fun onEasterEggFound(egg: EasterEggId) {
+        viewModelScope.launch {
+            try {
+                markEasterEggFound(egg)
+            } catch (_: IOException) {
+                // Si no se pudo guardar, el easter egg se podrá volver a encontrar en otra apertura.
+            }
+        }
     }
 
     fun onSoundToggled() = updateSettings { it.copy(soundEnabled = !it.soundEnabled) }

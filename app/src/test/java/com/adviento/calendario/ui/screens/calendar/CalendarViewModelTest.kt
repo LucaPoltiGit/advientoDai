@@ -1,5 +1,8 @@
 package com.adviento.calendario.ui.screens.calendar
 
+import com.adviento.calendario.FakeClock
+import com.adviento.calendario.FakeEasterEggRepository
+import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
 import com.adviento.calendario.FakeAppSettingsRepository
 import com.adviento.calendario.FakeContentRepository
 import com.adviento.calendario.FakeDoorAccess
@@ -13,6 +16,7 @@ import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -43,7 +47,16 @@ class CalendarViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.viewModel(): CalendarViewModel {
-        val viewModel = CalendarViewModel(content, progress, access, settings, usingTester)
+        val viewModel = CalendarViewModel(
+            content,
+            progress,
+            access,
+            settings,
+            usingTester,
+            flowOf(null),
+            MarkEasterEggFoundUseCase(FakeEasterEggRepository()),
+            FakeClock("2026-11-25T12:00:00"),
+        )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         return viewModel
     }

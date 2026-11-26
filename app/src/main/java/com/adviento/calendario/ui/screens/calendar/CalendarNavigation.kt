@@ -25,6 +25,9 @@ fun CalendarNavigation(
                     doorAccess = container.calendar.doorAccess,
                     appSettingsRepository = container.appSettingsRepository,
                     usingTesterData = container.usingTesterData,
+                    sessionEasterEgg = container.easterEggSession.current,
+                    markEasterEggFound = container.markEasterEggFound,
+                    clock = container.clock,
                 )
             }
         },
@@ -51,6 +54,8 @@ fun CalendarNavigation(
             onOpenTester = onOpenTester,
             onEnableNotifications = permission.request,
             onDismissNotificationPrompt = viewModel::onNotificationPromptDismissed,
+            onEasterEggFound = viewModel::onEasterEggFound,
+            onEasterEggSound = { effect -> if (ready?.soundEnabled == true) container.soundEffects.play(effect) },
         ),
     )
 }

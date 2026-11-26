@@ -18,7 +18,7 @@ data class DrawingRoute(val day: Int)
 data object VouchersRoute
 
 @Serializable
-data object StickersRoute
+data object FoundRoute
 
 @Serializable
 data object SettingsRoute

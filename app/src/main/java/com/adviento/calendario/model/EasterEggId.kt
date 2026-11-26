@@ -1,0 +1,19 @@
+package com.adviento.calendario.model
+
+/** Guiños internos. El orden es el de la pantalla Encontrados. */
+enum class EasterEggId {
+    BlackCat,
+    Pigeon,
+    Wire,
+    Roma,
+    Uiiai,
+
+    /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
+    ImpatientDoor,
+    ;
+
+    companion object {
+        /** Los que se sortean al abrir la app. */
+        val sessionEggs: List<EasterEggId> = entries - ImpatientDoor
+    }
+}

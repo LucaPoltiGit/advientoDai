@@ -1,5 +1,8 @@
 package com.adviento.calendario.ui.screens.calendar
 
+import com.adviento.calendario.FakeClock
+import com.adviento.calendario.FakeEasterEggRepository
+import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
 import com.adviento.calendario.FakeAppSettingsRepository
 import com.adviento.calendario.FakeContentRepository
 import com.adviento.calendario.FakeDoorAccess
@@ -37,6 +40,9 @@ class CalendarNotificationPromptTest {
             FakeDoorAccess(),
             settings,
             flowOf(false),
+            flowOf(null),
+            MarkEasterEggFoundUseCase(FakeEasterEggRepository()),
+            FakeClock("2026-11-25T12:00:00"),
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         val ready = { viewModel.uiState.value as CalendarUiState.Ready }

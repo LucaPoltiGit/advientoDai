@@ -29,6 +29,8 @@ import com.adviento.calendario.ui.screens.tester.components.SimulatedDayControl
 import com.adviento.calendario.ui.screens.tester.components.TesterDayPanel
 import com.adviento.calendario.ui.screens.tester.components.TesterDoorGrid
 import com.adviento.calendario.ui.screens.tester.components.TestNotificationCard
+import com.adviento.calendario.ui.screens.tester.components.EasterEggTesterCard
+import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.screens.tester.components.UseInAppControl
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -44,6 +46,8 @@ data class TesterActions(
     val onVoucherRedeemedChanged: (Boolean) -> Unit = {},
     val onReset: () -> Unit = {},
     val onTestNotification: (Int) -> Unit = {},
+    val onShowEasterEgg: (EasterEggId) -> Unit = {},
+    val onResetEasterEggs: () -> Unit = {},
 )
 
 @Composable
@@ -92,6 +96,7 @@ private fun TesterContent(state: TesterUiState.Ready, actions: TesterActions, mo
         DoorLegend()
         TesterDayPanel(state, actions)
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
+        EasterEggTesterCard(actions.onShowEasterEgg, actions.onResetEasterEggs)
         ResetButton(actions.onReset)
     }
 }

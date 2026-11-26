@@ -28,12 +28,7 @@ data class AdventDay(
 data class Drawing(val asset: String, val title: String)
 
 @Serializable
-data class Sticker(
-    val asset: String,
-    val description: String,
-    /** De 1 a 3 emojis: WhatsApp los usa para sugerir el sticker. */
-    val emojis: List<String> = listOf("🎄"),
-)
+data class Sticker(val asset: String, val description: String)
 
 @Serializable
 data class Voucher(val title: String, val description: String)

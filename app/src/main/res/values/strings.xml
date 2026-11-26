@@ -82,7 +82,6 @@
     <string name="nav_calendar">Calendario</string>
     <string name="nav_album">Dibujos</string>
     <string name="nav_vouchers">Vales</string>
-    <string name="nav_stickers">Stickers</string>
     <string name="list_separator">, </string>
 
     <string name="album_title">Álbum de dibujos</string>
@@ -118,30 +117,6 @@
     <string name="vouchers_available_section">Disponibles</string>
     <string name="vouchers_redeemed_section">Canjeados</string>
 
-    <string name="stickers_title">Stickers</string>
-    <plurals name="stickers_count">
-        <item quantity="one">%1$d sticker</item>
-        <item quantity="many">%1$d de stickers</item>
-        <item quantity="other">%1$d stickers</item>
-    </plurals>
-    <string name="stickers_empty">Todavía no hay stickers. Se suman cuando acertás el código de cada día.</string>
-    <string name="stickers_pack_label">Pack para WhatsApp</string>
-    <plurals name="stickers_missing">
-        <item quantity="one">Falta %1$d sticker para el mínimo de 3.</item>
-        <item quantity="many">Faltan %1$d de stickers para el mínimo de 3.</item>
-        <item quantity="other">Faltan %1$d stickers para el mínimo de 3.</item>
-    </plurals>
-    <string name="stickers_problems_title">Hay archivos para corregir:</string>
-    <string name="stickers_add">Agregar a WhatsApp</string>
-    <string name="stickers_whatsapp_missing">WhatsApp no está instalado en este celular.</string>
-    <string name="stickers_added">Listo: el pack quedó en WhatsApp.</string>
-    <string name="stickers_cancelled">El pack no se agregó. Podés volver a intentarlo cuando quieras.</string>
-    <string name="stickers_add_failed">WhatsApp no pudo agregar el pack. Revisá los archivos y probá de nuevo.</string>
-    <string name="sticker_problem_missing">%1$s: falta el archivo.</string>
-    <string name="sticker_problem_format">%1$s: tiene que ser %2$s.</string>
-    <string name="sticker_problem_size">%1$s: mide %2$d × %3$d px y tiene que medir %4$d × %4$d.</string>
-    <string name="sticker_problem_weight">%1$s: pesa %2$d KB y el máximo es %3$d KB.</string>
-    <string name="sticker_problem_emojis">%1$s: necesita entre 1 y 3 emojis (ahora: %2$d).</string>
     <string name="notification_channel_name">Puertas del calendario</string>
     <string name="notification_channel_description">Avisa a las 00:00 cuando se habilita una puerta nueva.</string>
     <string name="notification_title">Se abrió la puerta %1$d</string>
@@ -162,4 +137,51 @@
     <string name="settings_allow">Permitir avisos</string>
     <string name="time_of_day">%1$02d:%2$02d</string>
     <string name="done">Listo</string>
+    <string name="nav_found">Encontrados</string>
+    <string name="found_title">Encontrados</string>
+    <plurals name="found_count">
+        <item quantity="one">%1$d de %2$d sorpresas escondidas</item>
+        <item quantity="many">%1$d de %2$d sorpresas escondidas</item>
+        <item quantity="other">%1$d de %2$d sorpresas escondidas</item>
+    </plurals>
+    <string name="found_unknown_name">Sin descubrir</string>
+    <string name="found_unknown_mark">?</string>
+
+    <string name="egg_touch">Tocar</string>
+    <string name="egg_heart">♥</string>
+    <string name="egg_black_cat_name">Gatito negro</string>
+    <string name="egg_black_cat_found">Se asoma a espiar y sale corriendo si lo tocás.</string>
+    <string name="egg_black_cat_hint">Le gusta espiar desde un costado.</string>
+    <string name="egg_pigeon_name">Palomita</string>
+    <string name="egg_pigeon_found">Picoteaba tranquila hasta que llegó el gatito naranja.</string>
+    <string name="egg_pigeon_hint">Alguien come migas por ahí.</string>
+    <string name="egg_wire_name">Cablecito pelado</string>
+    <string name="egg_wire_word">tuxi</string>
+    <string name="egg_wire_found">Tuxi.</string>
+    <string name="egg_wire_hint">Mejor no tocar… ¿o sí?</string>
+    <string name="egg_roma_name">Roma</string>
+    <string name="egg_roma_hay">Fardito</string>
+    <string name="egg_roma_feed">Darle el fardito a Roma</string>
+    <string name="egg_roma_found">La cabrita come farditos de tu mano.</string>
+    <string name="egg_roma_hint">Alguien tiene hambre.</string>
+    <string name="egg_uiiai_name">Gatito uiiai</string>
+    <string name="egg_uiiai_found">Con muchos toques seguidos se pone a girar.</string>
+    <string name="egg_uiiai_hint">Insistí.</string>
+    <string name="egg_door_name">Puerta impaciente</string>
+    <string name="egg_door_found">Las puertas no se abren antes de tiempo, ni a los golpes.</string>
+    <string name="egg_door_hint">Tiene que ver con la paciencia.</string>
+
+    <string name="impatient_title">¡Paciencia!</string>
+    <string-array name="impatient_phrases">
+        <item>Lo bueno se hace esperar.</item>
+        <item>Tocar más fuerte no la abre más rápido.</item>
+        <item>La puerta pide dormir un ratito más.</item>
+        <item>Shhh… adentro están envolviendo la sorpresa.</item>
+        <item>Ansiedad detectada. Respirá hondo.</item>
+        <item>Ni con la mejor sonrisa se abre antes de tiempo.</item>
+    </string-array>
+
+    <string name="tester_eggs_title">Easter eggs</string>
+    <string name="tester_eggs_body">Elegí cuál mostrar ahora en el calendario. La puerta impaciente se prueba tocando tres veces una puerta bloqueada.</string>
+    <string name="tester_eggs_reset">Reiniciar encontrados</string>
 </resources>

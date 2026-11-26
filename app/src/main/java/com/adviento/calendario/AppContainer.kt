@@ -4,6 +4,11 @@ import android.content.Context
 import com.adviento.calendario.core.constants.CALENDAR_ASSET
 import com.adviento.calendario.core.constants.CALENDAR_YEAR
 import com.adviento.calendario.data.content.JsonContentRepository
+import com.adviento.calendario.data.eastereggs.DataStoreEasterEggRepository
+import com.adviento.calendario.data.progress.easterEggDataStore
+import com.adviento.calendario.domain.eastereggs.EasterEggSession
+import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
+import com.adviento.calendario.domain.eastereggs.ResetEasterEggsUseCase
 import com.adviento.calendario.data.progress.DataStoreProgressRepository
 import com.adviento.calendario.data.progress.DataStoreTesterSettingsRepository
 import com.adviento.calendario.data.progress.SwitchingProgressRepository
@@ -13,6 +18,7 @@ import com.adviento.calendario.data.progress.testerSettingsDataStore
 import com.adviento.calendario.data.settings.DataStoreAppSettingsRepository
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
+import com.adviento.calendario.domain.repository.EasterEggRepository
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.AppClock
@@ -32,10 +38,9 @@ import com.adviento.calendario.notifications.ReminderController
 import com.adviento.calendario.notifications.UnlockAlarmScheduler
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffects
-import com.adviento.calendario.stickers.AssetStickerInspector
-import com.adviento.calendario.stickers.StickerInspector
 import android.util.Log
 import java.io.IOException
+import kotlin.random.Random
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +54,7 @@ import kotlinx.coroutines.launch
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val clock: AppClock = SystemAppClock()
+    val clock: AppClock = SystemAppClock()
     private val unlockPolicy = UnlockPolicy(CALENDAR_YEAR)
     private val realDoorAccess: DoorAccess = ClockDoorAccess(clock, unlockPolicy)
     private val realProgress: ProgressRepository by lazy {
@@ -67,7 +72,12 @@ class AppContainer(context: Context) {
 
     val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
 
-    val stickerInspector: StickerInspector = AssetStickerInspector(appContext.assets, Dispatchers.IO)
+    val easterEggRepository: EasterEggRepository by lazy {
+        DataStoreEasterEggRepository(easterEggDataStore(dataFile("eggs.json"), ioScope))
+    }
+    val easterEggSession by lazy { EasterEggSession(ioScope, easterEggRepository, Random.Default) }
+    val markEasterEggFound by lazy { MarkEasterEggFoundUseCase(easterEggRepository) }
+    val resetEasterEggs by lazy { ResetEasterEggsUseCase(easterEggRepository) }
 
     val doorNotifier = DoorNotifier(appContext)
 

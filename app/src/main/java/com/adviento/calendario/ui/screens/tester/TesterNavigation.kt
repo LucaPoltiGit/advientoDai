@@ -2,16 +2,19 @@ package com.adviento.calendario.ui.screens.tester
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
+import kotlinx.coroutines.launch
 
 @Composable
 fun TesterNavigation(container: AppContainer) {
     val viewModel: TesterViewModel = viewModel(factory = testerViewModelFactory(container))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
     TesterScreen(
         uiState = uiState,
         actions = TesterActions(
@@ -25,6 +28,8 @@ fun TesterNavigation(container: AppContainer) {
             onVoucherRedeemedChanged = viewModel::onVoucherRedeemedChanged,
             onReset = viewModel::onReset,
             onTestNotification = { day -> container.unlockAlarms.scheduleTest(day, delaySeconds = 10) },
+            onShowEasterEgg = container.easterEggSession::force,
+            onResetEasterEggs = { scope.launch { container.resetEasterEggs() } },
         ),
     )
 }

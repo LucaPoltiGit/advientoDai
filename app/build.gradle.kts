@@ -26,10 +26,6 @@ android {
         compose = true
         buildConfig = true
     }
-    androidResources {
-        // WhatsApp lee los stickers con openFd: tienen que quedar sin comprimir en el APK.
-        noCompress += listOf("webp", "png")
-    }
 }
 
 kotlin {

@@ -13,7 +13,7 @@ import com.adviento.calendario.ui.screens.calendar.CalendarNavigation
 import com.adviento.calendario.ui.screens.day.DayNavigation
 import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
 import com.adviento.calendario.ui.screens.settings.SettingsNavigation
-import com.adviento.calendario.ui.screens.stickers.StickersNavigation
+import com.adviento.calendario.ui.screens.found.FoundNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
 
@@ -40,7 +40,7 @@ fun AppNavHost(
         }
         composable<SettingsRoute> { SettingsNavigation(container, onBack = back) }
         composable<VouchersRoute> { VouchersNavigation(container) }
-        composable<StickersRoute> { StickersNavigation(container) }
+        composable<FoundRoute> { FoundNavigation(container) }
         if (BuildConfig.DEBUG) {
             composable<TesterRoute> { TesterNavigation(container) }
         }

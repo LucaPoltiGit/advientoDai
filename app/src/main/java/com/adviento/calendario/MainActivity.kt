@@ -11,6 +11,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as AdvientoApp).container
+        if (savedInstanceState == null) container.easterEggSession.startNewSession()
         setContent { AdvientoRoot(container) }
     }
 }

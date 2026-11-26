@@ -3,11 +3,13 @@ package com.adviento.calendario
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
+import com.adviento.calendario.domain.repository.EasterEggRepository
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.AppSettings
+import com.adviento.calendario.model.EasterEggState
 import com.adviento.calendario.model.TesterSettings
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.sound.SoundEffects
@@ -58,4 +60,10 @@ class FakeSoundEffects : SoundEffects {
     override fun play(effect: SoundEffect) {
         played += effect
     }
+}
+
+class FakeEasterEggRepository : EasterEggRepository {
+    override val state = MutableStateFlow(EasterEggState())
+
+    override suspend fun update(transform: (EasterEggState) -> EasterEggState) = state.update(transform)
 }

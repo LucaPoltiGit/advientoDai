@@ -1,5 +1,6 @@
 package com.adviento.calendario.ui.screens.calendar
 
+import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.components.DoorStatus
 
 sealed interface CalendarUiState {
@@ -14,6 +15,8 @@ sealed interface CalendarUiState {
         val notificationPromptDismissed: Boolean,
         val notificationPermissionAsked: Boolean,
         val notificationsEnabled: Boolean,
+        /** El easter egg de esta apertura de la app, si ya se sorteó. */
+        val easterEgg: EasterEggId?,
     ) : CalendarUiState
 }
 
@@ -27,4 +30,7 @@ sealed interface LockedNotice {
 
     /** Falta menos de un día: se indica cuánto. */
     data class InTime(override val day: Int, val hours: Int, val minutes: Int) : LockedNotice
+
+    /** Varios toques seguidos sobre una puerta bloqueada; [variant] elige la frase. */
+    data class Impatient(override val day: Int, val variant: Int) : LockedNotice
 }
