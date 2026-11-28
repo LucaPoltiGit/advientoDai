@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** El easter egg de esta apertura de la app. */
@@ -16,8 +17,8 @@ class EasterEggSession(
     private val repository: EasterEggRepository,
     private val random: Random,
 ) {
-    private val currentEgg = MutableStateFlow<EasterEggId?>(null)
-    val current: StateFlow<EasterEggId?> = currentEgg
+    private val currentEgg = MutableStateFlow<SessionEgg?>(null)
+    val current: StateFlow<SessionEgg?> = currentEgg
 
     fun startNewSession() {
         scope.launch {
@@ -27,7 +28,7 @@ class EasterEggSession(
                 null
             }
             val egg = EasterEggPicker.pick(previous, random)
-            currentEgg.value = egg
+            currentEgg.value = SessionEgg(egg)
             try {
                 repository.update { it.copy(lastShown = egg) }
             } catch (_: IOException) {
@@ -38,6 +39,6 @@ class EasterEggSession(
 
     /** Solo para el Modo Tester. */
     fun force(egg: EasterEggId) {
-        currentEgg.value = egg
+        currentEgg.update { SessionEgg(egg, forcedTimes = (it?.forcedTimes ?: 0) + 1) }
     }
 }

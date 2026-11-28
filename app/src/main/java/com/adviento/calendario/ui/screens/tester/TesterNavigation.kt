@@ -11,12 +11,14 @@ import com.adviento.calendario.AppContainer
 import kotlinx.coroutines.launch
 
 @Composable
-fun TesterNavigation(container: AppContainer) {
+fun TesterNavigation(container: AppContainer, onBack: () -> Unit) {
     val viewModel: TesterViewModel = viewModel(factory = testerViewModelFactory(container))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    val sessionEgg by container.easterEggSession.current.collectAsStateWithLifecycle()
     TesterScreen(
         uiState = uiState,
+        currentEasterEgg = sessionEgg?.id,
         actions = TesterActions(
             onDaySelected = viewModel::onDaySelected,
             onSimulatedDayChanged = viewModel::onSimulatedDayChanged,
@@ -28,7 +30,10 @@ fun TesterNavigation(container: AppContainer) {
             onVoucherRedeemedChanged = viewModel::onVoucherRedeemedChanged,
             onReset = viewModel::onReset,
             onTestNotification = { day -> container.unlockAlarms.scheduleTest(day, delaySeconds = 10) },
-            onShowEasterEgg = container.easterEggSession::force,
+            onShowEasterEgg = { egg ->
+                container.easterEggSession.force(egg)
+                onBack()
+            },
             onResetEasterEggs = { scope.launch { container.resetEasterEggs() } },
         ),
     )

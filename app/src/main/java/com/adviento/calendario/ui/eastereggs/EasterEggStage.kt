@@ -45,6 +45,8 @@ data class EggEffects(
 fun EasterEggStage(
     egg: EasterEggId?,
     partyActive: Boolean,
+    uiiaiActivated: Boolean,
+    onUiiaiActivated: () -> Unit,
     effects: EggEffects,
     onFound: (EasterEggId) -> Unit,
     modifier: Modifier = Modifier,
@@ -70,6 +72,8 @@ fun EasterEggStage(
             )
             EasterEggId.Uiiai -> if (!partyActive) {
                 UiiaiEgg(
+                    activated = uiiaiActivated,
+                    onActivate = onUiiaiActivated,
                     onPartyStart = {
                         found()
                         effects.onPartyStart()

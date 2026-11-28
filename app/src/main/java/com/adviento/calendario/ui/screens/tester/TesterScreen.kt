@@ -51,7 +51,12 @@ data class TesterActions(
 )
 
 @Composable
-fun TesterScreen(uiState: TesterUiState, actions: TesterActions, modifier: Modifier = Modifier) {
+fun TesterScreen(
+    uiState: TesterUiState,
+    actions: TesterActions,
+    modifier: Modifier = Modifier,
+    currentEasterEgg: EasterEggId? = null,
+) {
     when (uiState) {
         TesterUiState.Loading -> Unit
         is TesterUiState.ContentError -> MessagePanel(
@@ -64,12 +69,17 @@ fun TesterScreen(uiState: TesterUiState, actions: TesterActions, modifier: Modif
             body = stringResource(R.string.storage_error_body),
             modifier = modifier,
         )
-        is TesterUiState.Ready -> TesterContent(uiState, actions, modifier)
+        is TesterUiState.Ready -> TesterContent(uiState, actions, currentEasterEgg, modifier)
     }
 }
 
 @Composable
-private fun TesterContent(state: TesterUiState.Ready, actions: TesterActions, modifier: Modifier = Modifier) {
+private fun TesterContent(
+    state: TesterUiState.Ready,
+    actions: TesterActions,
+    currentEasterEgg: EasterEggId?,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -96,7 +106,7 @@ private fun TesterContent(state: TesterUiState.Ready, actions: TesterActions, mo
         DoorLegend()
         TesterDayPanel(state, actions)
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
-        EasterEggTesterCard(actions.onShowEasterEgg, actions.onResetEasterEggs)
+        EasterEggTesterCard(currentEasterEgg, actions.onShowEasterEgg, actions.onResetEasterEggs)
         ResetButton(actions.onReset)
     }
 }

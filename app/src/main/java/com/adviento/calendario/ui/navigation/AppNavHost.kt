@@ -42,7 +42,7 @@ fun AppNavHost(
         composable<VouchersRoute> { VouchersNavigation(container) }
         composable<FoundRoute> { FoundNavigation(container) }
         if (BuildConfig.DEBUG) {
-            composable<TesterRoute> { TesterNavigation(container) }
+            composable<TesterRoute> { TesterNavigation(container, onBack = { navController.popBackStack() }) }
         }
     }
 }

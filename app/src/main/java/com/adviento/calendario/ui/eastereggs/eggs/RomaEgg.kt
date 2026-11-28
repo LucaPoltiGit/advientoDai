@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.eastereggs.eggs
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloat
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +40,9 @@ import com.adviento.calendario.ui.eastereggs.EggSpriteImage
 import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import com.adviento.calendario.ui.theme.EggPalette
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.math.sin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -56,6 +60,7 @@ fun RomaEgg(onEat: () -> Unit, onFound: () -> Unit, modifier: Modifier = Modifie
     val scope = rememberCoroutineScope()
     val remaining = remember { mutableStateListOf(*Array(BALES) { it }) }
     val happy = remember { Animatable(0f) }
+    val burst = remember { Animatable(0f) }
     var fedAll by remember { mutableStateOf(false) }
     val chew by rememberInfiniteTransition(label = "roma").animateFloat(
         initialValue = 0f,
@@ -82,6 +87,7 @@ fun RomaEgg(onEat: () -> Unit, onFound: () -> Unit, modifier: Modifier = Modifie
                 if (remaining.isEmpty() && !fedAll) {
                     fedAll = true
                     onFound()
+                    if (!reduced) burst.animateTo(1f, tween(BURST_MILLIS, easing = LinearEasing))
                 }
             }
         }
@@ -106,6 +112,13 @@ fun RomaEgg(onEat: () -> Unit, onFound: () -> Unit, modifier: Modifier = Modifie
                     .align(Alignment.BottomEnd)
                     .offset { IntOffset(-(romaSize * 0.55f).roundToInt(), -(romaSize + happy.value * 30f * density.density).roundToInt()) }
                     .graphicsLayer { alpha = 1f - happy.value },
+            )
+        }
+
+        if (burst.value in 0.001f..0.999f) {
+            HeartBurst(
+                progress = burst.value,
+                origin = Offset(width - romaSize * 0.55f, height - romaSize * 0.9f),
             )
         }
 
@@ -137,5 +150,39 @@ fun RomaEgg(onEat: () -> Unit, onFound: () -> Unit, modifier: Modifier = Modifie
                     .eggClickable(label) { feed(bale, position, scope) },
             )
         }
+    }
+}
+
+private const val BURST_MILLIS = 1_800
+private const val BURST_HEARTS = 9
+
+/** Corazones que suben desde [origin] y se abren en abanico mientras se desvanecen. */
+@Composable
+private fun HeartBurst(progress: Float, origin: Offset) {
+    val density = LocalDensity.current
+    val rise = with(density) { 110.dp.toPx() }
+    val spread = with(density) { 70.dp.toPx() }
+    repeat(BURST_HEARTS) { i ->
+        // Salen casi juntos, cada uno con su dirección y su velocidad: se abren en abanico.
+        val start = (i % 3) * 0.04f
+        val t = ((progress - start) / (1f - start)).coerceIn(0f, 1f)
+        if (t <= 0f) return@repeat
+        val side = (i - (BURST_HEARTS - 1) / 2f) / ((BURST_HEARTS - 1) / 2f)
+        val speed = 0.7f + ((i * 37) % 10) / 30f
+        val x = origin.x + side * spread * t + sin(t * 9f + i) * 6f * density.density
+        val y = origin.y - rise * speed * t * (1f - 0.35f * abs(side))
+        Text(
+            text = stringResource(R.string.egg_heart),
+            color = EggPalette.heart,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier
+                .offset { IntOffset(x.roundToInt(), y.roundToInt()) }
+                .graphicsLayer {
+                    alpha = 1f - t * t
+                    val grow = 0.7f + t * 0.6f
+                    scaleX = grow
+                    scaleY = grow
+                },
+        )
     }
 }

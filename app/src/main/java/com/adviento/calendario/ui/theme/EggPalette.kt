@@ -73,11 +73,12 @@ object EggPalette {
     val cane = Color(0xFF8A5A33)
     val glasses = Color(0xFF6B5B4E)
 
-    val speaker = Color(0xFF3A3D44)
-    val speakerTop = Color(0xFF2A2C31)
-    val speakerDot = Color(0xFF4B4F57)
+    val alexaWhite = Color(0xFFFBFBFA)
+    val alexaShade = Color(0xFFD9DADD)
+    val alexaFabric = Color(0xFFE6E7EA)
+    val alexaRingOff = Color(0xFFC4C6CB)
     val alexaBlue = Color(0xFF34C3F0)
-    val alexaBlueDeep = Color(0xFF1C6FD1)
+    val alexaBlueLight = Color(0xFFB5ECFF)
     val rain = Color(0xAA8FB8DE)
     val rainTint = Color(0x228FA9C7)
 

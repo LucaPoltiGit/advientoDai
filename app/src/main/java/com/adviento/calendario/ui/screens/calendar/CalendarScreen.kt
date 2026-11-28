@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,6 +50,7 @@ import com.adviento.calendario.ui.screens.calendar.components.TesterDataBanner
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.EggPalette
 import com.adviento.calendario.ui.theme.Spacing
+import kotlinx.coroutines.flow.first
 
 data class CalendarActions(
     val onOpenDay: (Int) -> Unit = {},
@@ -57,6 +62,7 @@ data class CalendarActions(
     val onEnableNotifications: () -> Unit = {},
     val onDismissNotificationPrompt: () -> Unit = {},
     val onEasterEggFound: (EasterEggId) -> Unit = {},
+    val onUiiaiActivated: () -> Unit = {},
     val onEasterEggSound: (SoundEffect) -> Unit = {},
     val onPlayClip: ClipPlayer = ClipPlayer { SilentClipSession(it.fallbackMillis) },
 )
@@ -94,6 +100,15 @@ private fun CalendarContent(
     var party by remember { mutableStateOf(false) }
     var flashes by remember { mutableIntStateOf(0) }
     var rain by remember { mutableStateOf(false) }
+    val scroll = rememberScrollState()
+    // Cuando el Tester elige un easter egg, la vista baja hasta el escenario.
+    var scrolledForForced by rememberSaveable { mutableIntStateOf(state.easterEggForcedTimes) }
+    LaunchedEffect(state.easterEggForcedTimes) {
+        if (state.easterEggForcedTimes == scrolledForForced) return@LaunchedEffect
+        scrolledForForced = state.easterEggForcedTimes
+        val bottom = snapshotFlow { scroll.maxValue }.first { it > 0 }
+        scroll.animateScrollTo(bottom)
+    }
     Box(
         modifier
             .fillMaxSize()
@@ -102,7 +117,7 @@ private fun CalendarContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(horizontal = Spacing.md, vertical = Spacing.lg),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         ) {
@@ -116,18 +131,22 @@ private fun CalendarContent(
                 onOpenDay = actions.onOpenDay,
                 onLockedDoorClick = actions.onLockedDoorClick,
             )
-            EasterEggStage(
-                egg = state.easterEgg,
-                partyActive = party,
-                effects = EggEffects(
-                    playClip = actions.onPlayClip,
-                    onSound = actions.onEasterEggSound,
-                    onFlash = { flashes++ },
-                    onRainChange = { rain = it },
-                    onPartyStart = { party = true },
-                ),
-                onFound = actions.onEasterEggFound,
-            )
+            key(state.easterEggForcedTimes) {
+                EasterEggStage(
+                    egg = state.easterEgg,
+                    partyActive = party,
+                    uiiaiActivated = state.uiiaiActivated,
+                    onUiiaiActivated = actions.onUiiaiActivated,
+                    effects = EggEffects(
+                        playClip = actions.onPlayClip,
+                        onSound = actions.onEasterEggSound,
+                        onFlash = { flashes++ },
+                        onRainChange = { rain = it },
+                        onPartyStart = { party = true },
+                    ),
+                    onFound = actions.onEasterEggFound,
+                )
+            }
         }
         RainOverlay(rain)
         if (party) UiiaiParty(actions.onPlayClip, onFinished = { party = false })

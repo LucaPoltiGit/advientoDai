@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.screens.calendar
 
 import com.adviento.calendario.FakeClock
 import com.adviento.calendario.FakeEasterEggRepository
+import com.adviento.calendario.domain.eastereggs.ActivateUiiaiUseCase
 import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
 import com.adviento.calendario.FakeAppSettingsRepository
 import com.adviento.calendario.FakeContentRepository
@@ -54,7 +55,9 @@ class CalendarViewModelTest {
             settings,
             usingTester,
             flowOf(null),
+            flowOf(false),
             MarkEasterEggFoundUseCase(FakeEasterEggRepository()),
+            ActivateUiiaiUseCase(FakeEasterEggRepository()),
             FakeClock("2026-11-25T12:00:00"),
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }

@@ -181,7 +181,7 @@
     </string-array>
 
     <string name="tester_eggs_title">Easter eggs</string>
-    <string name="tester_eggs_body">Elegí cuál mostrar ahora en el calendario. La puerta impaciente se prueba tocando tres veces una puerta bloqueada.</string>
+    <string name="tester_eggs_body">Elegí uno: vuelve al calendario y baja hasta el easter egg. La puerta impaciente se prueba tocando tres veces una puerta bloqueada.</string>
     <string name="tester_eggs_reset">Reiniciar encontrados</string>
     <string name="egg_granny_name">La abuela</string>
     <string name="egg_granny_found">Se cayó con bastón y todo.</string>

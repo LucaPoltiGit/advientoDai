@@ -6,6 +6,7 @@ import com.adviento.calendario.core.constants.CALENDAR_YEAR
 import com.adviento.calendario.data.content.JsonContentRepository
 import com.adviento.calendario.data.eastereggs.DataStoreEasterEggRepository
 import com.adviento.calendario.data.progress.easterEggDataStore
+import com.adviento.calendario.domain.eastereggs.ActivateUiiaiUseCase
 import com.adviento.calendario.domain.eastereggs.EasterEggSession
 import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
 import com.adviento.calendario.domain.eastereggs.ResetEasterEggsUseCase
@@ -91,6 +92,7 @@ class AppContainer(context: Context) {
     val easterEggSession by lazy { EasterEggSession(ioScope, easterEggRepository, Random.Default) }
     val markEasterEggFound by lazy { MarkEasterEggFoundUseCase(easterEggRepository) }
     val resetEasterEggs by lazy { ResetEasterEggsUseCase(easterEggRepository) }
+    val activateUiiai by lazy { ActivateUiiaiUseCase(easterEggRepository) }
 
     val doorNotifier = DoorNotifier(appContext)
 

@@ -7,7 +7,7 @@
 - **Vales:** separados en disponibles y canjeados.
 - **Encontrados:** colección de easter eggs (10), con silueta y pista para los que faltan.
 - **Avisos:** notificación cuando se habilita cada puerta. Se prende o apaga y se elige la hora desde la campanita. Sobrevive a reinicios del celular.
-- **Easter eggs:** en cada apertura sale uno distinto, al pie del calendario: Pistacho, palomita + Almendra, cablecito "tuxi", Roma, gatito uiiai, abuela, cucaracha, gatito gris y Alexa. Además, la puerta impaciente (3 toques en una puerta bloqueada).
+- **Easter eggs:** en cada apertura sale uno distinto, al pie del calendario: Pistacho, palomita + Almendra, cablecito "tuxi", Roma, gatito uiiai (GIF que queda bailando después del primer toque), abuela, cucaracha, gatito gris y Alexa. Gatos y palomita con tiras de sprites, Pistacho asomándose con Lottie. Además, la puerta impaciente (3 toques en una puerta bloqueada).
 - **Sonidos:** campanitas generadas y botón de silencio.
 - **Modo Tester** (solo en la versión de prueba): simular días, forzar puertas, probar códigos, ver la app con esos datos, probar el aviso y elegir easter egg.
 - **Se sacó:** el pack de stickers para WhatsApp.

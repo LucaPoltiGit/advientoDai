@@ -3,8 +3,10 @@ package com.adviento.calendario.ui.screens.calendar
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.core.helper.ceilMinutes
+import com.adviento.calendario.domain.eastereggs.ActivateUiiaiUseCase
 import com.adviento.calendario.domain.eastereggs.ImpatienceDetector
 import com.adviento.calendario.domain.eastereggs.MarkEasterEggFoundUseCase
+import com.adviento.calendario.domain.eastereggs.SessionEgg
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
@@ -31,8 +33,10 @@ class CalendarViewModel(
     private val doorAccess: DoorAccess,
     private val appSettingsRepository: AppSettingsRepository,
     usingTesterData: Flow<Boolean>,
-    sessionEasterEgg: Flow<EasterEggId?>,
+    sessionEasterEgg: Flow<SessionEgg?>,
+    uiiaiActivated: Flow<Boolean>,
     private val markEasterEggFound: MarkEasterEggFoundUseCase,
+    private val activateUiiai: ActivateUiiaiUseCase,
     private val clock: AppClock,
 ) : ViewModel() {
 
@@ -40,14 +44,22 @@ class CalendarViewModel(
         val settings: AppSettings,
         val usingTester: Boolean,
         val notice: LockedNotice?,
-        val egg: EasterEggId?,
+        val egg: SessionEgg?,
+        val uiiaiActivated: Boolean,
     )
 
     private val notice = MutableStateFlow<LockedNotice?>(null)
     private val impatience = ImpatienceDetector()
     private var impatientCount = 0
 
-    private val extras = combine(appSettingsRepository.settings, usingTesterData, notice, sessionEasterEgg, ::Extras)
+    private val extras = combine(
+        appSettingsRepository.settings,
+        usingTesterData,
+        notice,
+        sessionEasterEgg,
+        uiiaiActivated,
+        ::Extras,
+    )
 
     val uiState: StateFlow<CalendarUiState> = combine(
         flow { emit(contentRepository.load()) },
@@ -67,7 +79,9 @@ class CalendarViewModel(
                 notificationPromptDismissed = extras.settings.notificationPromptDismissed,
                 notificationPermissionAsked = extras.settings.notificationPermissionAsked,
                 notificationsEnabled = extras.settings.notificationsEnabled,
-                easterEgg = extras.egg,
+                easterEgg = extras.egg?.id,
+                easterEggForcedTimes = extras.egg?.forcedTimes ?: 0,
+                uiiaiActivated = extras.uiiaiActivated,
             )
         }
     }.catch { error ->
@@ -101,6 +115,16 @@ class CalendarViewModel(
                 markEasterEggFound(egg)
             } catch (_: IOException) {
                 // Si no se pudo guardar, el easter egg se podrá volver a encontrar en otra apertura.
+            }
+        }
+    }
+
+    fun onUiiaiActivated() {
+        viewModelScope.launch {
+            try {
+                activateUiiai()
+            } catch (_: IOException) {
+                // Baila igual en esta apertura; la próxima quizás vuelva a esperar el primer toque.
             }
         }
     }

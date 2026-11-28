@@ -36,6 +36,8 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.anim.EggAnimations
+import com.adviento.calendario.ui.eastereggs.anim.SpriteAnimation
 import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import com.adviento.calendario.ui.theme.Spacing
@@ -47,9 +49,8 @@ import kotlinx.coroutines.launch
 
 private val ROACH_WIDTH = 60.dp
 private val ROACH_HEIGHT = 40.dp
-private val CAT_WIDTH = 120.dp
-private val CAT_HEIGHT = 92.dp
-private const val PISTACHO_SCALE = 0.72f
+private val ALMENDRA_PIXEL = 2.25.dp
+private val PISTACHO_PIXEL = 1.8.dp
 
 /**
  * Una cucaracha camina de un lado al otro. Al tocarla entran Almendra y, atrás, Pistacho;
@@ -74,10 +75,12 @@ fun CockroachEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
         label = "patas",
     )
 
-    BoxWithConstraints(modifier.fillMaxWidth().height(CAT_HEIGHT + 40.dp)) {
+    val almendraSize = EggAnimations.AlmendraRun.size(ALMENDRA_PIXEL)
+    val pistachoSize = EggAnimations.PistachoRun.size(PISTACHO_PIXEL)
+    BoxWithConstraints(modifier.fillMaxWidth().height(almendraSize.height + 40.dp)) {
         val width = constraints.maxWidth.toFloat()
         val roachWidth = with(density) { ROACH_WIDTH.toPx() }
-        val catWidth = with(density) { CAT_WIDTH.toPx() }
+        val catWidth = with(density) { almendraSize.width.toPx() }
         val margin = with(density) { 24.dp.toPx() }
         val farthest = (width - roachWidth - margin).coerceAtLeast(margin)
 
@@ -115,21 +118,25 @@ fun CockroachEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
         val roachDrawX = if (carried) almendraX + catWidth * 0.82f else roachX
 
         if (caught) {
-            EggSpriteImage(
-                sprite = EggSprite.PistachoWalking,
-                pose = EggPose(step = (p * 5f) % 1f, wave = 0.5f + 0.5f * sin(p * 9f)),
+            // Corren al entrar y al irse; mientras festejan, la tira de reposo.
+            val celebrating = p in 1f..2f
+            SpriteAnimation(
+                sheet = if (celebrating) EggAnimations.PistachoIdle else EggAnimations.PistachoRun,
+                faceRight = true,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .offset { IntOffset(pistachoX.roundToInt(), -hop.roundToInt()) }
-                    .size(width = CAT_WIDTH * PISTACHO_SCALE, height = CAT_HEIGHT * PISTACHO_SCALE),
+                    .size(pistachoSize),
+                fallback = { EggSpriteImage(EggSprite.PistachoWalking, Modifier.size(pistachoSize)) },
             )
-            EggSpriteImage(
-                sprite = EggSprite.Almendra,
-                pose = EggPose(step = (p * 5f) % 1f, wave = 0.5f + 0.5f * sin(p * 11f)),
+            SpriteAnimation(
+                sheet = if (celebrating) EggAnimations.AlmendraIdle else EggAnimations.AlmendraRun,
+                faceRight = true,
                 modifier = Modifier
                     .align(Alignment.BottomStart)
                     .offset { IntOffset(almendraX.roundToInt(), -hop.roundToInt()) }
-                    .size(width = CAT_WIDTH, height = CAT_HEIGHT),
+                    .size(almendraSize),
+                fallback = { EggSpriteImage(EggSprite.Almendra, Modifier.size(almendraSize)) },
             )
             if (p in 1.05f..1.95f) {
                 Surface(

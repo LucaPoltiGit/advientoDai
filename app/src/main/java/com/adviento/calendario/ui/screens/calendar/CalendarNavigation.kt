@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 import com.adviento.calendario.ui.components.rememberNotificationPermission
+import kotlinx.coroutines.flow.map
 
 @Composable
 fun CalendarNavigation(
@@ -26,7 +27,9 @@ fun CalendarNavigation(
                     appSettingsRepository = container.appSettingsRepository,
                     usingTesterData = container.usingTesterData,
                     sessionEasterEgg = container.easterEggSession.current,
+                    uiiaiActivated = container.easterEggRepository.state.map { it.uiiaiActivated },
                     markEasterEggFound = container.markEasterEggFound,
+                    activateUiiai = container.activateUiiai,
                     clock = container.clock,
                 )
             }
@@ -55,6 +58,7 @@ fun CalendarNavigation(
             onEnableNotifications = permission.request,
             onDismissNotificationPrompt = viewModel::onNotificationPromptDismissed,
             onEasterEggFound = viewModel::onEasterEggFound,
+            onUiiaiActivated = viewModel::onUiiaiActivated,
             onEasterEggSound = { effect -> if (ready?.soundEnabled == true) container.soundEffects.play(effect) },
             onPlayClip = container.clipPlayer,
         ),

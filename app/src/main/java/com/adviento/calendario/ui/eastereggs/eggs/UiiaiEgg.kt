@@ -1,15 +1,9 @@
 package com.adviento.calendario.ui.eastereggs.eggs
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -17,40 +11,41 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.adviento.calendario.R
-import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
-import com.adviento.calendario.ui.eastereggs.art.EggPose
+import com.adviento.calendario.ui.eastereggs.anim.UiiaiGif
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import kotlinx.coroutines.launch
 
+private val UIIAI_SIZE = 120.dp
 private const val TAPS_TO_SPIN = 5
 private const val TAP_WINDOW_MILLIS = 3_000L
 
-/** Gatito uiiai sentado; con varios toques seguidos arranca la fiesta (la dibuja [UiiaiParty]). */
+/**
+ * Gatito uiiai. Quieto hasta el primer toque, que lo pone a bailar y queda guardado ([activated]):
+ * las próximas veces aparece bailando. Con varios toques seguidos arranca la fiesta ([UiiaiParty]).
+ */
 @Composable
-fun UiiaiEgg(onPartyStart: () -> Unit, modifier: Modifier = Modifier) {
-    val reduced = rememberReducedMotion()
+fun UiiaiEgg(
+    activated: Boolean,
+    onActivate: () -> Unit,
+    onPartyStart: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val scope = rememberCoroutineScope()
     val squish = remember { Animatable(0f) }
     val taps = remember { ArrayDeque<Long>() }
-    val wave by rememberInfiniteTransition(label = "uiiai").animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "cola",
-    )
-    EggSpriteImage(
-        sprite = EggSprite.Uiiai,
-        pose = EggPose(wave = if (reduced) 0.5f else wave),
+    UiiaiGif(
+        playing = activated,
         contentDescription = stringResource(R.string.egg_uiiai_name),
         modifier = modifier
-            .size(110.dp)
+            .size(UIIAI_SIZE)
             .graphicsLayer {
                 scaleX = 1f - squish.value * 0.12f
                 scaleY = 1f + squish.value * 0.06f
             }
             .eggClickable(stringResource(R.string.egg_touch)) {
+                if (!activated) onActivate()
                 val now = System.currentTimeMillis()
                 taps.addLast(now)
                 while (taps.isNotEmpty() && now - taps.first() > TAP_WINDOW_MILLIS) taps.removeFirst()
@@ -63,5 +58,6 @@ fun UiiaiEgg(onPartyStart: () -> Unit, modifier: Modifier = Modifier) {
                     onPartyStart()
                 }
             },
+        fallback = { EggSpriteImage(EggSprite.Uiiai, Modifier.size(UIIAI_SIZE)) },
     )
 }

@@ -1,13 +1,16 @@
 package com.adviento.calendario.ui.eastereggs.art
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import com.adviento.calendario.ui.theme.EggPalette as P
+import kotlin.math.sqrt
 
 /** Abuelita parada, de frente y un poco girada a la izquierda (el bastón va aparte). */
 internal fun DrawScope.drawGranny(pose: EggPose) {
@@ -81,37 +84,54 @@ internal fun DrawScope.drawCane() {
     limb(cane, P.cane, w(0.12f))
 }
 
-/** Parlante inteligente redondo; [EggPose.glow] prende el anillo y [EggPose.spin] lo hace girar. */
+/**
+ * Parlante inteligente redondo y blanco. [EggPose.glow] prende el aro celeste de abajo y
+ * [EggPose.spin] hace correr un brillo por el aro.
+ */
 internal fun DrawScope.drawAlexa(pose: EggPose) {
-    val side = Path().apply {
-        moveTo(w(0.08f), size.height * 0.36f)
-        lineTo(w(0.08f), size.height * 0.8f)
-        quadraticTo(w(0.5f), size.height * 1.02f, w(0.92f), size.height * 0.8f)
-        lineTo(w(0.92f), size.height * 0.36f)
-        close()
+    val center = u(0.5f, 0.47f)
+    val radius = w(0.42f)
+    val ballTop = center.y - radius
+    // La esfera está apenas cortada abajo, donde apoya.
+    val flat = size.height * 0.86f
+    val ball = Path().apply {
+        addOval(Rect(center, radius))
     }
-    drawPath(side, Brush.horizontalGradient(listOf(P.speakerTop, P.speaker, P.speakerTop)))
-    for (row in 0..3) {
-        for (col in 0..9) {
-            drawCircle(P.speakerDot, w(0.012f), u(0.14f + col * 0.08f + (row % 2) * 0.04f, 0.5f + row * 0.09f))
+    val base = Path().apply { addRect(Rect(0f, ballTop, size.width, flat)) }
+    val body = Path().apply { op(ball, base, PathOperation.Intersect) }
+    drawPath(
+        body,
+        Brush.radialGradient(
+            listOf(P.alexaWhite, P.alexaWhite, P.alexaShade),
+            center = Offset(center.x - radius * 0.35f, center.y - radius * 0.45f),
+            radius = radius * 1.6f,
+        ),
+    )
+    // Tela en la mitad de arriba.
+    for (row in 0..4) {
+        val y = ballTop + radius * (0.35f + row * 0.17f)
+        val half = sqrt((radius * radius - (y - center.y) * (y - center.y)).coerceAtLeast(0f)) * 0.82f
+        var x = center.x - half + (row % 2) * radius * 0.06f
+        while (x < center.x + half) {
+            drawCircle(P.alexaFabric, radius * 0.022f, Offset(x, y))
+            x += radius * 0.12f
         }
     }
-    shape(side, Color.Transparent)
-    val top = ovalPath(0.08f, 0.2f, 0.92f, 0.52f)
-    drawPath(top, P.speakerTop)
-    shape(top, Color.Transparent)
-    val ringCenter = u(0.5f, 0.36f)
-    val ringSize = sizeOf(0.76f, 0.26f)
-    val topLeft = Offset(ringCenter.x - ringSize.width / 2, ringCenter.y - ringSize.height / 2)
+    drawCircle(P.alexaShade, radius * 0.05f, Offset(center.x - radius * 0.22f, ballTop + radius * 0.16f))
+    drawCircle(P.alexaShade, radius * 0.05f, Offset(center.x + radius * 0.22f, ballTop + radius * 0.16f))
+    shape(body, Color.Transparent)
+
+    // Aro de luz abajo, siguiendo la curva de la esfera.
+    val ringTop = flat - radius * 0.16f
+    // El aro no se sale de la esfera: su ancho es el de la esfera a esa altura.
+    val ringHalf = sqrt((radius * radius - (ringTop - center.y) * (ringTop - center.y)).coerceAtLeast(0f)) * 0.96f
+    val ringRect = Rect(center.x - ringHalf, ringTop - radius * 0.12f, center.x + ringHalf, ringTop + radius * 0.12f)
+    val ringStroke = Stroke(width = radius * 0.1f, cap = StrokeCap.Round)
+    drawArc(P.alexaRingOff, 15f, 150f, false, ringRect.topLeft, ringRect.size, style = ringStroke)
     if (pose.glow > 0f) {
-        drawOval(P.alexaBlue.copy(alpha = 0.25f * pose.glow), topLeft = Offset(topLeft.x - w(0.05f), topLeft.y - w(0.03f)), size = ringSize.copy(width = ringSize.width + w(0.1f), height = ringSize.height + w(0.06f)))
-        drawOval(P.alexaBlueDeep.copy(alpha = pose.glow), topLeft = topLeft, size = ringSize, style = Stroke(width = w(0.05f)))
-        rotate(pose.spin * 360f, ringCenter) {
-            drawArc(P.alexaBlue.copy(alpha = pose.glow), startAngle = 0f, sweepAngle = 70f, useCenter = false, topLeft = topLeft, size = ringSize, style = Stroke(width = w(0.05f)))
-        }
-    } else {
-        drawOval(P.speakerDot, topLeft = topLeft, size = ringSize, style = Stroke(width = w(0.03f)))
+        drawArc(P.alexaBlue.copy(alpha = pose.glow), 15f, 150f, false, ringRect.topLeft, ringRect.size, style = ringStroke)
+        val sweep = 40f
+        val start = 15f + (150f - sweep) * (0.5f + 0.5f * swing(pose.spin))
+        drawArc(P.alexaBlueLight.copy(alpha = pose.glow), start, sweep, false, ringRect.topLeft, ringRect.size, style = ringStroke)
     }
-    drawCircle(P.speakerDot, w(0.025f), u(0.38f, 0.3f))
-    drawCircle(P.speakerDot, w(0.025f), u(0.62f, 0.3f))
 }

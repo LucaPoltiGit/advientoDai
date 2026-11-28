@@ -17,6 +17,10 @@ sealed interface CalendarUiState {
         val notificationsEnabled: Boolean,
         /** El easter egg de esta apertura de la app, si ya se sorteó. */
         val easterEgg: EasterEggId?,
+        /** Cambia cada vez que el Tester elige un easter egg: lo rearma y baja hasta él. */
+        val easterEggForcedTimes: Int = 0,
+        /** El gatito uiiai ya se tocó alguna vez y aparece bailando. */
+        val uiiaiActivated: Boolean = false,
     ) : CalendarUiState
 }
 

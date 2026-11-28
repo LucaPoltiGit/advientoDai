@@ -58,7 +58,7 @@ fun AlexaEgg(playClip: ClipPlayer, onRainChange: (Boolean) -> Unit, onFound: () 
         pose = EggPose(glow = glow.value, spin = if (talking) spin else 0f),
         contentDescription = stringResource(R.string.egg_alexa_name),
         modifier = modifier
-            .size(width = 110.dp, height = 90.dp)
+            .size(96.dp)
             .eggClickable(stringResource(R.string.egg_touch)) {
                 if (talking) return@eggClickable
                 talking = true

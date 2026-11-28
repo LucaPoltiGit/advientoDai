@@ -31,7 +31,7 @@ class DataStoreEasterEggRepositoryTest {
 
     @Test
     fun `recuerda los encontrados y el ultimo mostrado`() = runTest {
-        val expected = EasterEggState(found = setOf(EasterEggId.Uiiai), lastShown = EasterEggId.Pigeon)
+        val expected = EasterEggState(found = setOf(EasterEggId.Uiiai), lastShown = EasterEggId.Pigeon, uiiaiActivated = true)
         withRepository { it.update { expected } }
         assertEquals(expected, withRepository { it.state.first() })
     }

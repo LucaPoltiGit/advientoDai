@@ -34,21 +34,23 @@
 ## Reglas implementadas (Paso 5: easter eggs)
 - Cada apertura de la app (no al rotar) sortea uno de los 9 del sorteo, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
 - Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas). Al completar la interacción quedan encontrados. Gatos con nombre: **Pistacho** (negro, más chiquito, ojos verdes) y **Almendra** (naranja y blanca).
-  - Pistacho: se asoma desde el borde y respira/parpadea; al tocarlo sale corriendo.
-  - Palomita: picotea; al tocarla entra Almendra y se la lleva.
+  - Pistacho: se asoma desde abajo con el Lottie y mira para los costados (después de la subida repite desde el cuadro 24); al tocarlo sale corriendo con su tira de sprites.
+  - Palomita: alterna entre picotear y caminar (tiras de sprites); al tocarla entra Almendra corriendo y se la lleva.
   - Cablecito: chisporrotea; al tocarlo, destello blanco en toda la pantalla, chispas, "tuxi" y zumbido.
-  - Roma (cabrita marroncita clara): farditos para dar tocándolos o arrastrándolos; salta, mastica y le salen corazones.
-  - Gatito uiiai (gris, como Ethel del meme): 5 toques en 3 s → fiesta a pantalla completa con `uiiai.mp3` (sin archivo: 20 s con la melodía generada), gira con la boca abierta, el fondo cambia de color y a los 4 s sale a pasearse por lugares al azar. 3 toques en la pantalla cortan todo.
+  - Roma (cabrita marroncita clara): farditos para dar tocándolos o arrastrándolos; salta, mastica y le sale un corazón por bocado; al terminar los fardos, lluvia de corazones en abanico.
+  - Gatito uiiai (GIF `uiiai.gif`): quieto hasta el primer toque, que lo pone a bailar y guarda `uiiaiActivated` en `eggs.json`; desde entonces aparece bailando. 5 toques en 3 s → fiesta a pantalla completa con `uiiai.mp3` (sin archivo: 20 s con la melodía generada), baila con el GIF (sin giro agregado: el GIF ya gira solo), el fondo cambia de color y a los 4 s sale a pasearse por lugares al azar. 3 toques en la pantalla cortan todo.
   - Abuela con bastón: tambalea; al tocarla se caen el bastón y ella y suena `mala_persona.mp3` una vez. Queda en el piso: no se repite.
-  - Cucaracha: camina de lado a lado; al tocarla entran Almendra y Pistacho atrás, la agarran, dicen "¡Listo, todo bien!" saltando y se van.
+  - Cucaracha: camina de lado a lado; al tocarla entran Almendra y Pistacho corriendo (tiras de sprites), la agarran, festejan con la tira de reposo, dicen "¡Listo, todo bien!" saltando y se van.
   - Gatito gris: mira su plato vacío; al tocarlo el plato se llena y él se va cabizbajo mientras suena `melancolico.mp3` (tarda lo que dure el audio; sin archivo, 6 s).
-  - Alexa: al tocarla se prende el anillo y suena `no_rey.mp3`; desde la mitad del audio llueve en toda la pantalla hasta que termina (sin archivo, 11 s).
+  - Alexa: redonda y blanca; al tocarla se prende el aro celeste de abajo (con un brillo que corre) y suena `no_rey.mp3`; desde la mitad del audio llueve en toda la pantalla hasta que termina (sin archivo, 11 s).
 - Audios en `app/src/main/assets/audios/` (ver `LEEME.txt`). Respetan el silencio de la app; si falta un archivo o el sonido está apagado, todo dura lo mismo sin sonido (`sound/EggClips.kt`).
 - Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
 - Pestaña Encontrados: los 10, con silueta y pista para los que faltan.
 - Personajes vectoriales con contorno, sombras y partes animadas por separado (patas, colas, antenas, boca, ojos) en `ui/eastereggs/art/`. Se reemplazan dejando `assets/eggs/<archivo>.webp` (nombres en `ui/eastereggs/EggSprite.kt`); con imagen propia se pierden las partes animadas por separado, pero se mantienen los movimientos de conjunto.
 - Con animaciones del sistema desactivadas: sin movimientos de reposo, reacciones instantáneas y destello más suave.
-- Tester: elegir qué easter egg mostrar y reiniciar encontrados.
+- Tester: elegir qué easter egg mostrar (vuelve al calendario, lo arma de cero y baja hasta él; el chip del actual queda marcado) y reiniciar encontrados (también duerme al uiiai).
+- Animaciones en `assets/eggs/anim/`, con nombres, cuadros, fps y hacia dónde mira cada tira en `ui/eastereggs/anim/EggAnimations.kt`. Tiras: 48×48 los gatos (12 cuadros quietos, 6 corriendo), 48×32 picotear (4) y 32×32 caminar (24). Lottie con Lottie Compose, GIF con Coil GIF. Si falta un archivo se ve el dibujo vectorial de antes. Pixel art sin suavizado y con la misma escala por píxel entre tiras.
+- Se movieron desde `res/drawable/animaciones/` porque Android no acepta subcarpetas ni GIF/Lottie/zip en `res/drawable/`. El `.lottie` es un zip: se usa el JSON de adentro.
 
 ## Reglas implementadas (Paso 4)
 - Configurable en la pantalla "Avisos" (campanita del calendario): prender/apagar y hora del aviso (por defecto 00:00). Las puertas siempre se habilitan a las 00:00; la hora solo mueve el aviso. Se guarda en `app_settings.json`.
@@ -63,6 +65,7 @@
 ## Cómo cargar el contenido real
 - Dibujos: `app/src/main/assets/drawings/dia_01.webp` … `dia_24.webp` (o cambiar la ruta en `calendario.json`). Cualquier formato que Android lea sirve; se ven cuadrados.
 - Stickers: los archivos que nombra cada día en `calendario.json` (`stickers/dia_NN_M.webp`); por ahora solo se listan con su descripción.
+- Animaciones de los easter eggs: `app/src/main/assets/eggs/anim/` (ver `EggAnimations.kt`).
 - Personajes de los easter eggs (opcional): `app/src/main/assets/eggs/<archivo>.webp`, con fondo transparente.
 - Audios de los easter eggs: `app/src/main/assets/audios/` (`mala_persona.mp3`, `melancolico.mp3`, `uiiai.mp3`, `no_rey.mp3`).
 - Textos, códigos, vales y regalos: `app/src/main/assets/calendario.json`.

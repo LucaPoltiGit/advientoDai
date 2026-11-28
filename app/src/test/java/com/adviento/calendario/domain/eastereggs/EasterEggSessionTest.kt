@@ -23,15 +23,18 @@ class EasterEggSessionTest {
         assertNull(session.current.value)
         session.startNewSession()
         val drawn = session.current.value
-        assertNotEquals(EasterEggId.Wire, drawn)
-        assertEquals(drawn, repository.state.value.lastShown)
+        assertNotEquals(EasterEggId.Wire, drawn?.id)
+        assertEquals(0, drawn?.forcedTimes)
+        assertEquals(drawn?.id, repository.state.value.lastShown)
     }
 
     @Test
     fun `el tester puede forzar cualquiera`() = runTest(UnconfinedTestDispatcher()) {
         val session = EasterEggSession(backgroundScope, repository, Random(1))
         session.force(EasterEggId.Roma)
-        assertEquals(EasterEggId.Roma, session.current.value)
+        assertEquals(SessionEgg(EasterEggId.Roma, forcedTimes = 1), session.current.value)
+        session.force(EasterEggId.Roma)
+        assertEquals(SessionEgg(EasterEggId.Roma, forcedTimes = 2), session.current.value)
     }
 
     @Test
@@ -42,5 +45,18 @@ class EasterEggSessionTest {
         assertEquals(setOf(EasterEggId.Pigeon), repository.state.value.found)
         ResetEasterEggsUseCase(repository)()
         assertEquals(emptySet<EasterEggId>(), repository.state.value.found)
+    }
+
+    @Test
+    fun `el uiiai activado se guarda y se borra al reiniciar`() = runTest {
+        ActivateUiiaiUseCase(repository)()
+        assertEquals(true, repository.state.value.uiiaiActivated)
+        ResetEasterEggsUseCase(repository)()
+        assertEquals(false, repository.state.value.uiiaiActivated)
+    }
+
+    @Test
+    fun `la puerta impaciente no entra en el sorteo`() {
+        assertEquals(false, EasterEggId.ImpatientDoor in EasterEggId.sessionEggs)
     }
 }
