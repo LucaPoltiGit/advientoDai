@@ -42,7 +42,7 @@
   - Abuela con bastón: tambalea; al tocarla se caen el bastón y ella y suena `mala_persona.mp3` una vez. Queda en el piso: no se repite.
   - Cucaracha: camina de lado a lado; al tocarla entran Almendra y Pistacho corriendo (tiras de sprites), la agarran, festejan con la tira de reposo, dicen "¡Listo, todo bien!" saltando y se van.
   - Gatito gris: mira su plato vacío; al tocarlo el plato se llena y él se va cabizbajo mientras suena `melancolico.mp3` (tarda lo que dure el audio; sin archivo, 6 s).
-  - Alexa: redonda y blanca; al tocarla se prende el aro celeste de abajo (con un brillo que corre) y suena `no_rey.mp3`; desde la mitad del audio llueve en toda la pantalla hasta que termina (sin archivo, 11 s).
+  - Alexa: redonda y blanca; al tocarla se prende el aro celeste de abajo (con un brillo que corre) y suena `no_rey.mp3`; cuando termina el audio se apaga y llueve 8 s en toda la pantalla (sin archivo, el audio dura 11 s).
 - Audios en `app/src/main/assets/audios/` (ver `LEEME.txt`). Respetan el silencio de la app; si falta un archivo o el sonido está apagado, todo dura lo mismo sin sonido (`sound/EggClips.kt`).
 - Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
 - Pestaña Encontrados: los 10, con silueta y pista para los que faltan.

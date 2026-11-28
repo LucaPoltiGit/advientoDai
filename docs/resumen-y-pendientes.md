@@ -19,7 +19,7 @@
    - `drawings/dia_01.webp` … `dia_24.webp`
    - `calendario.json`: códigos reales, pistas, frases, vales y regalos. Hoy tiene datos de ejemplo.
    - `stickers/` con los archivos que nombra el JSON. Por ahora solo se muestra su descripción.
-3. **Audios** en `app/src/main/assets/audios/`: `mala_persona.mp3`, `melancolico.mp3`, `uiiai.mp3` y `no_rey.mp3`. Después, ajustar los tiempos (cuándo empieza la lluvia de Alexa, cuánto dura la fiesta del uiiai).
+3. **Audios** en `app/src/main/assets/audios/`: `mala_persona.mp3`, `melancolico.mp3`, `uiiai.mp3` y `no_rey.mp3`. Después, ajustar los tiempos (cuánto dura la lluvia de Alexa, cuánto dura la fiesta del uiiai).
 4. **Personajes propios (opcional):** `assets/eggs/<nombre>.webp`, con fondo transparente. Los nombres están en `ui/eastereggs/EggSprite.kt`.
 5. **Instalar en su celular:**
    - Crear la clave de firma con `keytool` (el comando está en la conversación) y guardarla fuera del repo.

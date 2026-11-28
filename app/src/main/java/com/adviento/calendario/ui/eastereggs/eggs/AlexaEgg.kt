@@ -30,15 +30,19 @@ import com.adviento.calendario.ui.eastereggs.eggClickable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/** Lo que sigue lloviendo en toda la pantalla después de que Alexa termina de hablar. */
+private const val RAIN_MILLIS = 8_000L
+
 /**
- * Una Alexa apagada. Al tocarla se prende y dice `no_rey.mp3`; a la mitad del audio empieza a
- * llover en toda la pantalla y para cuando termina.
+ * Una Alexa apagada. Al tocarla se prende y dice `no_rey.mp3`; cuando termina el audio se apaga y
+ * empieza a llover en toda la pantalla durante [RAIN_MILLIS].
  */
 @Composable
 fun AlexaEgg(playClip: ClipPlayer, onRainChange: (Boolean) -> Unit, onFound: () -> Unit, modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val glow = remember { Animatable(0f) }
     var talking by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
     val session = remember { arrayOfNulls<ClipSession>(1) }
     val rain by rememberUpdatedState(onRainChange)
     DisposableEffect(Unit) {
@@ -60,21 +64,20 @@ fun AlexaEgg(playClip: ClipPlayer, onRainChange: (Boolean) -> Unit, onFound: () 
         modifier = modifier
             .size(96.dp)
             .eggClickable(stringResource(R.string.egg_touch)) {
-                if (talking) return@eggClickable
+                if (busy) return@eggClickable
+                busy = true
                 talking = true
                 scope.launch {
                     launch { glow.animateTo(1f, tween(300)) }
                     val clip = playClip.start(EggClip.NoRey)
                     session[0] = clip
-                    val rainJob = launch {
-                        delay(clip.durationMillis / 2)
-                        rain(true)
-                    }
                     clip.awaitEnd()
-                    rainJob.cancel()
-                    rain(false)
-                    glow.animateTo(0f, tween(400))
                     talking = false
+                    launch { glow.animateTo(0f, tween(400)) }
+                    rain(true)
+                    delay(RAIN_MILLIS)
+                    rain(false)
+                    busy = false
                     onFound()
                 }
             },
