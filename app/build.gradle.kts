@@ -26,6 +26,15 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests.all { test ->
+            // `-PverificarContenido` (o `=N` para revisar hasta el día N) activa ContenidoRealTest.
+            val verificar = providers.gradleProperty("verificarContenido")
+            test.systemProperty("adviento.verificarContenido", verificar.getOrElse("no"))
+            test.inputs.dir("src/main/assets")
+            if (verificar.isPresent) test.testLogging.showStandardStreams = true
+        }
+    }
 }
 
 kotlin {
@@ -45,6 +54,8 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.coil.compose)
+    implementation(libs.coil.gif)
+    implementation(libs.lottie.compose)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
