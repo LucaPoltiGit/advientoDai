@@ -4,5 +4,10 @@ Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
   melancolico.mp3   -> el gatito gris que se va (el gato tarda lo que dure el audio)
   uiiai.mp3         -> la fiesta del gatito uiiai (tres toques en la pantalla la cortan)
   no_rey.mp3        -> Alexa (cuando termina el audio llueve 8 segundos)
+  faaaa_agudo.mp3   -> la piedra chiquita que se rompe
+  faaaa.mp3         -> la piedra grandota que se rompe
+  gato_aplauso.mp3  -> el gato que aplaude cuando le convidás la galletita
+  cafecito.mp3      -> el cafecito (cambia a sonrisa a los 4,45 s y a abrazo a los 9,85 s)
+  pefeto.mp3        -> la hamburguesa
 
 Si falta alguno, la app funciona igual con duraciones por defecto.

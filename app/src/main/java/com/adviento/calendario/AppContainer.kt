@@ -32,7 +32,9 @@ import com.adviento.calendario.domain.time.UnlockPolicy
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
 import com.adviento.calendario.domain.usecase.SaveDrawingNoteUseCase
 import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
+import com.adviento.calendario.domain.usecase.SolveHintUseCase
+import com.adviento.calendario.domain.usecase.DrawVouchersUseCase
+import com.adviento.calendario.domain.usecase.RedeemVoucherUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.notifications.DoorNotifier
 import com.adviento.calendario.notifications.ReminderController
@@ -40,6 +42,9 @@ import com.adviento.calendario.notifications.UnlockAlarmScheduler
 import com.adviento.calendario.sound.AssetClipPlayer
 import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.EggClip
+import com.adviento.calendario.data.video.GitHubVideoRepository
+import com.adviento.calendario.domain.repository.DayVideoRepository
+import com.adviento.calendario.sound.AppSound
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.sound.SoundEffects
@@ -77,6 +82,19 @@ class AppContainer(context: Context) {
     }
 
     val soundEffects: SoundEffects = GeneratedSoundEffects(ioScope, Dispatchers.Default)
+
+    /** Videos de cada día, bajados del repo privado (configurado en local.properties) y guardados. */
+    val dayVideos: DayVideoRepository by lazy {
+        GitHubVideoRepository(
+            folder = File(appContext.filesDir, "videos"),
+            repo = BuildConfig.VIDEOS_REPO,
+            token = BuildConfig.VIDEOS_TOKEN,
+            io = Dispatchers.IO,
+        )
+    }
+
+    /** Efectos que respetan el silencio de la app. */
+    val appSound = AppSound { if (appSettingsRepository.settings.first().soundEnabled) soundEffects.play(it) }
 
     /** Audios de los easter eggs; respetan el silencio y sin archivo usan una duración por defecto. */
     val clipPlayer: ClipPlayer = AssetClipPlayer(
@@ -165,7 +183,9 @@ class CalendarSession(
 ) {
     val openDoor = OpenDoorUseCase(progressRepository, doorAccess, clock)
     val validateCode = ValidateCodeUseCase(progressRepository, clock)
-    val setVoucherRedeemed = SetVoucherRedeemedUseCase(progressRepository, clock)
+    val drawVouchers = DrawVouchersUseCase(progressRepository)
+    val solveHint = SolveHintUseCase(progressRepository, clock)
+    val redeemVoucher = RedeemVoucherUseCase(progressRepository)
     val saveDrawingNote = SaveDrawingNoteUseCase(progressRepository)
     val setDrawingPhoto = SetDrawingPhotoUseCase(progressRepository)
 }

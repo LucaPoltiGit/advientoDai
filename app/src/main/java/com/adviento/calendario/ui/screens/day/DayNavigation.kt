@@ -22,8 +22,10 @@ fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
                     appSettingsRepository = container.appSettingsRepository,
                     openDoor = session.openDoor,
                     validateCode = session.validateCode,
-                    setVoucherRedeemed = session.setVoucherRedeemed,
+                    drawVouchers = session.drawVouchers,
+                    solveHint = session.solveHint,
                     soundEffects = container.soundEffects,
+                    dayVideos = container.dayVideos,
                 )
             }
         },
@@ -35,8 +37,12 @@ fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
             onBack = onBack,
             onCodeChanged = viewModel::onCodeChanged,
             onCodeSubmitted = viewModel::onCodeSubmitted,
-            onVoucherRedeemedChanged = viewModel::onVoucherRedeemedChanged,
+            onVoucherBoxOpened = viewModel::onVoucherBoxOpened,
             onCelebrationFinished = viewModel::onCelebrationFinished,
+            onHintSolved = viewModel::onHintSolved,
+            onGameSound = viewModel::onGameSound,
+            onPlayVideo = viewModel::onPlayVideo,
+            onVideoClosed = viewModel::onVideoClosed,
         ),
     )
 }

@@ -32,9 +32,4 @@ class AdventCalendarTest {
     fun `rechaza un codigo en blanco`() {
         assertThrows(IllegalArgumentException::class.java) { testDay(1, code = "   ") }
     }
-
-    @Test
-    fun `rechaza un dia sin stickers`() {
-        assertThrows(IllegalArgumentException::class.java) { testDay(1, stickers = emptyList()) }
-    }
 }

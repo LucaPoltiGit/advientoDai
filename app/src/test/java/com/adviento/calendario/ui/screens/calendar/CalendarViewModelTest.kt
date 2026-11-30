@@ -11,6 +11,8 @@ import com.adviento.calendario.FakeProgressRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.DayProgress
+import com.adviento.calendario.sound.AppSound
+import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.DoorStatus
 import java.time.Duration
 import java.time.Instant
@@ -40,6 +42,7 @@ class CalendarViewModelTest {
     private val settings = FakeAppSettingsRepository()
     private val content = FakeContentRepository()
     private val usingTester = MutableStateFlow(false)
+    private val played = mutableListOf<SoundEffect>()
 
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
@@ -59,6 +62,7 @@ class CalendarViewModelTest {
             MarkEasterEggFoundUseCase(FakeEasterEggRepository()),
             ActivateUiiaiUseCase(FakeEasterEggRepository()),
             FakeClock("2026-11-25T12:00:00"),
+            AppSound { if (settings.settings.value.soundEnabled) played += it },
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         return viewModel
@@ -129,5 +133,25 @@ class CalendarViewModelTest {
     fun `contenido invalido muestra el motivo`() = test {
         content.result = ContentResult.Invalid("roto")
         assertEquals(CalendarUiState.ContentError("roto"), viewModel().uiState.value)
+    }
+
+    @Test
+    fun `cada toque de puerta tiene su sonido`() = test {
+        val viewModel = viewModel()
+        viewModel.onDoorOpening()
+        viewModel.onLockedDoorClick(7)
+        assertEquals(listOf(SoundEffect.DoorFlap, SoundEffect.LockedKnock), played)
+        viewModel.onLockedDoorClick(7)
+        viewModel.onLockedDoorClick(7)
+        assertEquals(SoundEffect.Boing, played.last())
+    }
+
+    @Test
+    fun `prender el sonido avisa y apagarlo no`() = test {
+        val viewModel = viewModel()
+        viewModel.onSoundToggled()
+        assertEquals(emptyList<SoundEffect>(), played)
+        viewModel.onSoundToggled()
+        assertEquals(listOf(SoundEffect.SoundOn), played)
     }
 }

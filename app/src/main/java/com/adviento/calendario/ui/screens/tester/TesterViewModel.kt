@@ -10,7 +10,8 @@ import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.domain.usecase.OpenDoorResult
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
+import com.adviento.calendario.domain.usecase.SolveHintUseCase
+import com.adviento.calendario.domain.usecase.DrawVouchersUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeResult
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventCalendar
@@ -35,7 +36,8 @@ class TesterViewModel(
     doorAccess: DoorAccess,
     private val openDoor: OpenDoorUseCase,
     private val validateCode: ValidateCodeUseCase,
-    private val setVoucherRedeemed: SetVoucherRedeemedUseCase,
+    private val drawVouchers: DrawVouchersUseCase,
+    private val solveHint: SolveHintUseCase,
 ) : ViewModel() {
 
     private data class Form(
@@ -103,8 +105,7 @@ class TesterViewModel(
         launchWrite {
             val result = validateCode(selected, code)
             val feedback = when (result) {
-                is ValidateCodeResult.Revealed ->
-                    if (result.gift == null) TesterFeedback.Revealed else TesterFeedback.RevealedWithGift
+                ValidateCodeResult.Revealed -> TesterFeedback.Revealed
                 ValidateCodeResult.AlreadyRevealed -> TesterFeedback.AlreadyRevealed
                 ValidateCodeResult.WrongCode -> TesterFeedback.WrongCode
                 ValidateCodeResult.DoorClosed -> TesterFeedback.DoorClosed
@@ -114,11 +115,16 @@ class TesterViewModel(
         }
     }
 
-    fun onVoucherRedeemedChanged(redeemed: Boolean) {
+    /** Vuelve a cerrar la caja de vales del día elegido, para tirar la ruleta otra vez. */
+    fun onVouchersCleared() {
         val day = form.value.selectedDay
-        launchWrite {
-            if (!setVoucherRedeemed(day, redeemed)) showFeedback(day, TesterFeedback.DoorClosed)
-        }
+        launchWrite { drawVouchers.clear(day) }
+    }
+
+    /** Marca la pista del día elegido como resuelta, o la vuelve a cerrar. */
+    fun onHintSolvedChanged(solved: Boolean) {
+        val day = form.value.selectedDay
+        launchWrite { if (solved) solveHint(day) else solveHint.clear(day) }
     }
 
     fun onReset() = launchWrite {

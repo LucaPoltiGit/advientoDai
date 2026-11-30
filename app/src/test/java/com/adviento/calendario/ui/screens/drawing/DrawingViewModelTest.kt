@@ -1,6 +1,7 @@
 package com.adviento.calendario.ui.screens.drawing
 
 import com.adviento.calendario.FakeContentRepository
+import com.adviento.calendario.FakeDayVideoRepository
 import com.adviento.calendario.FakeProgressRepository
 import com.adviento.calendario.domain.usecase.SaveDrawingNoteUseCase
 import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
@@ -43,6 +44,7 @@ class DrawingViewModelTest {
             progress,
             SaveDrawingNoteUseCase(progress),
             SetDrawingPhotoUseCase(progress),
+            FakeDayVideoRepository(),
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         return viewModel

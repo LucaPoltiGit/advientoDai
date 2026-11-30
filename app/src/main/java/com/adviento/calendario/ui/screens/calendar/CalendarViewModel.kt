@@ -15,6 +15,8 @@ import com.adviento.calendario.domain.time.AppClock
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.model.AppSettings
 import com.adviento.calendario.model.EasterEggId
+import com.adviento.calendario.sound.AppSound
+import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.doorStatus
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +40,7 @@ class CalendarViewModel(
     private val markEasterEggFound: MarkEasterEggFoundUseCase,
     private val activateUiiai: ActivateUiiaiUseCase,
     private val clock: AppClock,
+    private val sound: AppSound = AppSound {},
 ) : ViewModel() {
 
     private data class Extras(
@@ -90,11 +93,13 @@ class CalendarViewModel(
 
     fun onLockedDoorClick(day: Int) {
         if (impatience.register(day, clock.now().toEpochMilli())) {
+            viewModelScope.launch { sound.play(SoundEffect.Boing) }
             notice.value = LockedNotice.Impatient(day, impatientCount++)
             onEasterEggFound(EasterEggId.ImpatientDoor)
             return
         }
         viewModelScope.launch {
+            sound.play(SoundEffect.LockedKnock)
             val wait = doorAccess.timeUntilUnlock(day) ?: return@launch
             val minutes = wait.ceilMinutes()
             notice.value = if (minutes >= MINUTES_PER_DAY) {
@@ -103,6 +108,11 @@ class CalendarViewModel(
                 LockedNotice.InTime(day, hours = (minutes / 60).toInt(), minutes = (minutes % 60).toInt())
             }
         }
+    }
+
+    /** Una puerta disponible empieza a levantar la solapa. */
+    fun onDoorOpening() {
+        viewModelScope.launch { sound.play(SoundEffect.DoorFlap) }
     }
 
     fun onNoticeDismissed() {
@@ -129,16 +139,20 @@ class CalendarViewModel(
         }
     }
 
-    fun onSoundToggled() = updateSettings { it.copy(soundEnabled = !it.soundEnabled) }
+    /** Al prender el sonido suena un aviso cortito; al apagarlo, nada. */
+    fun onSoundToggled() = updateSettings(after = { sound.play(SoundEffect.SoundOn) }) {
+        it.copy(soundEnabled = !it.soundEnabled)
+    }
 
     fun onNotificationPromptDismissed() = updateSettings { it.copy(notificationPromptDismissed = true) }
 
     fun onNotificationPermissionRequested() = updateSettings { it.copy(notificationPermissionAsked = true) }
 
-    private fun updateSettings(transform: (AppSettings) -> AppSettings) {
+    private fun updateSettings(after: suspend () -> Unit = {}, transform: (AppSettings) -> AppSettings) {
         viewModelScope.launch {
             try {
                 appSettingsRepository.update(transform)
+                after()
             } catch (_: IOException) {
                 // El ajuste conserva su valor anterior y la pantalla sigue mostrándolo.
             }

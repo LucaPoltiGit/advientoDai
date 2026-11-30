@@ -16,7 +16,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import com.adviento.calendario.ui.components.rememberReducedMotion
-import com.adviento.calendario.ui.screens.day.Celebration
 import com.adviento.calendario.ui.theme.AdvientoThemeExtras
 import kotlin.random.Random
 
@@ -31,22 +30,20 @@ private data class Piece(
     val round: Boolean,
 )
 
-private const val GIFT_PIECES = 90
-private const val REVEAL_PIECES = 36
-private const val GIFT_MILLIS = 2800
-private const val REVEAL_MILLIS = 1800
+private const val PIECES = 90
+private const val MILLIS = 2800
+private const val SEED = 24
 
-/** Lluvia de papelitos dorados, rojos y verdes. Con animaciones reducidas termina enseguida. */
+/** Lluvia de papelitos dorados, rojos y verdes al revelar el dibujo. Con animaciones reducidas termina enseguida. */
 @Composable
-fun CelebrationOverlay(celebration: Celebration, onFinished: () -> Unit, modifier: Modifier = Modifier) {
+fun CelebrationOverlay(onFinished: () -> Unit, modifier: Modifier = Modifier) {
     val reducedMotion = rememberReducedMotion()
     val finished by rememberUpdatedState(onFinished)
     val colors = AdvientoThemeExtras.doorColors
-    val gift = celebration == Celebration.Gift
-    val pieces = remember(celebration) {
-        val palette = if (gift) listOf(colors.ribbon, colors.red, colors.green, colors.paper) else listOf(colors.ribbon)
-        val random = Random(celebration.ordinal)
-        List(if (gift) GIFT_PIECES else REVEAL_PIECES) {
+    val pieces = remember {
+        val palette = listOf(colors.ribbon, colors.red, colors.green, colors.paper)
+        val random = Random(SEED)
+        List(PIECES) {
             Piece(
                 x = random.nextFloat(),
                 delay = random.nextFloat() * 0.35f,
@@ -55,15 +52,15 @@ fun CelebrationOverlay(celebration: Celebration, onFinished: () -> Unit, modifie
                 size = 6f + random.nextFloat() * 8f,
                 spin = random.nextFloat() * 720f - 360f,
                 color = palette[random.nextInt(palette.size)],
-                round = !gift || random.nextBoolean(),
+                round = random.nextBoolean(),
             )
         }
     }
-    val progress = remember(celebration) { Animatable(0f) }
+    val progress = remember { Animatable(0f) }
 
-    LaunchedEffect(celebration, reducedMotion) {
+    LaunchedEffect(reducedMotion) {
         if (!reducedMotion) {
-            progress.animateTo(1f, tween(if (gift) GIFT_MILLIS else REVEAL_MILLIS, easing = LinearEasing))
+            progress.animateTo(1f, tween(MILLIS, easing = LinearEasing))
         }
         finished()
     }

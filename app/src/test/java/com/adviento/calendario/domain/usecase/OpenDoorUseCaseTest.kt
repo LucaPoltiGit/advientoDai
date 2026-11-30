@@ -17,7 +17,7 @@ class OpenDoorUseCaseTest {
     private val openDoor = OpenDoorUseCase(progress, access, clock)
 
     @Test
-    fun `abre una puerta habilitada sin revelar dibujo ni stickers`() = runTest {
+    fun `abre una puerta habilitada sin revelar el dibujo`() = runTest {
         assertEquals(OpenDoorResult.Opened, openDoor(3))
         val day = progress.progress.value.day(3)
         assertEquals(clock.instant, day.openedAt)

@@ -5,7 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.repository.ProgressRepository
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
+import com.adviento.calendario.domain.usecase.RedeemVoucherUseCase
+import com.adviento.calendario.model.VoucherKind
+import com.adviento.calendario.sound.AppSound
+import com.adviento.calendario.sound.SoundEffect
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -19,7 +22,8 @@ import kotlinx.coroutines.launch
 class VouchersViewModel(
     contentRepository: ContentRepository,
     progressRepository: ProgressRepository,
-    private val setVoucherRedeemed: SetVoucherRedeemedUseCase,
+    private val redeemVoucher: RedeemVoucherUseCase,
+    private val sound: AppSound = AppSound {},
 ) : ViewModel() {
 
     private val saveFailed = MutableStateFlow(false)
@@ -32,16 +36,11 @@ class VouchersViewModel(
         when (content) {
             is ContentResult.Invalid -> VouchersUiState.ContentError(content.reason)
             is ContentResult.Ready -> {
-                val days = content.calendar.days.sortedBy { it.day }
-                val opened = days.filter { progress.day(it.day).isOpened }
-                val (redeemed, available) = opened.partition { progress.day(it.day).voucherRedeemedAt != null }
-                val toItem = { day: com.adviento.calendario.model.AdventDay ->
-                    VoucherItem(day.day, day.voucher.title, day.voucher.description)
-                }
+                val available = progress.availableVouchers()
                 VouchersUiState.Ready(
-                    available = available.map(toItem),
-                    redeemed = redeemed.map(toItem),
-                    pendingCount = days.size - opened.size,
+                    unlimited = VoucherKind.entries.filter { it.unlimited },
+                    available = VoucherKind.prizes.mapNotNull { kind -> available[kind]?.let { VoucherStack(kind, it) } },
+                    closedBoxes = content.calendar.days.count { progress.day(it.day).vouchers == null },
                     saveFailed = failed,
                 )
             }
@@ -50,11 +49,12 @@ class VouchersViewModel(
         if (error is IOException) emit(VouchersUiState.StorageError) else throw error
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VouchersUiState.Loading)
 
-    fun onRedeemedChanged(day: Int, redeemed: Boolean) {
+    fun onRedeem(kind: VoucherKind) {
         viewModelScope.launch {
             try {
                 saveFailed.value = false
-                setVoucherRedeemed(day, redeemed)
+                redeemVoucher(kind)
+                sound.play(if (kind.unlimited) SoundEffect.Kiss else SoundEffect.Stamp)
             } catch (_: IOException) {
                 saveFailed.value = true
             }

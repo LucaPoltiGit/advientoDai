@@ -61,7 +61,6 @@ private fun TesterFeedback.message(): Int = when (this) {
     TesterFeedback.DoorClosed -> R.string.feedback_closed
     TesterFeedback.WrongCode -> R.string.feedback_wrong_code
     TesterFeedback.Revealed -> R.string.feedback_revealed
-    TesterFeedback.RevealedWithGift -> R.string.feedback_revealed_gift
     TesterFeedback.AlreadyRevealed -> R.string.feedback_already_revealed
     TesterFeedback.ResetDone -> R.string.feedback_reset
     TesterFeedback.StorageFailed -> R.string.feedback_storage
@@ -70,5 +69,5 @@ private fun TesterFeedback.message(): Int = when (this) {
 @Preview(showBackground = true)
 @Composable
 private fun FeedbackBannerPreview() {
-    AdvientoTheme { FeedbackBanner(TesterFeedback.RevealedWithGift) }
+    AdvientoTheme { FeedbackBanner(TesterFeedback.Revealed) }
 }

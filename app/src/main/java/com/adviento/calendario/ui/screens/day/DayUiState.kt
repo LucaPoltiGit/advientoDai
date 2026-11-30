@@ -1,5 +1,7 @@
 package com.adviento.calendario.ui.screens.day
 
+import com.adviento.calendario.domain.repository.VideoState
+
 import com.adviento.calendario.model.AdventDay
 import com.adviento.calendario.model.DayProgress
 
@@ -13,9 +15,9 @@ sealed interface DayUiState {
         val progress: DayProgress,
         val codeInput: String,
         val wrongCode: Boolean,
-        val celebration: Celebration?,
+        val celebrating: Boolean,
+        val vouchersSpinning: Boolean,
         val saveFailed: Boolean,
+        val video: VideoState? = null,
     ) : DayUiState
 }
-
-enum class Celebration { Revealed, Gift }

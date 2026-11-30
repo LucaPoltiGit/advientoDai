@@ -27,11 +27,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
+import com.adviento.calendario.domain.repository.VideoState
 import com.adviento.calendario.ui.components.AppImage
 import com.adviento.calendario.ui.components.DrawingPlaceholder
 import com.adviento.calendario.ui.components.ImageSource
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.components.SectionCard
+import com.adviento.calendario.ui.components.video.DayVideoButton
+import com.adviento.calendario.ui.components.video.VideoPlayerDialog
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.ButtonShape
 import com.adviento.calendario.ui.theme.Spacing
@@ -42,6 +45,8 @@ data class DrawingActions(
     val onNoteSaved: () -> Unit = {},
     val onPickPhoto: () -> Unit = {},
     val onPhotoRemoved: () -> Unit = {},
+    val onPlayVideo: () -> Unit = {},
+    val onVideoClosed: () -> Unit = {},
 )
 
 @Composable
@@ -99,6 +104,7 @@ private fun DrawingContent(state: DrawingUiState.Ready, actions: DrawingActions,
                     .aspectRatio(1f)
                     .clip(MaterialTheme.shapes.large),
             ) { DrawingPlaceholder(state.title, stringResource(R.string.drawing_placeholder)) }
+            DayVideoButton(state.video, actions.onPlayVideo)
             NoteCard(state, actions)
             PhotoCard(state, actions)
             if (state.saveFailed) {
@@ -106,6 +112,7 @@ private fun DrawingContent(state: DrawingUiState.Ready, actions: DrawingActions,
             }
         }
     }
+    (state.video as? VideoState.Ready)?.let { VideoPlayerDialog(it.path, actions.onVideoClosed) }
 }
 
 @Composable

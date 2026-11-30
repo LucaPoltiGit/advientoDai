@@ -26,6 +26,7 @@ fun DrawingNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
                     container.calendar.progressRepository,
                     container.calendar.saveDrawingNote,
                     container.calendar.setDrawingPhoto,
+                    container.dayVideos,
                 )
             }
         },
@@ -53,6 +54,8 @@ fun DrawingNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
                 picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             },
             onPhotoRemoved = viewModel::onPhotoRemoved,
+            onPlayVideo = viewModel::onPlayVideo,
+            onVideoClosed = viewModel::onVideoClosed,
         ),
     )
 }

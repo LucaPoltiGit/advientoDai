@@ -20,14 +20,12 @@ class JsonContentRepositoryTest {
     }
 
     @Test
-    fun `el calendario incluido es valido y tiene dias con y sin regalo`() = runTest {
+    fun `el calendario incluido es valido y no repite dibujos`() = runTest {
         val result = repository { realJson }.load()
         assertTrue("$result", result is ContentResult.Ready)
         val days = (result as ContentResult.Ready).calendar.days
         assertEquals(24, days.size)
-        assertTrue(days.any { it.gift != null })
-        assertTrue(days.any { it.gift == null })
-        val assets = days.flatMap { it.stickers }.map { it.asset }
+        val assets = days.map { it.drawing.asset }
         assertEquals(assets.size, assets.toSet().size)
     }
 
@@ -43,7 +41,12 @@ class JsonContentRepositoryTest {
 
     @Test
     fun `un codigo vacio indica el dia`() = runTest {
-        assertInvalid(repository { realJson.replace("ESTRELLA01", " ") }.load(), "día 1 ")
+        assertInvalid(repository { realJson.replace("\"HORNERO\"", "\" \"") }.load(), "día 1 ")
+    }
+
+    @Test
+    fun `una palabra de ahorcado con tilde indica el problema`() = runTest {
+        assertInvalid(repository { realJson.replace("\"LIBROS\"", "\"LIBRÓS\"") }.load(), "LIBRÓS")
     }
 
     @Test

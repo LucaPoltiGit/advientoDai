@@ -29,7 +29,6 @@ enum class TesterFeedback {
     DoorClosed,
     WrongCode,
     Revealed,
-    RevealedWithGift,
     AlreadyRevealed,
     ResetDone,
     StorageFailed,

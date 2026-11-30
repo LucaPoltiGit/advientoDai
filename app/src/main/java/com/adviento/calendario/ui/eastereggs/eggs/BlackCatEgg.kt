@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +32,9 @@ private val PEEK_WIDTH = 120.dp
 private val PEEK_HEIGHT = 110.dp
 private val RUN_SIZE = 96.dp
 
+/** El Lottie trae aire debajo del gato: se lo hunde para que asome justo desde la barra de abajo. */
+private val PEEK_SINK = 24.dp
+
 /** Primer cuadro del Lottie que se repite: Pistacho ya asomado, mirando para los costados. */
 private const val PEEK_LOOP_FROM = 24
 
@@ -52,6 +56,7 @@ fun BlackCatEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
                 loopFromFrame = PEEK_LOOP_FROM,
                 contentDescription = name,
                 modifier = Modifier
+                    .offset(y = PEEK_SINK)
                     .size(width = PEEK_WIDTH, height = PEEK_HEIGHT)
                     .eggClickable(stringResource(R.string.egg_touch)) {
                         running = true

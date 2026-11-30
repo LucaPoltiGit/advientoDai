@@ -2,6 +2,7 @@ package com.adviento.calendario.data.progress
 
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.DayProgress
+import com.adviento.calendario.model.VoucherKind
 import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
@@ -23,7 +24,7 @@ class DataStoreProgressRepositoryTest {
     private val full = DayProgress(
         openedAt = Instant.parse("2026-12-03T10:00:00Z"),
         codeValidatedAt = Instant.parse("2026-12-03T11:00:00.123Z"),
-        voucherRedeemedAt = Instant.parse("2026-12-04T00:00:00Z"),
+        vouchers = listOf(VoucherKind.Mate, VoucherKind.Mate, VoucherKind.Food),
         note = "Qué lindo, ñandú",
         photoUri = "content://foto/1",
     )
@@ -47,8 +48,10 @@ class DataStoreProgressRepositoryTest {
     @Test
     fun `conserva todos los campos al reiniciar`() = runTest {
         val file = file("a.json")
-        withRepository(file) { it.update { p -> p.with(3, full) } }
-        assertEquals(full, withRepository(file) { it.progress.first() }.day(3))
+        withRepository(file) { it.update { p -> p.with(3, full).redeem(VoucherKind.Mate) } }
+        val saved = withRepository(file) { it.progress.first() }
+        assertEquals(full, saved.day(3))
+        assertEquals(mapOf(VoucherKind.Mate to 1), saved.redeemedVouchers)
     }
 
     @Test

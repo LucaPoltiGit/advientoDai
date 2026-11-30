@@ -17,6 +17,10 @@ import com.adviento.calendario.ui.eastereggs.art.drawRoma
 import com.adviento.calendario.ui.eastereggs.art.drawSideCat
 import com.adviento.calendario.ui.eastereggs.art.drawUiiaiCat
 import com.adviento.calendario.ui.eastereggs.art.drawWire
+import com.adviento.calendario.ui.eastereggs.art.drawFly
+import com.adviento.calendario.ui.eastereggs.art.drawOrange
+import com.adviento.calendario.ui.eastereggs.art.drawOwl
+import com.adviento.calendario.ui.eastereggs.art.drawRock
 
 /** Dibujo de reemplazo de cada personaje, usado cuando no hay imagen propia en `assets/eggs/`. */
 fun DrawScope.drawEggSprite(sprite: EggSprite, pose: EggPose) = when (sprite) {
@@ -34,4 +38,9 @@ fun DrawScope.drawEggSprite(sprite: EggSprite, pose: EggPose) = when (sprite) {
     EggSprite.Granny -> drawGranny(pose)
     EggSprite.Cane -> drawCane()
     EggSprite.Alexa -> drawAlexa(pose)
+    EggSprite.Rock -> drawRock(pose)
+    EggSprite.ClapCat -> drawSideCat(Pistacho, pose)
+    EggSprite.Owl -> drawOwl(pose)
+    EggSprite.Orange -> drawOrange()
+    EggSprite.Fly -> drawFly(pose)
 }

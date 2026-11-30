@@ -91,6 +91,7 @@ fun SadCatEgg(playClip: ClipPlayer, onFound: () -> Unit, modifier: Modifier = Mo
         val start: () -> Unit = {
             if (!started) {
                 started = true
+                onFound()
                 scope.launch {
                     fill.animateTo(1f, tween(if (reduced) 1 else 500))
                     val clip = playClip.start(EggClip.Melancolico)
@@ -99,7 +100,6 @@ fun SadCatEgg(playClip: ClipPlayer, onFound: () -> Unit, modifier: Modifier = Mo
                     clip.awaitEnd()
                     walk.snapTo(1f)
                     gone = true
-                    onFound()
                 }
             }
         }

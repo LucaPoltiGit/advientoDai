@@ -25,6 +25,11 @@ enum class EggSprite(val file: String) {
     Granny("abuela"),
     Cane("baston"),
     Alexa("alexa"),
+    Rock("piedra"),
+    ClapCat("gato_negro"),
+    Owl("buho"),
+    Orange("naranja"),
+    Fly("mosca"),
 }
 
 @Composable

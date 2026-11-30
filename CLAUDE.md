@@ -4,13 +4,13 @@
 App nativa Android en Kotlin y Jetpack Compose pensada para usarse en el celular.
 Cada día (del 1 al 24) se habilita a las `00:00` (hora local):
 - **Todos los días incluyen:**
-  1. **1 dibujo** (se suma al Álbum de Dibujos, con vista ampliada y soporte para foto/nota).
-  2. **Stickers** (se entregan físicamente + versión virtual en el detalle del día). Sin integración con WhatsApp: se descartó.
-  3. **1 vale** (se suma a la Galería de Vales en la app, con estado `Disponible` / `Canjeado`).
-  4. **1 frase** del día.
-  5. **Pista** siempre presente (ya que el dibujo y los stickers están escondidos; y si hay regalo físico ese día, también acompaña su búsqueda).
-- **Revelación con código, todos los días:** al abrir la puerta se ven pista, frase y vale. El código del día revela dibujo y stickers, **haya o no regalo**.
-- **Días variables:** Algunos días incluyen además un **regalo físico**; el mismo código del día dispara su celebración.
+  1. **1 dibujo** (se suma al Álbum de Dibujos, con vista ampliada y soporte para foto/nota) y su **video** sin sonido, que se baja de un repo aparte.
+  2. **Stickers** (solo físicos; no aparecen en la app). Sin integración con WhatsApp: se descartó.
+  3. **Vales** (caja con ruleta: salen 1, 2 o 3 vales al azar que se suman a la pestaña Vales, con cantidad xN y botón Canjear; besos y abrazos son infinitos).
+  4. **Frase** del día: oculta por ahora (campo opcional).
+  5. **Pista** siempre presente: adivinanza, ahorcado o puzzle que lleva al escondite físico.
+- **Revelación con código, todos los días:** al abrir la puerta se ven la pista y la caja de vales. El código del día revela **solo el dibujo**.
+- **Regalos físicos:** algunos días hay regalo, pero es físico y no pasa por la app.
 - **Easter eggs:** personajes y objetos internos animados que se sortean en cada apertura de la app, reaccionan al tocarlos y se suman a la pestaña **Encontrados**.
 
 ## Reglas de arquitectura y código
@@ -24,7 +24,7 @@ Cada día (del 1 al 24) se habilita a las `00:00` (hora local):
 
 ## Flujo de trabajo esperado
 - Antes de generar mucho código en una etapa nueva, proponer brevemente el plan y los archivos a crear/modificar.
-- Mantener el proyecto compilable en cada paso y con un dataset inicial de ejemplo (`mock` de 24 días) fácil de reemplazar por los dibujos, stickers, pistas, frases y vales reales.
+- Mantener el proyecto compilable en cada paso y con un dataset inicial de ejemplo (`mock` de 24 días) fácil de reemplazar por el contenido real.
 
 ## Normas y estado (leer siempre)
 @docs/normas-arquitectura.md

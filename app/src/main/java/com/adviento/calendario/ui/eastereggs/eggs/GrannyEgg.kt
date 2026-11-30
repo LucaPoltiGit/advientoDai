@@ -96,12 +96,12 @@ fun GrannyEgg(playClip: ClipPlayer, onFound: () -> Unit, modifier: Modifier = Mo
                 .eggClickable(stringResource(R.string.egg_touch)) {
                     if (started) return@eggClickable
                     started = true
+                    onFound()
                     scope.launch {
                         launch { fall.animateTo(1f, tween(if (reduced) 1 else 650, easing = FastOutSlowInEasing)) }
                         val clip = playClip.start(EggClip.MalaPersona)
                         session[0] = clip
                         clip.awaitEnd()
-                        onFound()
                     }
                 },
         )

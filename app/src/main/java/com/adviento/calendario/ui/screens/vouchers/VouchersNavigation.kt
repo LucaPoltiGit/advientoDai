@@ -16,11 +16,12 @@ fun VouchersNavigation(container: AppContainer) {
                 VouchersViewModel(
                     container.contentRepository,
                     container.calendar.progressRepository,
-                    container.calendar.setVoucherRedeemed,
+                    container.calendar.redeemVoucher,
+                    container.appSound,
                 )
             }
         },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    VouchersScreen(uiState, viewModel::onRedeemedChanged)
+    VouchersScreen(uiState, viewModel::onRedeem)
 }

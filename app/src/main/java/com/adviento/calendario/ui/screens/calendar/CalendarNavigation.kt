@@ -31,6 +31,7 @@ fun CalendarNavigation(
                     markEasterEggFound = container.markEasterEggFound,
                     activateUiiai = container.activateUiiai,
                     clock = container.clock,
+                    sound = container.appSound,
                 )
             }
         },
@@ -51,6 +52,7 @@ fun CalendarNavigation(
         actions = CalendarActions(
             onOpenDay = onOpenDay,
             onLockedDoorClick = viewModel::onLockedDoorClick,
+            onDoorOpening = viewModel::onDoorOpening,
             onNoticeDismissed = viewModel::onNoticeDismissed,
             onSoundToggled = viewModel::onSoundToggled,
             onOpenSettings = onOpenSettings,

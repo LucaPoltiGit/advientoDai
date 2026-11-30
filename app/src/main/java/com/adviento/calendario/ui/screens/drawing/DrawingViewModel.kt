@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
+import com.adviento.calendario.domain.repository.DayVideoRepository
+import com.adviento.calendario.domain.usecase.DayVideoPlayback
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.usecase.SaveDrawingNoteUseCase
 import com.adviento.calendario.domain.usecase.SetDrawingPhotoUseCase
@@ -24,18 +26,21 @@ class DrawingViewModel(
     progressRepository: ProgressRepository,
     private val saveNote: SaveDrawingNoteUseCase,
     private val setPhoto: SetDrawingPhotoUseCase,
+    dayVideos: DayVideoRepository,
 ) : ViewModel() {
 
     /** `draft` nulo: se muestra la nota guardada tal cual. */
     private data class Form(val draft: String? = null, val saveFailed: Boolean = false)
 
     private val form = MutableStateFlow(Form())
+    private val video = DayVideoPlayback(viewModelScope, dayVideos, day)
 
     val uiState: StateFlow<DrawingUiState> = combine(
         flow { emit(contentRepository.load()) },
         progressRepository.progress,
         form,
-    ) { content, progress, form ->
+        video.state,
+    ) { content, progress, form, video ->
         val dayProgress = progress.day(day)
         when {
             content is ContentResult.Invalid -> DrawingUiState.ContentError(content.reason)
@@ -52,6 +57,7 @@ class DrawingViewModel(
                     hasUnsavedNote = draft.trim() != saved,
                     photoUri = dayProgress.photoUri,
                     saveFailed = form.saveFailed,
+                    video = video,
                 )
             }
             else -> DrawingUiState.Loading
@@ -73,6 +79,10 @@ class DrawingViewModel(
     fun onPhotoPicked(uri: String) = launchWrite { setPhoto(day, uri) }
 
     fun onPhotoRemoved() = launchWrite { setPhoto(day, null) }
+
+    fun onPlayVideo() = video.play()
+
+    fun onVideoClosed() = video.close()
 
     private fun launchWrite(block: suspend () -> Unit) {
         viewModelScope.launch {

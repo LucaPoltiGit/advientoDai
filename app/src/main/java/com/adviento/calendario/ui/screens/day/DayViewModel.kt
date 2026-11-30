@@ -5,10 +5,13 @@ import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
+import com.adviento.calendario.domain.repository.DayVideoRepository
+import com.adviento.calendario.domain.usecase.DayVideoPlayback
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.usecase.OpenDoorResult
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
+import com.adviento.calendario.domain.usecase.SolveHintUseCase
+import com.adviento.calendario.domain.usecase.DrawVouchersUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeResult
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventDay
@@ -33,25 +36,30 @@ class DayViewModel(
     private val appSettingsRepository: AppSettingsRepository,
     private val openDoor: OpenDoorUseCase,
     private val validateCode: ValidateCodeUseCase,
-    private val setVoucherRedeemed: SetVoucherRedeemedUseCase,
+    private val drawVouchers: DrawVouchersUseCase,
+    private val solveHint: SolveHintUseCase,
     private val soundEffects: SoundEffects,
+    dayVideos: DayVideoRepository,
 ) : ViewModel() {
 
     private data class Form(
         val locked: Boolean = false,
         val codeInput: String = "",
         val wrongCode: Boolean = false,
-        val celebration: Celebration? = null,
+        val celebrating: Boolean = false,
+        val vouchersSpinning: Boolean = false,
         val saveFailed: Boolean = false,
     )
 
     private val form = MutableStateFlow(Form())
+    private val video = DayVideoPlayback(viewModelScope, dayVideos, day)
 
     val uiState: StateFlow<DayUiState> = combine(
         flow { emit(contentRepository.load()) },
         progressRepository.progress,
         form,
-    ) { content, progress, form ->
+        video.state,
+    ) { content, progress, form, video ->
         val dayProgress = progress.day(day)
         when {
             content is ContentResult.Invalid -> DayUiState.ContentError(content.reason)
@@ -63,8 +71,10 @@ class DayViewModel(
                 progress = dayProgress,
                 codeInput = form.codeInput,
                 wrongCode = form.wrongCode,
-                celebration = form.celebration,
+                celebrating = form.celebrating,
+                vouchersSpinning = form.vouchersSpinning,
                 saveFailed = form.saveFailed,
+                video = video,
             )
             else -> DayUiState.Loading
         }
@@ -90,18 +100,46 @@ class DayViewModel(
         launchWrite { handleCode(adventDay, code) }
     }
 
-    fun onCelebrationFinished() = form.update { it.copy(celebration = null) }
+    fun onCelebrationFinished() = form.update { it.copy(celebrating = false) }
 
-    fun onVoucherRedeemedChanged(redeemed: Boolean) = launchWrite { setVoucherRedeemed(day, redeemed) }
+    /** Ahorcado o puzzle resuelto, o pista extra pedida: queda guardado para siempre. */
+    fun onHintSolved() = launchWrite {
+        if (solveHint(day)) play(SoundEffect.HintSolved)
+    }
+
+    /** Sonidos de los minijuegos; respetan el silencio de la app. */
+    fun onGameSound(effect: SoundEffect) {
+        viewModelScope.launch { play(effect) }
+    }
+
+    /** Toque en la caja: la ruleta arranca a girar ya y frena cuando se guardó lo que salió. */
+    fun onVoucherBoxOpened() {
+        if (form.value.vouchersSpinning) return
+        form.update { it.copy(vouchersSpinning = true, saveFailed = false) }
+        viewModelScope.launch {
+            play(SoundEffect.BoxOpened)
+            try {
+                if (drawVouchers(day) == null) form.update { it.copy(vouchersSpinning = false) }
+            } catch (_: IOException) {
+                form.update { it.copy(vouchersSpinning = false, saveFailed = true) }
+            }
+        }
+    }
+
+    fun onPlayVideo() = video.play()
+
+    fun onVideoClosed() = video.close()
 
     private suspend fun handleCode(adventDay: AdventDay, code: String) {
-        when (val result = validateCode(adventDay, code)) {
-            is ValidateCodeResult.Revealed -> {
-                val celebration = if (result.gift == null) Celebration.Revealed else Celebration.Gift
-                form.update { it.copy(codeInput = "", celebration = celebration) }
-                play(if (result.gift == null) SoundEffect.CodeRevealed else SoundEffect.GiftRevealed)
+        when (validateCode(adventDay, code)) {
+            ValidateCodeResult.Revealed -> {
+                form.update { it.copy(codeInput = "", celebrating = true) }
+                play(SoundEffect.CodeRevealed)
             }
-            ValidateCodeResult.WrongCode -> form.update { it.copy(wrongCode = true) }
+            ValidateCodeResult.WrongCode -> {
+                form.update { it.copy(wrongCode = true) }
+                play(SoundEffect.WrongCode)
+            }
             ValidateCodeResult.AlreadyRevealed, ValidateCodeResult.DoorClosed -> Unit
         }
     }

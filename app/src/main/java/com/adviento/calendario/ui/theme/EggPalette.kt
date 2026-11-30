@@ -82,6 +82,22 @@ object EggPalette {
     val rain = Color(0xAA8FB8DE)
     val rainTint = Color(0x228FA9C7)
 
+    val rock = Color(0xFF9A948C)
+    val rockShade = Color(0xFF77716A)
+    val rockLight = Color(0xFFC2BCB3)
+    val owl = Color(0xFF6CC04A)
+    val owlShade = Color(0xFF4E9A33)
+    val owlBelly = Color(0xFFB9E59A)
+    val owlBrow = Color(0xFF2F5E1F)
+    val owlBeak = Color(0xFFF5A623)
+    val orange = Color(0xFFF7941D)
+    val orangeShade = Color(0xFFD9730B)
+    val orangeShine = Color(0xFFFFC56B)
+    val leaf = Color(0xFF4F9A3C)
+    val fly = Color(0xFF3A3D44)
+    val flyShade = Color(0xFF24262B)
+    val flyWing = Color(0x99D9EEF7)
+
     val heart = Color(0xFFE0566B)
     val party = listOf(
         Color(0xFFFFB3C7),

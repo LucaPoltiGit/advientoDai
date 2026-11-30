@@ -3,7 +3,6 @@ package com.adviento.calendario.domain.usecase
 import com.adviento.calendario.FakeClock
 import com.adviento.calendario.FakeDoorAccess
 import com.adviento.calendario.FakeProgressRepository
-import com.adviento.calendario.model.PhysicalGift
 import com.adviento.calendario.testCalendar
 import java.time.Duration
 import kotlinx.coroutines.test.runTest
@@ -17,22 +16,13 @@ class ValidateCodeUseCaseTest {
     private val clock = FakeClock("2026-12-24T12:00:00")
     private val openDoor = OpenDoorUseCase(progress, FakeDoorAccess(4, 5), clock)
     private val validate = ValidateCodeUseCase(progress, clock)
-    private val calendar = testCalendar(giftDay = 5)
+    private val calendar = testCalendar()
 
     @Test
-    fun `el codigo revela un dia sin regalo`() = runTest {
+    fun `el codigo revela el dibujo`() = runTest {
         openDoor(4)
-        assertEquals(ValidateCodeResult.Revealed(null), validate(calendar.day(4), " codigo - 4 "))
+        assertEquals(ValidateCodeResult.Revealed, validate(calendar.day(4), " codigo - 4 "))
         assertEquals(clock.instant, progress.progress.value.day(4).codeValidatedAt)
-    }
-
-    @Test
-    fun `el mismo codigo entrega el regalo cuando hay`() = runTest {
-        openDoor(5)
-        assertEquals(
-            ValidateCodeResult.Revealed(PhysicalGift("Regalo")),
-            validate(calendar.day(5), "CODIGO-5"),
-        )
     }
 
     @Test

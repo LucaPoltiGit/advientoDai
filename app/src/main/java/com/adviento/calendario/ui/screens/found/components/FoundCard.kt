@@ -18,12 +18,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.adviento.calendario.R
 import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.components.AdventDoor
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.texts
 import com.adviento.calendario.ui.screens.found.FoundItem
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -81,28 +83,18 @@ private fun EggPicture(id: EasterEggId) {
         EasterEggId.Cockroach -> EggSprite.Cockroach
         EasterEggId.SadCat -> EggSprite.GrayCat
         EasterEggId.Alexa -> EggSprite.Alexa
-        EasterEggId.ImpatientDoor -> null
+        EasterEggId.Rocks -> EggSprite.Rock
+        EasterEggId.ClapCat -> EggSprite.ClapCat
+        EasterEggId.Owl -> EggSprite.Owl
+        EasterEggId.Orange -> EggSprite.Orange
+        EasterEggId.Coffee, EasterEggId.Burger, EasterEggId.ImpatientDoor -> null
     }
-    if (sprite == null) {
-        AdventDoor(day = 7, status = DoorStatus.Available, modifier = Modifier.size(80.dp))
-    } else {
-        EggSpriteImage(sprite, Modifier.size(width = 120.dp, height = 90.dp))
+    when {
+        sprite != null -> EggSpriteImage(sprite, Modifier.size(width = 120.dp, height = 90.dp))
+        id == EasterEggId.Coffee -> Text(stringResource(R.string.emoji_coffee), fontSize = 56.sp)
+        id == EasterEggId.Burger -> Text(stringResource(R.string.emoji_burger), fontSize = 56.sp)
+        else -> AdventDoor(day = 7, status = DoorStatus.Available, modifier = Modifier.size(80.dp))
     }
-}
-
-private data class EggTexts(val name: Int, val found: Int, val hint: Int)
-
-private fun EasterEggId.texts() = when (this) {
-    EasterEggId.BlackCat -> EggTexts(R.string.egg_black_cat_name, R.string.egg_black_cat_found, R.string.egg_black_cat_hint)
-    EasterEggId.Pigeon -> EggTexts(R.string.egg_pigeon_name, R.string.egg_pigeon_found, R.string.egg_pigeon_hint)
-    EasterEggId.Wire -> EggTexts(R.string.egg_wire_name, R.string.egg_wire_found, R.string.egg_wire_hint)
-    EasterEggId.Roma -> EggTexts(R.string.egg_roma_name, R.string.egg_roma_found, R.string.egg_roma_hint)
-    EasterEggId.Uiiai -> EggTexts(R.string.egg_uiiai_name, R.string.egg_uiiai_found, R.string.egg_uiiai_hint)
-    EasterEggId.Granny -> EggTexts(R.string.egg_granny_name, R.string.egg_granny_found, R.string.egg_granny_hint)
-    EasterEggId.Cockroach -> EggTexts(R.string.egg_cockroach_name, R.string.egg_cockroach_found, R.string.egg_cockroach_hint)
-    EasterEggId.SadCat -> EggTexts(R.string.egg_sadcat_name, R.string.egg_sadcat_found, R.string.egg_sadcat_hint)
-    EasterEggId.Alexa -> EggTexts(R.string.egg_alexa_name, R.string.egg_alexa_found, R.string.egg_alexa_hint)
-    EasterEggId.ImpatientDoor -> EggTexts(R.string.egg_door_name, R.string.egg_door_found, R.string.egg_door_hint)
 }
 
 @Preview(showBackground = true, widthDp = 180)

@@ -14,32 +14,36 @@ import coil.request.ImageRequest
 import com.adviento.calendario.ui.components.rememberReducedMotion
 
 /**
- * GIF del gatito uiiai. Mientras no [playing] (o con animaciones reducidas) muestra el primer
- * cuadro quieto. Si falta el archivo se ve [fallback].
+ * GIF o WebP animado de `assets/` ([asset]). Mientras no [playing] (o con animaciones reducidas)
+ * muestra el primer cuadro quieto. Si falta el archivo se ve [fallback]. Antes de Android 9 un WebP
+ * animado queda quieto. [onShown] avisa cuando ya está en pantalla (o falló), para sincronizar audio.
  */
 @Composable
-fun UiiaiGif(
+fun EggGif(
+    asset: String,
     playing: Boolean,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
+    onShown: () -> Unit = {},
     fallback: @Composable () -> Unit = {},
 ) {
     val context = LocalContext.current
     val animate = playing && !rememberReducedMotion()
-    val request = remember(animate) {
+    val request = remember(asset, animate) {
         ImageRequest.Builder(context)
-            .data("file:///android_asset/${EggAnimations.UIIAI_GIF}")
+            .data("file:///android_asset/$asset")
             .decoderFactory(
                 when {
                     !animate -> BitmapFactoryDecoder.Factory()
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> ImageDecoderDecoder.Factory()
-                    else -> GifDecoder.Factory()
+                    asset.endsWith(".gif") -> GifDecoder.Factory()
+                    else -> BitmapFactoryDecoder.Factory()
                 },
             )
             // El cuadro quieto y el animado no comparten caché.
-            .memoryCacheKey("${EggAnimations.UIIAI_GIF}#$animate")
+            .memoryCacheKey("$asset#$animate")
             // Al pasar a animado, el cuadro quieto se ve mientras carga: sin parpadeo.
-            .placeholderMemoryCacheKey("${EggAnimations.UIIAI_GIF}#false")
+            .placeholderMemoryCacheKey("$asset#false")
             .build()
     }
     SubcomposeAsyncImage(
@@ -48,5 +52,7 @@ fun UiiaiGif(
         contentScale = ContentScale.Fit,
         modifier = modifier,
         error = { fallback() },
+        onSuccess = { onShown() },
+        onError = { onShown() },
     )
 }

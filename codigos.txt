@@ -1,0 +1,27 @@
+Códigos del Calendario de Adviento (fauna y flora argentina)
+Se pueden escribir con o sin tildes, en mayúsculas o minúsculas y con o sin espacios.
+
+Día 1: HORNERO
+Día 2: CEIBO
+Día 3: CARPINCHO
+Día 4: JACARANDÁ
+Día 5: YAGUARETÉ
+Día 6: LAPACHO
+Día 7: GUANACO
+Día 8: AMANCAY
+Día 9: ÑANDÚ
+Día 10: PALO BORRACHO
+Día 11: PUDÚ
+Día 12: ARAUCARIA
+Día 13: PINGÜINO
+Día 14: MBURUCUYÁ
+Día 15: HUEMUL
+Día 16: ALGARROBO
+Día 17: TUCÁN
+Día 18: QUEBRACHO
+Día 19: CÓNDOR
+Día 20: CARDÓN
+Día 21: VIZCACHA
+Día 22: ESPINILLO
+Día 23: CHAJÁ
+Día 24: YERBA MATE

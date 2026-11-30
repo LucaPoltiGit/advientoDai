@@ -30,16 +30,8 @@
 
     <string name="label_hint">Pista</string>
     <string name="label_phrase">Frase</string>
-    <string name="label_voucher">Vale</string>
+    <string name="label_vouchers">Vales</string>
     <string name="label_drawing">Dibujo</string>
-    <string name="label_stickers">Stickers</string>
-    <string name="label_gift">Regalo</string>
-    <string name="voucher_redeemed">Vale canjeado</string>
-    <plurals name="day_stickers">
-        <item quantity="one">%1$d sticker</item>
-        <item quantity="many">%1$d de stickers</item>
-        <item quantity="other">%1$d stickers</item>
-    </plurals>
     <string name="code_label">Código del día</string>
     <string name="code_submit">Probar código</string>
 
@@ -48,8 +40,7 @@
     <string name="feedback_locked">La puerta sigue bloqueada. Simulá otro día o forzá el desbloqueo.</string>
     <string name="feedback_closed">Primero abrí la puerta.</string>
     <string name="feedback_wrong_code">Ese código no es. Revisalo y probá de nuevo.</string>
-    <string name="feedback_revealed">Código correcto: se revelaron el dibujo y los stickers.</string>
-    <string name="feedback_revealed_gift">Código correcto: se revelaron el dibujo y los stickers, y hay regalo.</string>
+    <string name="feedback_revealed">Código correcto: se reveló el dibujo.</string>
     <string name="feedback_already_revealed">Este día ya estaba revelado.</string>
     <string name="feedback_reset">Pruebas reseteadas.</string>
     <string name="feedback_storage">No se pudo guardar el cambio. Probá de nuevo.</string>
@@ -68,13 +59,10 @@
     <string name="day_locked_title">Esta puerta sigue cerrada</string>
 
     <string name="quoted">“%1$s”</string>
-    <string name="voucher_state_available">Disponible</string>
-    <string name="voucher_state_redeemed">Canjeado</string>
-    <string name="reveal_title">Dibujo y stickers</string>
+    <string name="reveal_title">Tu dibujo</string>
     <string name="reveal_body">Buscá el código escondido junto al dibujo y los stickers.</string>
     <string name="code_try">Probar</string>
     <string name="drawing_placeholder">Acá va a aparecer el dibujo del día.</string>
-    <string name="gift_title">Hoy hay regalo</string>
 
     <string name="tester_use_in_app">Usar las pruebas en la app</string>
     <string name="tester_use_in_app_body">El calendario muestra el día simulado y el progreso del Tester. Resetear lo apaga.</string>
@@ -107,14 +95,60 @@
     <string name="drawing_photo_missing">No se pudo abrir la foto</string>
 
     <string name="vouchers_title">Vales</string>
-    <plurals name="vouchers_pending">
-        <item quantity="one">Falta salir %1$d vale.</item>
-        <item quantity="many">Faltan salir %1$d de vales.</item>
-        <item quantity="other">Faltan salir %1$d vales.</item>
+    <plurals name="vouchers_count">
+        <item quantity="one">Tenés %1$d vale para canjear.</item>
+        <item quantity="many">Tenés %1$d de vales para canjear.</item>
+        <item quantity="other">Tenés %1$d vales para canjear.</item>
     </plurals>
-    <string name="vouchers_empty">Todavía no hay vales. Cada puerta que abras trae uno.</string>
-    <string name="vouchers_available_section">Disponibles</string>
-    <string name="vouchers_redeemed_section">Canjeados</string>
+    <plurals name="vouchers_pending_doors">
+        <item quantity="one">Queda %1$d puerta con caja de vales.</item>
+        <item quantity="many">Quedan %1$d de puertas con caja de vales.</item>
+        <item quantity="other">Quedan %1$d puertas con caja de vales.</item>
+    </plurals>
+    <string name="vouchers_empty">Todavía no ganaste vales. Abrí una puerta y tocá la caja.</string>
+    <string name="vouchers_unlimited_section">Para siempre</string>
+    <string name="vouchers_available_section">Para canjear</string>
+    <string name="voucher_for">VALE POR:</string>
+    <string name="voucher_kind_kisses">Besos</string>
+    <string name="voucher_kind_hugs">Abrazos</string>
+    <string name="voucher_kind_mate">Matecito</string>
+    <string name="voucher_kind_massage">Masaje</string>
+    <string name="voucher_kind_tickles">5 minutos de puntitos sin quejarte</string>
+    <string name="voucher_kind_movie">Peli que quieras ver</string>
+    <string name="voucher_kind_no_phones">Actividad sin celulares</string>
+    <string name="voucher_kind_board_game">Juego de mesa</string>
+    <string name="voucher_kind_food">Comidita que quieras</string>
+    <string name="voucher_count">x%1$d</string>
+    <string name="voucher_count_description">Tenés %1$d</string>
+    <string name="voucher_unlimited">∞</string>
+    <string name="voucher_unlimited_description">Infinitos</string>
+    <string name="voucher_redeem">Canjear</string>
+    <string name="voucher_clause_open">Ver la cláusula de uso responsable</string>
+    <string name="voucher_clause_title">Cláusula de uso responsable</string>
+    <string name="voucher_clause_body">La portadora de estos vales se compromete a canjearlos de buena fe, siempre que el otorgante se encuentre en óptimas condiciones físicas, emocionales y/o con disponibilidad real. Sujeto a negociación con mimos.</string>
+    <string name="voucher_clause_ok">Entendido</string>
+    <string name="voucher_confirm_title">¿Canjear un vale por %1$s?</string>
+    <plurals name="voucher_confirm_remaining">
+        <item quantity="one">Después te queda %1$d.</item>
+        <item quantity="many">Después te quedan %1$d.</item>
+        <item quantity="other">Después te quedan %1$d.</item>
+    </plurals>
+    <string name="voucher_confirm_last">Es el último que tenés.</string>
+    <string name="voucher_confirm_unlimited">Son infinitos: no se descuenta ninguno.</string>
+    <string name="voucher_confirm_cancel">Cancelar</string>
+    <string name="voucher_redeemed_done">¡Canjeado! Ahora a cumplirlo.</string>
+    <string name="voucher_box_title">Vales del día</string>
+    <string name="voucher_box_hint">Tocá la caja: la ruleta decide cuántos vales te tocan.</string>
+    <string name="voucher_box_open">Abrir la caja de vales</string>
+    <string name="voucher_roulette_spinning">La ruleta está girando</string>
+    <plurals name="voucher_won">
+        <item quantity="one">¡Te tocó %1$d vale!</item>
+        <item quantity="many">¡Te tocaron %1$d de vales!</item>
+        <item quantity="other">¡Te tocaron %1$d vales!</item>
+    </plurals>
+    <string name="voucher_won_saved">Ya están en la pestaña Vales.</string>
+    <string name="tester_vouchers_closed">Caja sin abrir</string>
+    <string name="tester_vouchers_redraw">Volver a tirar la ruleta</string>
 
     <string name="notification_channel_name">Puertas del calendario</string>
     <string name="notification_channel_description">Avisa a las 00:00 cuando se habilita una puerta nueva.</string>
@@ -146,6 +180,15 @@
     <string name="found_unknown_name">Sin descubrir</string>
     <string name="found_unknown_mark">?</string>
 
+    <string name="video_play">Ver video</string>
+    <string name="video_downloading">Bajando el video…</string>
+    <string name="video_not_yet">El video de este día todavía no está. Probá más tarde.</string>
+    <string name="video_offline">No se pudo bajar el video. Revisá la conexión y probá de nuevo.</string>
+    <string name="video_not_configured">Los videos todavía no están conectados.</string>
+    <string name="video_close">Cerrar video</string>
+    <string name="tester_videos_title">Videos</string>
+    <string name="tester_videos_body">Cada video se baja una vez y queda guardado. Si reemplazaste alguno en el repo, borralos para que se vuelvan a bajar.</string>
+    <string name="tester_videos_clear">Borrar videos descargados</string>
     <string name="egg_touch">Tocar</string>
     <string name="egg_heart">♥</string>
     <string name="egg_black_cat_name">Pistacho</string>
@@ -187,7 +230,7 @@
     <string name="egg_granny_found">Se cayó con bastón y todo.</string>
     <string name="egg_granny_hint">Alguien camina con bastón.</string>
     <string name="egg_cockroach_name">Cucaracha</string>
-    <string name="egg_cockroach_ok">¡Listo, todo bien!</string>
+    <string name="egg_cockroach_ok">¡Nosotros nos encargamos, mami!</string>
     <string name="egg_cockroach_found">Almendra y Pistacho se encargaron.</string>
     <string name="egg_cockroach_hint">Algo camina por el piso…</string>
     <string name="egg_sadcat_name">Gatito gris</string>
@@ -197,4 +240,95 @@
     <string name="egg_alexa_name">Alexa</string>
     <string name="egg_alexa_found">Habló y se largó a llover.</string>
     <string name="egg_alexa_hint">Está escuchando.</string>
+    <string name="egg_rocks_name">Las piedras</string>
+    <string name="egg_rock_small">Piedra chiquita</string>
+    <string name="egg_rock_big">Piedra grandota</string>
+    <string name="egg_rocks_found">Una chiquita y una grandota. Las dos hacen faaa.</string>
+    <string name="egg_rocks_hint">Hay piedras en el camino.</string>
+    <string name="egg_clapcat_name">Gato que aplaude</string>
+    <string name="egg_clapcat_cookie">Convidarle la galletita</string>
+    <string name="egg_clapcat_found">Le convidaste una galletita y te aplaudió.</string>
+    <string name="egg_clapcat_hint">Alguien quiere una galletita.</string>
+    <string name="egg_coffee_name">Cafecito</string>
+    <string name="egg_coffee_found">Un cafecito, una sonrisa y un abrazo.</string>
+    <string name="egg_coffee_hint">Huele a café.</string>
+    <string name="egg_burger_name">Hamburguesa</string>
+    <string name="egg_burger_found">Perfecto.</string>
+    <string name="egg_burger_hint">Algo rico para picar.</string>
+    <string name="egg_owl_name">Búho enojado</string>
+    <string name="egg_owl_found">No le gusta nada que no estudies.</string>
+    <string name="egg_owl_hint">Alguien te está vigilando.</string>
+    <string-array name="egg_owl_lines">
+        <item>¿Y la práctica de hoy?</item>
+        <item>Te estoy mirando.</item>
+        <item>No me hagas ir a buscarte.</item>
+        <item>Cinco minutitos nomás. Dale.</item>
+    </string-array>
+    <string name="egg_orange_name">Naranja</string>
+    <string name="egg_orange_says">Soy una mosquita</string>
+    <string name="egg_orange_found">Era una mosquita con ojos de naranja.</string>
+    <string name="egg_orange_hint">Una fruta muy jugosa.</string>
+    <string name="emoji_coffee" translatable="false">☕</string>
+    <string name="emoji_smile" translatable="false">😊</string>
+    <string name="emoji_hug" translatable="false">🫂</string>
+    <string name="emoji_burger" translatable="false">🍔</string>
+    <string name="emoji_cookie" translatable="false">🍪</string>
+
+    <!-- Pistas: adivinanza, ahorcado y puzzles -->
+    <string name="hint_riddle_title">Adivinanza</string>
+    <string name="hint_riddle_extra_button">Ver pista extra</string>
+    <string name="hint_riddle_extra_label">Pista extra</string>
+    <string name="hint_hangman_title">Ahorcado</string>
+    <string name="hint_hangman_body">Adiviná la palabra antes de que se derrita el muñeco.</string>
+    <string name="hint_hangman_help">Ayuda: %1$s</string>
+    <plurals name="hint_hangman_lives">
+        <item quantity="one">Te queda %1$d intento</item>
+        <item quantity="other">Te quedan %1$d intentos</item>
+    </plurals>
+    <string name="hint_hangman_lost">Se derritió. Probá de nuevo, no pasa nada.</string>
+    <string name="hint_hangman_retry">Volver a intentar</string>
+    <string name="hint_hangman_letter">Letra %1$s</string>
+    <string name="hint_hangman_letter_hit">Letra %1$s, está</string>
+    <string name="hint_hangman_letter_miss">Letra %1$s, no está</string>
+    <string name="hint_hangman_blank">espacio vacío</string>
+    <string name="hint_snowman">Muñeco de nieve. Errores: %1$d de %2$d</string>
+    <string name="hint_place_label">El escondite</string>
+    <string name="hint_place_go">Resuelto. Andá a buscar ahí.</string>
+    <string name="hint_puzzle_level">Nivel %1$d</string>
+    <string name="hint_puzzle_restart">Reiniciar tablero</string>
+    <string name="hint_swap_title">Rompecabezas</string>
+    <string name="hint_swap_body">Tocá dos piezas para cambiarlas de lugar hasta armar el dibujo.</string>
+    <string name="hint_swap_guide">Ver guía</string>
+    <string name="hint_swap_tile">Pieza en la posición %1$d</string>
+    <string name="hint_swap_tile_ok">Pieza en la posición %1$d, en su lugar</string>
+    <string name="hint_swap_scene">Pistacho y Almendra al lado del arbolito, en una noche de nieve</string>
+    <string name="hint_memory_title">Memotest</string>
+    <string name="hint_memory_body">Encontrá todos los pares de cartas.</string>
+    <string name="hint_memory_card_hidden">Carta %1$d, boca abajo</string>
+    <string name="hint_memory_card_shown">Carta %1$d: %2$s</string>
+    <string name="hint_simon_title">Simón dice</string>
+    <string name="hint_simon_body">Mirá la secuencia y repetila en el mismo orden.</string>
+    <string name="hint_simon_watch">Mirá bien…</string>
+    <string name="hint_simon_turn">Tu turno</string>
+    <string name="hint_simon_failed">Uy, esa no. Va de nuevo.</string>
+    <string name="hint_simon_progress">Pasos: %1$d de %2$d</string>
+    <string name="hint_connect_title">Conectar pares</string>
+    <string name="hint_connect_body">Uní cada par del mismo color arrastrando el dedo, sin cruzar caminos.</string>
+    <string name="hint_connect_board">Tablero de %1$d×%1$d. Pares unidos: %2$d de %3$d</string>
+    <string name="icon_cat_black">Pistacho</string>
+    <string name="icon_cat_orange">Almendra</string>
+    <string name="icon_heart">Corazón</string>
+    <string name="icon_star">Estrella</string>
+    <string name="icon_mate">Mate</string>
+    <string name="icon_hay">Fardo</string>
+    <string name="icon_tree">Arbolito</string>
+    <string name="icon_gift">Regalo</string>
+    <string name="icon_bell">Campana</string>
+    <string name="icon_snowflake">Copo de nieve</string>
+    <string name="tester_hint_kind">Pista: %1$s</string>
+    <string name="tester_hint_place">Escondite: %1$s</string>
+    <string name="tester_hint_solved">Pista resuelta</string>
+    <string name="tester_hint_pending">Pista sin resolver</string>
+    <string name="tester_hint_solve">Marcar la pista como resuelta</string>
+    <string name="tester_hint_clear">Volver a cerrar la pista</string>
 </resources>

@@ -41,16 +41,21 @@ class AssetClipPlayer(
             onMissing(clip)
             return SilentClipSession(clip.fallbackMillis)
         }
-        return MediaPlayerSession(player)
+        return MediaPlayerSession(player, clip.startMillis)
     }
 
-    private class MediaPlayerSession(private val player: MediaPlayer) : ClipSession {
+    private class MediaPlayerSession(private val player: MediaPlayer, startMillis: Int) : ClipSession {
         private val ended = CompletableDeferred<Unit>()
-        override val durationMillis: Long = player.duration.toLong().coerceAtLeast(1)
+        override val durationMillis: Long = (player.duration.toLong() - startMillis).coerceAtLeast(1)
 
         init {
             player.setOnCompletionListener { stop() }
-            player.start()
+            if (startMillis > 0) {
+                player.setOnSeekCompleteListener { if (!ended.isCompleted) it.start() }
+                player.seekTo(startMillis.toLong(), MediaPlayer.SEEK_CLOSEST)
+            } else {
+                player.start()
+            }
         }
 
         override suspend fun awaitEnd() = ended.await()

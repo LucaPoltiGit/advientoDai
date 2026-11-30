@@ -9,7 +9,8 @@ import com.adviento.calendario.domain.time.ClockDoorAccess
 import com.adviento.calendario.domain.time.TesterDoorAccess
 import com.adviento.calendario.domain.time.UnlockPolicy
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
+import com.adviento.calendario.domain.usecase.DrawVouchersUseCase
+import com.adviento.calendario.domain.usecase.SolveHintUseCase
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.TesterSettings
@@ -54,7 +55,8 @@ class TesterViewModelTest {
             doorAccess = access,
             openDoor = OpenDoorUseCase(progress, access, clock),
             validateCode = ValidateCodeUseCase(progress, clock),
-            setVoucherRedeemed = SetVoucherRedeemedUseCase(progress, clock),
+            drawVouchers = DrawVouchersUseCase(progress),
+            solveHint = SolveHintUseCase(progress, clock),
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         return viewModel
@@ -96,7 +98,7 @@ class TesterViewModelTest {
         assertEquals(TesterFeedback.WrongCode, viewModel.ready.feedback)
         viewModel.onCodeChanged("codigo-5")
         viewModel.onCodeSubmitted()
-        assertEquals(TesterFeedback.RevealedWithGift, viewModel.ready.feedback)
+        assertEquals(TesterFeedback.Revealed, viewModel.ready.feedback)
         assertEquals(DoorStatus.Revealed, viewModel.ready.doors[4].status)
         assertEquals("", viewModel.ready.codeInput)
     }
@@ -112,14 +114,14 @@ class TesterViewModelTest {
     }
 
     @Test
-    fun `canjea el vale y lo vuelve a dejar disponible`() = test {
+    fun `vuelve a cerrar la caja de vales para tirar otra vez`() = test {
         val viewModel = viewModel()
         viewModel.onSimulatedDayChanged(1)
         viewModel.onOpenDoor()
-        viewModel.onVoucherRedeemedChanged(true)
-        assertTrue(viewModel.ready.selected.progress.voucherRedeemedAt != null)
-        viewModel.onVoucherRedeemedChanged(false)
-        assertNull(viewModel.ready.selected.progress.voucherRedeemedAt)
+        DrawVouchersUseCase(progress).invoke(1)
+        assertTrue(viewModel.ready.selected.progress.vouchers != null)
+        viewModel.onVouchersCleared()
+        assertNull(viewModel.ready.selected.progress.vouchers)
     }
 
     @Test
@@ -157,5 +159,16 @@ class TesterViewModelTest {
         assertTrue(viewModel.ready.useInApp)
         viewModel.onReset()
         assertFalse(settings.settings.value.useInApp)
+    }
+
+    @Test
+    fun `marca la pista como resuelta y la vuelve a cerrar`() = test {
+        val viewModel = viewModel()
+        viewModel.onSimulatedDayChanged(1)
+        viewModel.onOpenDoor()
+        viewModel.onHintSolvedChanged(true)
+        assertTrue(viewModel.ready.selected.progress.isHintSolved)
+        viewModel.onHintSolvedChanged(false)
+        assertFalse(viewModel.ready.selected.progress.isHintSolved)
     }
 }

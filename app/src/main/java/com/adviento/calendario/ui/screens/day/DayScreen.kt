@@ -26,21 +26,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adviento.calendario.R
+import com.adviento.calendario.domain.repository.VideoState
 import com.adviento.calendario.model.AdventDay
+import com.adviento.calendario.model.DayHint
 import com.adviento.calendario.model.DayProgress
 import com.adviento.calendario.model.Drawing
-import com.adviento.calendario.model.PhysicalGift
-import com.adviento.calendario.model.Sticker
-import com.adviento.calendario.model.Voucher
 import com.adviento.calendario.ui.components.AdventDoor
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.components.doorStatus
+import com.adviento.calendario.ui.components.rememberReducedMotion
+import com.adviento.calendario.ui.components.video.VideoPlayerDialog
+import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.screens.day.components.CelebrationOverlay
 import com.adviento.calendario.ui.screens.day.components.CodeEntryCard
 import com.adviento.calendario.ui.screens.day.components.HintCard
 import com.adviento.calendario.ui.screens.day.components.PhraseBlock
 import com.adviento.calendario.ui.screens.day.components.RevealedContent
-import com.adviento.calendario.ui.components.VoucherTicket
+import com.adviento.calendario.ui.screens.day.components.VoucherBox
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 import java.time.Instant
@@ -49,8 +51,12 @@ data class DayActions(
     val onBack: () -> Unit = {},
     val onCodeChanged: (String) -> Unit = {},
     val onCodeSubmitted: () -> Unit = {},
-    val onVoucherRedeemedChanged: (Boolean) -> Unit = {},
+    val onVoucherBoxOpened: () -> Unit = {},
     val onCelebrationFinished: () -> Unit = {},
+    val onHintSolved: () -> Unit = {},
+    val onGameSound: (SoundEffect) -> Unit = {},
+    val onPlayVideo: () -> Unit = {},
+    val onVideoClosed: () -> Unit = {},
 )
 
 @Composable
@@ -74,7 +80,8 @@ fun DayScreen(uiState: DayUiState, actions: DayActions, modifier: Modifier = Mod
         )
         is DayUiState.Ready -> Box(modifier.fillMaxSize()) {
             DayContent(uiState, actions)
-            uiState.celebration?.let { CelebrationOverlay(it, actions.onCelebrationFinished) }
+            if (uiState.celebrating) CelebrationOverlay(actions.onCelebrationFinished)
+            (uiState.video as? VideoState.Ready)?.let { VideoPlayerDialog(it.path, actions.onVideoClosed) }
         }
     }
 }
@@ -85,8 +92,8 @@ private fun DayContent(state: DayUiState.Ready, actions: DayActions) {
     val scroll = rememberScrollState()
     val revealed = remember { BringIntoViewRequester() }
     // Al acertar el código, lo revelado queda abajo: se lleva la vista a su comienzo.
-    LaunchedEffect(state.celebration, state.progress.isRevealed) {
-        if (state.celebration != null && state.progress.isRevealed) revealed.bringIntoView(Rect(0f, 0f, 1f, 1f))
+    LaunchedEffect(state.celebrating, state.progress.isRevealed) {
+        if (state.celebrating && state.progress.isRevealed) revealed.bringIntoView(Rect(0f, 0f, 1f, 1f))
     }
     Column(
         modifier = Modifier
@@ -114,11 +121,17 @@ private fun DayContent(state: DayUiState.Ready, actions: DayActions) {
             }
         }
         Column(Modifier.padding(start = Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            PhraseBlock(day.phrase)
-            HintCard(day.hint)
-            VoucherTicket(day.voucher, state.progress.voucherRedeemedAt != null, actions.onVoucherRedeemedChanged)
+            day.phrase?.let { PhraseBlock(it) }
+            HintCard(
+                hint = day.hint,
+                solved = state.progress.isHintSolved,
+                reducedMotion = rememberReducedMotion(),
+                onSolved = actions.onHintSolved,
+                onSound = actions.onGameSound,
+            )
+            VoucherBox(state.progress.vouchers, state.vouchersSpinning, actions.onVoucherBoxOpened, onSound = actions.onGameSound)
             if (state.progress.isRevealed) {
-                RevealedContent(day, Modifier.bringIntoViewRequester(revealed))
+                RevealedContent(day.drawing, state.video, actions.onPlayVideo, Modifier.bringIntoViewRequester(revealed))
             } else {
                 CodeEntryCard(state.codeInput, state.wrongCode, actions.onCodeChanged, actions.onCodeSubmitted)
             }
@@ -137,11 +150,7 @@ private val previewDay = AdventDay(
     day = 5,
     code = "FARO05",
     drawing = Drawing("", "Faro"),
-    stickers = listOf(Sticker("", "Sticker de faro"), Sticker("", "Otro sticker")),
-    voucher = Voucher("Una salida sorpresa", "Vale de ejemplo: canjealo cuando quieras."),
-    phrase = "Siempre hay una luz que guía.",
-    hint = "Se esconde al lado de una lámpara.",
-    gift = PhysicalGift("Un par de medias"),
+    hint = DayHint.Riddle("Siempre hay una luz que guía tu andar.", "Al lado de una lámpara.", "Lámpara"),
 )
 
 @Preview(showBackground = true, heightDp = 1100)
@@ -149,7 +158,7 @@ private val previewDay = AdventDay(
 private fun DayLockedCodePreview() {
     AdvientoTheme {
         DayScreen(
-            DayUiState.Ready(previewDay, DayProgress(openedAt = Instant.EPOCH), "", true, null, false),
+            DayUiState.Ready(previewDay, DayProgress(openedAt = Instant.EPOCH), "", true, false, false, false),
             DayActions(),
         )
     }
@@ -165,7 +174,8 @@ private fun DayRevealedPreview() {
                 DayProgress(openedAt = Instant.EPOCH, codeValidatedAt = Instant.EPOCH),
                 "",
                 false,
-                null,
+                false,
+                false,
                 false,
             ),
             DayActions(),

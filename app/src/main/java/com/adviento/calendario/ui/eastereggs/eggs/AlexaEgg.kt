@@ -67,6 +67,7 @@ fun AlexaEgg(playClip: ClipPlayer, onRainChange: (Boolean) -> Unit, onFound: () 
                 if (busy) return@eggClickable
                 busy = true
                 talking = true
+                onFound()
                 scope.launch {
                     launch { glow.animateTo(1f, tween(300)) }
                     val clip = playClip.start(EggClip.NoRey)
@@ -78,7 +79,6 @@ fun AlexaEgg(playClip: ClipPlayer, onRainChange: (Boolean) -> Unit, onFound: () 
                     delay(RAIN_MILLIS)
                     rain(false)
                     busy = false
-                    onFound()
                 }
             },
     )

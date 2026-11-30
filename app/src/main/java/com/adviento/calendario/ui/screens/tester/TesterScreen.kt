@@ -16,10 +16,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adviento.calendario.R
 import com.adviento.calendario.model.AdventDay
+import com.adviento.calendario.model.DayHint
+import com.adviento.calendario.model.PuzzleGame
 import com.adviento.calendario.model.DayProgress
 import com.adviento.calendario.model.Drawing
-import com.adviento.calendario.model.Sticker
-import com.adviento.calendario.model.Voucher
 import com.adviento.calendario.ui.components.Garland
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.MessagePanel
@@ -29,6 +29,7 @@ import com.adviento.calendario.ui.screens.tester.components.SimulatedDayControl
 import com.adviento.calendario.ui.screens.tester.components.TesterDayPanel
 import com.adviento.calendario.ui.screens.tester.components.TesterDoorGrid
 import com.adviento.calendario.ui.screens.tester.components.TestNotificationCard
+import com.adviento.calendario.ui.screens.tester.components.VideoTesterCard
 import com.adviento.calendario.ui.screens.tester.components.EasterEggTesterCard
 import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.screens.tester.components.UseInAppControl
@@ -43,11 +44,13 @@ data class TesterActions(
     val onOpenDoor: () -> Unit = {},
     val onCodeChanged: (String) -> Unit = {},
     val onCodeSubmitted: () -> Unit = {},
-    val onVoucherRedeemedChanged: (Boolean) -> Unit = {},
+    val onVouchersCleared: () -> Unit = {},
+    val onHintSolvedChanged: (Boolean) -> Unit = {},
     val onReset: () -> Unit = {},
     val onTestNotification: (Int) -> Unit = {},
     val onShowEasterEgg: (EasterEggId) -> Unit = {},
     val onResetEasterEggs: () -> Unit = {},
+    val onClearVideos: () -> Unit = {},
 )
 
 @Composable
@@ -107,6 +110,7 @@ private fun TesterContent(
         TesterDayPanel(state, actions)
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
         EasterEggTesterCard(currentEasterEgg, actions.onShowEasterEgg, actions.onResetEasterEggs)
+        VideoTesterCard(actions.onClearVideos)
         ResetButton(actions.onReset)
     }
 }
@@ -118,10 +122,7 @@ private fun TesterPreview() {
         day = 2,
         code = "MATE02",
         drawing = Drawing("", "Mate"),
-        stickers = listOf(Sticker("", "Sticker de mate")),
-        voucher = Voucher("Una ronda de mates", ""),
-        phrase = "Lo bueno se comparte calentito.",
-        hint = "Está cerca de la yerba.",
+        hint = DayHint.Puzzle(PuzzleGame.Memory, 1, "Arriba de la heladera"),
     )
     AdvientoTheme {
         TesterScreen(

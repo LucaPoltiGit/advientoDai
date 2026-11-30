@@ -48,8 +48,7 @@ class ContenidoRealTest {
             appendLine("=== Contenido de los días $FIRST_DAY a $upTo ===")
             days.forEach { day ->
                 val mark = if (problemsOf(day).isEmpty()) "OK " else "FALTA"
-                val gift = day.gift?.let { " · regalo: ${it.description}" }.orEmpty()
-                appendLine("[$mark] Día ${day.day}: código ${day.code}$gift")
+                appendLine("[$mark] Día ${day.day}: código ${day.code}")
             }
             if (warnings.isNotEmpty()) {
                 appendLine()
@@ -71,18 +70,12 @@ class ContenidoRealTest {
     private fun problemsOf(day: AdventDay): List<String> = buildList {
         val label = "Día ${day.day}"
         if (!File(assets, day.drawing.asset).isFile) add("$label: falta el dibujo ${day.drawing.asset}")
-        day.stickers.filterNot { File(assets, it.asset).isFile }
-            .forEach { add("$label: falta el sticker ${it.asset}") }
         if (normalizeCode(day.code) in mockCodes) add("$label: el código ${day.code} es el de ejemplo")
 
         val texts = mapOf(
             "título del dibujo" to day.drawing.title,
-            "frase" to day.phrase,
-            "pista" to day.hint,
-            "título del vale" to day.voucher.title,
-            "descripción del vale" to day.voucher.description,
-        ) + day.stickers.mapIndexed { i, sticker -> "descripción del sticker ${i + 1}" to sticker.description } +
-            listOfNotNull(day.gift?.let { "regalo" to it.description })
+            "escondite" to day.hint.place,
+        ) + listOfNotNull(day.phrase?.let { "frase" to it })
         texts.forEach { (field, text) ->
             when {
                 text.isBlank() -> add("$label: $field vacío")

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -18,6 +19,12 @@ import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.eggs.AlexaEgg
+import com.adviento.calendario.ui.eastereggs.eggs.BurgerEgg
+import com.adviento.calendario.ui.eastereggs.eggs.ClapCatEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CoffeeEgg
+import com.adviento.calendario.ui.eastereggs.eggs.OrangeEgg
+import com.adviento.calendario.ui.eastereggs.eggs.OwlEgg
+import com.adviento.calendario.ui.eastereggs.eggs.RocksEgg
 import com.adviento.calendario.ui.eastereggs.eggs.BlackCatEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CockroachEgg
 import com.adviento.calendario.ui.eastereggs.eggs.GrannyEgg
@@ -85,6 +92,12 @@ fun EasterEggStage(
             EasterEggId.Cockroach -> CockroachEgg(found, Modifier.align(Alignment.BottomStart))
             EasterEggId.SadCat -> SadCatEgg(effects.playClip, found, Modifier.align(Alignment.BottomStart))
             EasterEggId.Alexa -> AlexaEgg(effects.playClip, effects.onRainChange, found, Modifier.align(Alignment.BottomEnd))
+            EasterEggId.Rocks -> RocksEgg(effects.playClip, found, Modifier.align(Alignment.BottomStart).padding(start = 8.dp))
+            EasterEggId.ClapCat -> ClapCatEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Coffee -> CoffeeEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Burger -> BurgerEgg(effects.playClip, found, Modifier.align(Alignment.BottomStart))
+            EasterEggId.Owl -> OwlEgg(effects.onSound, found, Modifier.align(Alignment.BottomEnd))
+            EasterEggId.Orange -> OrangeEgg(effects.onSound, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.ImpatientDoor -> Unit
         }
     }

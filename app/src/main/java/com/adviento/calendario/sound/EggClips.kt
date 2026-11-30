@@ -2,12 +2,20 @@ package com.adviento.calendario.sound
 
 import kotlinx.coroutines.delay
 
-/** Audios de los easter eggs en `assets/audios/`. Sin archivo (o en silencio) se usa [fallbackMillis]. */
-enum class EggClip(val file: String, val fallbackMillis: Long) {
+/**
+ * Audios de los easter eggs en `assets/audios/`. Sin archivo (o en silencio) se usa [fallbackMillis].
+ * [startMillis] saltea el comienzo del archivo (para que el primer golpe caiga con la animación).
+ */
+enum class EggClip(val file: String, val fallbackMillis: Long, val startMillis: Int = 0) {
     MalaPersona("mala_persona.mp3", 3_000),
     Melancolico("melancolico.mp3", 6_000),
     Uiiai("uiiai.mp3", 20_000),
     NoRey("no_rey.mp3", 11_000),
+    Faaa("faaaa.mp3", 2_500),
+    FaaaHigh("faaaa_agudo.mp3", 2_500),
+    Applause("gato_aplauso.mp3", 6_630, startMillis = 170),
+    Cafecito("cafecito.mp3", 13_800),
+    Perfecto("pefeto.mp3", 16_300),
 }
 
 /** Un audio en curso. */

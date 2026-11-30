@@ -1,0 +1,27 @@
+package com.adviento.calendario.ui.eastereggs
+
+import androidx.annotation.StringRes
+import com.adviento.calendario.R
+import com.adviento.calendario.model.EasterEggId
+
+/** Nombre, texto de encontrado y pista de cada easter egg (Encontrados y Tester). */
+data class EggTexts(@param:StringRes val name: Int, @param:StringRes val found: Int, @param:StringRes val hint: Int)
+
+fun EasterEggId.texts(): EggTexts = when (this) {
+    EasterEggId.BlackCat -> EggTexts(R.string.egg_black_cat_name, R.string.egg_black_cat_found, R.string.egg_black_cat_hint)
+    EasterEggId.Pigeon -> EggTexts(R.string.egg_pigeon_name, R.string.egg_pigeon_found, R.string.egg_pigeon_hint)
+    EasterEggId.Wire -> EggTexts(R.string.egg_wire_name, R.string.egg_wire_found, R.string.egg_wire_hint)
+    EasterEggId.Roma -> EggTexts(R.string.egg_roma_name, R.string.egg_roma_found, R.string.egg_roma_hint)
+    EasterEggId.Uiiai -> EggTexts(R.string.egg_uiiai_name, R.string.egg_uiiai_found, R.string.egg_uiiai_hint)
+    EasterEggId.Granny -> EggTexts(R.string.egg_granny_name, R.string.egg_granny_found, R.string.egg_granny_hint)
+    EasterEggId.Cockroach -> EggTexts(R.string.egg_cockroach_name, R.string.egg_cockroach_found, R.string.egg_cockroach_hint)
+    EasterEggId.SadCat -> EggTexts(R.string.egg_sadcat_name, R.string.egg_sadcat_found, R.string.egg_sadcat_hint)
+    EasterEggId.Alexa -> EggTexts(R.string.egg_alexa_name, R.string.egg_alexa_found, R.string.egg_alexa_hint)
+    EasterEggId.Rocks -> EggTexts(R.string.egg_rocks_name, R.string.egg_rocks_found, R.string.egg_rocks_hint)
+    EasterEggId.ClapCat -> EggTexts(R.string.egg_clapcat_name, R.string.egg_clapcat_found, R.string.egg_clapcat_hint)
+    EasterEggId.Coffee -> EggTexts(R.string.egg_coffee_name, R.string.egg_coffee_found, R.string.egg_coffee_hint)
+    EasterEggId.Burger -> EggTexts(R.string.egg_burger_name, R.string.egg_burger_found, R.string.egg_burger_hint)
+    EasterEggId.Owl -> EggTexts(R.string.egg_owl_name, R.string.egg_owl_found, R.string.egg_owl_hint)
+    EasterEggId.Orange -> EggTexts(R.string.egg_orange_name, R.string.egg_orange_found, R.string.egg_orange_hint)
+    EasterEggId.ImpatientDoor -> EggTexts(R.string.egg_door_name, R.string.egg_door_found, R.string.egg_door_hint)
+}

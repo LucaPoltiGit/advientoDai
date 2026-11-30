@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
 import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.components.SectionCard
+import com.adviento.calendario.ui.eastereggs.texts
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
@@ -41,7 +42,7 @@ fun EasterEggTesterCard(
                 FilterChip(
                     selected = egg == current,
                     onClick = { onShow(egg) },
-                    label = { Text(stringResource(egg.testerLabel())) },
+                    label = { Text(stringResource(egg.texts().name)) },
                 )
             }
         }
@@ -49,19 +50,6 @@ fun EasterEggTesterCard(
             Text(stringResource(R.string.tester_eggs_reset), color = MaterialTheme.colorScheme.secondary)
         }
     }
-}
-
-private fun EasterEggId.testerLabel(): Int = when (this) {
-    EasterEggId.BlackCat -> R.string.egg_black_cat_name
-    EasterEggId.Pigeon -> R.string.egg_pigeon_name
-    EasterEggId.Wire -> R.string.egg_wire_name
-    EasterEggId.Roma -> R.string.egg_roma_name
-    EasterEggId.Uiiai -> R.string.egg_uiiai_name
-    EasterEggId.Granny -> R.string.egg_granny_name
-    EasterEggId.Cockroach -> R.string.egg_cockroach_name
-    EasterEggId.SadCat -> R.string.egg_sadcat_name
-    EasterEggId.Alexa -> R.string.egg_alexa_name
-    EasterEggId.ImpatientDoor -> R.string.egg_door_name
 }
 
 @Preview(showBackground = true)

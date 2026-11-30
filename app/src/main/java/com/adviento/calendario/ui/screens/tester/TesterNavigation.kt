@@ -27,7 +27,8 @@ fun TesterNavigation(container: AppContainer, onBack: () -> Unit) {
             onOpenDoor = viewModel::onOpenDoor,
             onCodeChanged = viewModel::onCodeChanged,
             onCodeSubmitted = viewModel::onCodeSubmitted,
-            onVoucherRedeemedChanged = viewModel::onVoucherRedeemedChanged,
+            onVouchersCleared = viewModel::onVouchersCleared,
+            onHintSolvedChanged = viewModel::onHintSolvedChanged,
             onReset = viewModel::onReset,
             onTestNotification = { day -> container.unlockAlarms.scheduleTest(day, delaySeconds = 10) },
             onShowEasterEgg = { egg ->
@@ -35,6 +36,7 @@ fun TesterNavigation(container: AppContainer, onBack: () -> Unit) {
                 onBack()
             },
             onResetEasterEggs = { scope.launch { container.resetEasterEggs() } },
+            onClearVideos = { scope.launch { container.dayVideos.clearDownloads() } },
         ),
     )
 }
@@ -49,7 +51,8 @@ private fun testerViewModelFactory(container: AppContainer) = viewModelFactory {
             doorAccess = tester.session.doorAccess,
             openDoor = tester.session.openDoor,
             validateCode = tester.session.validateCode,
-            setVoucherRedeemed = tester.session.setVoucherRedeemed,
+            drawVouchers = tester.session.drawVouchers,
+            solveHint = tester.session.solveHint,
         )
     }
 }

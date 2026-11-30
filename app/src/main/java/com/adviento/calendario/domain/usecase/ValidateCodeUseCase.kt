@@ -4,11 +4,10 @@ import com.adviento.calendario.core.helper.normalizeCode
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.time.AppClock
 import com.adviento.calendario.model.AdventDay
-import com.adviento.calendario.model.PhysicalGift
 import kotlinx.coroutines.flow.first
 
 sealed interface ValidateCodeResult {
-    data class Revealed(val gift: PhysicalGift?) : ValidateCodeResult
+    data object Revealed : ValidateCodeResult
     data object AlreadyRevealed : ValidateCodeResult
     data object WrongCode : ValidateCodeResult
     data object DoorClosed : ValidateCodeResult
@@ -33,6 +32,6 @@ class ValidateCodeUseCase(
                 progress.with(day.day, latest.copy(codeValidatedAt = clock.now()))
             }
         }
-        return ValidateCodeResult.Revealed(day.gift)
+        return ValidateCodeResult.Revealed
     }
 }

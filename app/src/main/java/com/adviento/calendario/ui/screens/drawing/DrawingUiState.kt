@@ -1,5 +1,7 @@
 package com.adviento.calendario.ui.screens.drawing
 
+import com.adviento.calendario.domain.repository.VideoState
+
 sealed interface DrawingUiState {
     data object Loading : DrawingUiState
     data class ContentError(val reason: String) : DrawingUiState
@@ -13,5 +15,6 @@ sealed interface DrawingUiState {
         val hasUnsavedNote: Boolean,
         val photoUri: String?,
         val saveFailed: Boolean,
+        val video: VideoState? = null,
     ) : DrawingUiState
 }

@@ -9,8 +9,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -55,6 +58,7 @@ import kotlinx.coroutines.flow.first
 data class CalendarActions(
     val onOpenDay: (Int) -> Unit = {},
     val onLockedDoorClick: (Int) -> Unit = {},
+    val onDoorOpening: () -> Unit = {},
     val onNoticeDismissed: () -> Unit = {},
     val onSoundToggled: () -> Unit = {},
     val onOpenSettings: () -> Unit = {},
@@ -114,38 +118,45 @@ private fun CalendarContent(
             .fillMaxSize()
             .background(if (party) partyColor() else Color.Transparent),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scroll)
-                .padding(horizontal = Spacing.md, vertical = Spacing.lg),
-            verticalArrangement = Arrangement.spacedBy(Spacing.lg),
-        ) {
-            CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenSettings, actions.onOpenTester)
-            if (state.usingTesterData) TesterDataBanner()
-            if (showNotificationPrompt) {
-                NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)
-            }
-            CalendarDoorGrid(
-                doors = state.doors,
-                onOpenDay = actions.onOpenDay,
-                onLockedDoorClick = actions.onLockedDoorClick,
-            )
-            key(state.easterEggForcedTimes) {
-                EasterEggStage(
-                    egg = state.easterEgg,
-                    partyActive = party,
-                    uiiaiActivated = state.uiiaiActivated,
-                    onUiiaiActivated = actions.onUiiaiActivated,
-                    effects = EggEffects(
-                        playClip = actions.onPlayClip,
-                        onSound = actions.onEasterEggSound,
-                        onFlash = { flashes++ },
-                        onRainChange = { rain = it },
-                        onPartyStart = { party = true },
-                    ),
-                    onFound = actions.onEasterEggFound,
+        // El escenario de los easter eggs va pegado al borde de abajo (sobre la barra), aunque sobre lugar.
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val viewport = maxHeight
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scroll)
+                    .heightIn(min = viewport)
+                    .padding(start = Spacing.md, end = Spacing.md, top = Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
+            ) {
+                CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenSettings, actions.onOpenTester)
+                if (state.usingTesterData) TesterDataBanner()
+                if (showNotificationPrompt) {
+                    NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)
+                }
+                CalendarDoorGrid(
+                    doors = state.doors,
+                    onOpenDay = actions.onOpenDay,
+                    onLockedDoorClick = actions.onLockedDoorClick,
+                    onDoorOpening = actions.onDoorOpening,
                 )
+                Spacer(Modifier.weight(1f))
+                key(state.easterEggForcedTimes) {
+                    EasterEggStage(
+                        egg = state.easterEgg,
+                        partyActive = party,
+                        uiiaiActivated = state.uiiaiActivated,
+                        onUiiaiActivated = actions.onUiiaiActivated,
+                        effects = EggEffects(
+                            playClip = actions.onPlayClip,
+                            onSound = actions.onEasterEggSound,
+                            onFlash = { flashes++ },
+                            onRainChange = { rain = it },
+                            onPartyStart = { party = true },
+                        ),
+                        onFound = actions.onEasterEggFound,
+                    )
+                }
             }
         }
         RainOverlay(rain)

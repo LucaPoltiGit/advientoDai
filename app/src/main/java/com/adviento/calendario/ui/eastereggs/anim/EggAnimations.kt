@@ -19,4 +19,7 @@ object EggAnimations {
 
     /** GIF del gatito uiiai con fondo transparente. */
     const val UIIAI_GIF = "$FOLDER/uiiai.gif"
+
+    /** Gato que aplaude: WebP animado con el fondo verde ya quitado (sacado de `gatoMemeAplauso.gif`). */
+    const val CLAP_CAT = "$FOLDER/gato_aplauso.webp"
 }

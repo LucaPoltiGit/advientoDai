@@ -1,10 +1,14 @@
 package com.adviento.calendario.ui.screens.vouchers
 
-import com.adviento.calendario.FakeClock
 import com.adviento.calendario.FakeContentRepository
 import com.adviento.calendario.FakeProgressRepository
-import com.adviento.calendario.domain.usecase.SetVoucherRedeemedUseCase
-import com.adviento.calendario.ui.screens.progressOf
+import com.adviento.calendario.domain.usecase.RedeemVoucherUseCase
+import com.adviento.calendario.model.AdventProgress
+import com.adviento.calendario.model.DayProgress
+import com.adviento.calendario.model.VoucherKind
+import com.adviento.calendario.sound.AppSound
+import com.adviento.calendario.sound.SoundEffect
+import java.time.Instant
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -19,9 +23,9 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class VouchersViewModelTest {
+    private val played = mutableListOf<SoundEffect>()
     private val dispatcher = UnconfinedTestDispatcher()
     private val progress = FakeProgressRepository()
-    private val clock = FakeClock("2026-12-10T10:00:00")
 
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
@@ -30,16 +34,24 @@ class VouchersViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun `los vales de puertas abiertas se separan en disponibles y canjeados`() = runTest(dispatcher) {
-        progress.progress.value = progressOf(opened = listOf(1, 3), revealed = listOf(2))
-        val viewModel = VouchersViewModel(FakeContentRepository(), progress, SetVoucherRedeemedUseCase(progress, clock))
+    fun `junta los vales de todos los dias por tipo y los descuenta al canjear`() = runTest(dispatcher) {
+        progress.progress.value = AdventProgress()
+            .with(1, DayProgress(openedAt = Instant.EPOCH, vouchers = listOf(VoucherKind.Food, VoucherKind.Mate)))
+            .with(2, DayProgress(openedAt = Instant.EPOCH, vouchers = listOf(VoucherKind.Mate)))
+            .with(3, DayProgress(openedAt = Instant.EPOCH))
+        val viewModel = VouchersViewModel(FakeContentRepository(), progress, RedeemVoucherUseCase(progress), AppSound { played += it })
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         val ready = { viewModel.uiState.value as VouchersUiState.Ready }
-        assertEquals(listOf(1, 2, 3), ready().available.map { it.day })
-        assertEquals("Vale 1", ready().available.first().title)
-        viewModel.onRedeemedChanged(2, true)
-        assertEquals(listOf(1, 3), ready().available.map { it.day })
-        assertEquals(listOf(2), ready().redeemed.map { it.day })
-        assertEquals(21, ready().pendingCount)
+
+        assertEquals(listOf(VoucherStack(VoucherKind.Mate, 2), VoucherStack(VoucherKind.Food, 1)), ready().available)
+        assertEquals(listOf(VoucherKind.Kisses, VoucherKind.Hugs), ready().unlimited)
+        assertEquals(22, ready().closedBoxes)
+        assertEquals(3, ready().totalAvailable)
+
+        viewModel.onRedeem(VoucherKind.Food)
+        viewModel.onRedeem(VoucherKind.Kisses)
+        assertEquals(listOf(VoucherStack(VoucherKind.Mate, 2)), ready().available)
+        assertEquals(listOf(VoucherKind.Kisses, VoucherKind.Hugs), ready().unlimited)
+        assertEquals(listOf(SoundEffect.Stamp, SoundEffect.Kiss), played)
     }
 }

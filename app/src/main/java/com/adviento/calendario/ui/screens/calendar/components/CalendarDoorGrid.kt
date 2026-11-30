@@ -46,6 +46,7 @@ fun CalendarDoorGrid(
     onOpenDay: (Int) -> Unit,
     onLockedDoorClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onDoorOpening: () -> Unit = {},
 ) {
     val reducedMotion = rememberReducedMotion()
     var openingDay by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -71,7 +72,14 @@ fun CalendarDoorGrid(
                         when {
                             openingDay != null -> Unit
                             door.status == DoorStatus.Locked -> onLockedDoorClick(door.day)
-                            door.status == DoorStatus.Available && !reducedMotion -> openingDay = door.day
+                            door.status == DoorStatus.Available && !reducedMotion -> {
+                                onDoorOpening()
+                                openingDay = door.day
+                            }
+                            door.status == DoorStatus.Available -> {
+                                onDoorOpening()
+                                onOpenDay(door.day)
+                            }
                             else -> onOpenDay(door.day)
                         }
                     }

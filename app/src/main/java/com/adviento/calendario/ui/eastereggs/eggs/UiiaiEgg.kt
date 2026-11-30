@@ -13,7 +13,8 @@ import androidx.compose.ui.unit.dp
 import com.adviento.calendario.R
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
-import com.adviento.calendario.ui.eastereggs.anim.UiiaiGif
+import com.adviento.calendario.ui.eastereggs.anim.EggAnimations
+import com.adviento.calendario.ui.eastereggs.anim.EggGif
 import com.adviento.calendario.ui.eastereggs.eggClickable
 import kotlinx.coroutines.launch
 
@@ -35,7 +36,8 @@ fun UiiaiEgg(
     val scope = rememberCoroutineScope()
     val squish = remember { Animatable(0f) }
     val taps = remember { ArrayDeque<Long>() }
-    UiiaiGif(
+    EggGif(
+        asset = EggAnimations.UIIAI_GIF,
         playing = activated,
         contentDescription = stringResource(R.string.egg_uiiai_name),
         modifier = modifier

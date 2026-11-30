@@ -3,6 +3,8 @@ package com.adviento.calendario
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
+import com.adviento.calendario.domain.repository.DayVideoRepository
+import com.adviento.calendario.domain.repository.VideoState
 import com.adviento.calendario.domain.repository.EasterEggRepository
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
@@ -15,7 +17,9 @@ import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.sound.SoundEffects
 import java.io.IOException
 import java.time.Duration
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 
 class FakeProgressRepository : ProgressRepository {
@@ -67,3 +71,15 @@ class FakeEasterEggRepository : EasterEggRepository {
 
     override suspend fun update(transform: (EasterEggState) -> EasterEggState) = state.update(transform)
 }
+
+/** Videos de prueba: cada día devuelve lo que diga [states] (por defecto, que todavía no está). */
+class FakeDayVideoRepository(var states: Map<Int, List<VideoState>> = emptyMap()) : DayVideoRepository {
+    var cleared = 0
+
+    override fun load(day: Int): Flow<VideoState> = flowOf(*(states[day] ?: listOf(VideoState.NotYet)).toTypedArray())
+
+    override suspend fun clearDownloads() {
+        cleared++
+    }
+}
+

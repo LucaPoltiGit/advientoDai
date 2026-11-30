@@ -29,7 +29,8 @@ import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.ClipSession
 import com.adviento.calendario.sound.EggClip
 import com.adviento.calendario.ui.components.rememberReducedMotion
-import com.adviento.calendario.ui.eastereggs.anim.UiiaiGif
+import com.adviento.calendario.ui.eastereggs.anim.EggAnimations
+import com.adviento.calendario.ui.eastereggs.anim.EggGif
 import com.adviento.calendario.ui.eastereggs.art.EggPose
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -98,7 +99,8 @@ fun UiiaiParty(playClip: ClipPlayer, onFinished: () -> Unit, modifier: Modifier 
             finish()
         }
 
-        UiiaiGif(
+        EggGif(
+            asset = EggAnimations.UIIAI_GIF,
             playing = true,
             modifier = Modifier
                 .offset { IntOffset(position.value.x.roundToInt(), position.value.y.roundToInt()) }
