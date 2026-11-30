@@ -17,6 +17,7 @@ enum class EasterEggId {
     Burger,
     Owl,
     Orange,
+    Cassie,
 
     /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
     ImpatientDoor,

@@ -23,5 +23,6 @@ fun EasterEggId.texts(): EggTexts = when (this) {
     EasterEggId.Burger -> EggTexts(R.string.egg_burger_name, R.string.egg_burger_found, R.string.egg_burger_hint)
     EasterEggId.Owl -> EggTexts(R.string.egg_owl_name, R.string.egg_owl_found, R.string.egg_owl_hint)
     EasterEggId.Orange -> EggTexts(R.string.egg_orange_name, R.string.egg_orange_found, R.string.egg_orange_hint)
+    EasterEggId.Cassie -> EggTexts(R.string.egg_cassie_name, R.string.egg_cassie_found, R.string.egg_cassie_hint)
     EasterEggId.ImpatientDoor -> EggTexts(R.string.egg_door_name, R.string.egg_door_found, R.string.egg_door_hint)
 }

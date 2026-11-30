@@ -268,6 +268,13 @@
     <string name="egg_orange_says">Soy una mosquita</string>
     <string name="egg_orange_found">Era una mosquita con ojos de naranja.</string>
     <string name="egg_orange_hint">Una fruta muy jugosa.</string>
+    <string name="egg_cassie_name">Cassie</string>
+    <string name="egg_cassie_apple">Manzana</string>
+    <string name="egg_cassie_soap">Jabón</string>
+    <string name="egg_cassie_give_apple">Darle la manzana a Cassie</string>
+    <string name="egg_cassie_give_soap">Darle el jabón a Cassie</string>
+    <string name="egg_cassie_found">Se bañó con burbujas y se comió una manzana.</string>
+    <string name="egg_cassie_hint">Alguien anda con moscas.</string>
     <string name="emoji_coffee" translatable="false">☕</string>
     <string name="emoji_smile" translatable="false">😊</string>
     <string name="emoji_hug" translatable="false">🫂</string>

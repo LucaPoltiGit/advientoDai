@@ -9,5 +9,7 @@ Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
   gato_aplauso.mp3  -> el gato que aplaude cuando le convidás la galletita
   cafecito.mp3      -> el cafecito (cambia a sonrisa a los 4,45 s y a abrazo a los 9,85 s)
   pefeto.mp3        -> la hamburguesa
+  cassie_burbujas.mp3 -> Cassie lavándose con el jabón (se lava lo que dure el audio)
+  cassie_comiendo.mp3 -> Cassie comiendo la manzana
 
 Si falta alguno, la app funciona igual con duraciones por defecto.

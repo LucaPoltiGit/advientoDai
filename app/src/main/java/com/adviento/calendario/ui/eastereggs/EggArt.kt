@@ -6,6 +6,8 @@ import com.adviento.calendario.ui.eastereggs.art.EggPose
 import com.adviento.calendario.ui.eastereggs.art.GrayCat
 import com.adviento.calendario.ui.eastereggs.art.Pistacho
 import com.adviento.calendario.ui.eastereggs.art.drawAlexa
+import com.adviento.calendario.ui.eastereggs.art.drawApple
+import com.adviento.calendario.ui.eastereggs.art.drawSoap
 import com.adviento.calendario.ui.eastereggs.art.drawBowl
 import com.adviento.calendario.ui.eastereggs.art.drawCane
 import com.adviento.calendario.ui.eastereggs.art.drawCockroach
@@ -43,4 +45,7 @@ fun DrawScope.drawEggSprite(sprite: EggSprite, pose: EggPose) = when (sprite) {
     EggSprite.Owl -> drawOwl(pose)
     EggSprite.Orange -> drawOrange()
     EggSprite.Fly -> drawFly(pose)
+    EggSprite.Cassie -> drawSideCat(Almendra, pose)
+    EggSprite.Apple -> drawApple()
+    EggSprite.Soap -> drawSoap()
 }

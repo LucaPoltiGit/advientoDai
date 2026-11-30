@@ -30,6 +30,9 @@ enum class EggSprite(val file: String) {
     Owl("buho"),
     Orange("naranja"),
     Fly("mosca"),
+    Cassie("cassie"),
+    Apple("manzana"),
+    Soap("jabon"),
 }
 
 @Composable

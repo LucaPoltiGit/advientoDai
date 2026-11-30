@@ -1,7 +1,7 @@
 # Estado y decisiones — 2026-11-30
 
 ## Estado
-**Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 16 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). Falta: subir los videos que faltan el 5/12, la prueba final y la instalación firmada en el celular.
+**Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). Falta: subir los videos que faltan el 5/12, la prueba final y la instalación firmada en el celular.
 - Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
@@ -33,7 +33,7 @@
 - La pestaña Stickers y el pack de WhatsApp se quitaron por decisión de la persona a cargo.
 
 ## Reglas implementadas (Paso 5: easter eggs)
-- Cada apertura de la app (no al rotar) sortea uno de los 15 del sorteo, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
+- Cada apertura de la app (no al rotar) sortea uno de los 16 del sorteo, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
 - Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas), pegado al borde de abajo de la pantalla aunque sobre lugar. Al completar la interacción quedan encontrados. Gatos con nombre: **Pistacho** (negro, más chiquito, ojos verdes) y **Almendra** (naranja y blanca).
   - Pistacho: se asoma desde abajo con el Lottie y mira para los costados (después de la subida repite desde el cuadro 24); al tocarlo sale corriendo con su tira de sprites.
   - Palomita: alterna entre picotear y caminar (tiras de sprites); al tocarla entra Almendra corriendo y se la lleva.
@@ -50,10 +50,11 @@
   - Hamburguesa: 🍔 que se aplasta y estira al ritmo mientras suena `pefeto.mp3`.
   - Búho enojado: búho verde propio (sin logos) que golpetea el piso con la pata; cada toque lo enoja más, ulula (sonido generado) y te reta con una frase distinta.
   - Naranja: al tocarla llega zumbando una mosca, la naranja se hace dos, se le ponen de ojos y dice "Soy una mosquita". Queda así hasta la próxima apertura.
+  - Cassie (30/11/2026): gatita naranja de vestido que pasea libre por todo el ancho (arranca caminando, camina casi siempre y cada tanto se para un ratito o se da vuelta, espejada). En el piso, un jabón (izquierda) y una manzana (derecha). Arranca con 3 moscas dando vueltas (sin manchas: decisión de la persona a cargo). Se le dan tocándolos o arrastrándolos hasta ella: con el jabón se lava (`cassie_burbujas.mp3`), se van las moscas y salen burbujas que suben y explotan; con la manzana come (`cassie_comiendo.mp3`) y le salen corazones. Cada cosa se usa una vez por apertura; queda encontrada con la primera. Tiras de 5 cuadros de 210×224 (`cassie_camina/come/lava.webp`), burbuja de 3 cuadros y mosca de 2, armadas desde `cosas son terminar/imagenes/listo/cassie/` con los pies abajo y la cabeza centrada; se dibujan suavizadas (`SpriteSheet.smooth`).
 - Los que tienen audio quedan encontrados apenas se los toca (antes la abuela y Alexa recién contaban al terminar el audio, y si se cambiaba de pestaña no se guardaban).
 - Audios en `app/src/main/assets/audios/` (ver `LEEME.txt`). Respetan el silencio de la app; si falta un archivo o el sonido está apagado, todo dura lo mismo sin sonido (`sound/EggClips.kt`).
 - Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
-- Pestaña Encontrados: los 16, con silueta y pista para los que faltan. Nombres, textos y pistas en `ui/eastereggs/EggTexts.kt` (los usa también el Tester).
+- Pestaña Encontrados: los 17, con silueta y pista para los que faltan. Nombres, textos y pistas en `ui/eastereggs/EggTexts.kt` (los usa también el Tester).
 - Personajes vectoriales con contorno, sombras y partes animadas por separado (patas, colas, antenas, boca, ojos) en `ui/eastereggs/art/`. Se reemplazan dejando `assets/eggs/<archivo>.webp` (nombres en `ui/eastereggs/EggSprite.kt`); con imagen propia se pierden las partes animadas por separado, pero se mantienen los movimientos de conjunto.
 - Con animaciones del sistema desactivadas: sin movimientos de reposo, reacciones instantáneas y destello más suave.
 - Tester: elegir qué easter egg mostrar (vuelve al calendario, lo arma de cero y baja hasta él; el chip del actual queda marcado) y reiniciar encontrados (también duerme al uiiai).

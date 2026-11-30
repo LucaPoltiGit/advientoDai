@@ -87,6 +87,7 @@ private fun EggPicture(id: EasterEggId) {
         EasterEggId.ClapCat -> EggSprite.ClapCat
         EasterEggId.Owl -> EggSprite.Owl
         EasterEggId.Orange -> EggSprite.Orange
+        EasterEggId.Cassie -> EggSprite.Cassie
         EasterEggId.Coffee, EasterEggId.Burger, EasterEggId.ImpatientDoor -> null
     }
     when {

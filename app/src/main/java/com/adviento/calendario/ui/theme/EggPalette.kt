@@ -98,6 +98,15 @@ object EggPalette {
     val flyShade = Color(0xFF24262B)
     val flyWing = Color(0x99D9EEF7)
 
+    val apple = Color(0xFFB8161A)
+    val appleShade = Color(0xFF8C1113)
+    val appleShine = Color(0xFFF7D9C4)
+    val stem = Color(0xFF51352A)
+    val soap = Color(0xFFFFD5DF)
+    val soapShade = Color(0xFFE8B5C4)
+    val bubble = Color(0xCCD6ECF7)
+    val bubbleRim = Color(0xFF8FC3E3)
+
     val heart = Color(0xFFE0566B)
     val party = listOf(
         Color(0xFFFFB3C7),

@@ -16,6 +16,8 @@ enum class EggClip(val file: String, val fallbackMillis: Long, val startMillis: 
     Applause("gato_aplauso.mp3", 6_630, startMillis = 170),
     Cafecito("cafecito.mp3", 13_800),
     Perfecto("pefeto.mp3", 16_300),
+    CassieBubbles("cassie_burbujas.mp3", 5_510),
+    CassieMunch("cassie_comiendo.mp3", 5_510),
 }
 
 /** Un audio en curso. */

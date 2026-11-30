@@ -13,9 +13,12 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
@@ -37,8 +40,8 @@ private sealed interface SheetImage {
 }
 
 /**
- * Dibuja un solo cuadro de [sheet] y avanza al siguiente mientras [playing]. Se ve nítido (pixel art),
- * entra completo en el espacio disponible y apoyado abajo. Si falta el archivo se ve [fallback].
+ * Dibuja un solo cuadro de [sheet] y avanza al siguiente mientras [playing]. Se ve nítido (pixel art,
+ * salvo [SpriteSheet.smooth]), entra completo en el espacio disponible y apoyado abajo. Si falta el archivo se ve [fallback].
  * Con animaciones reducidas queda en el primer cuadro.
  */
 @Composable
@@ -71,23 +74,49 @@ fun SpriteAnimation(
         SheetImage.Loading -> Box(modifier)
         SheetImage.Missing -> Box(modifier.then(semantics)) { fallback() }
         is SheetImage.Ready -> Canvas(modifier.then(semantics).fillMaxSize()) {
-            val fit = min(size.width / sheet.frameWidth, size.height / sheet.frameHeight)
-            val width = (sheet.frameWidth * fit).roundToInt()
-            val height = (sheet.frameHeight * fit).roundToInt()
-            val left = ((size.width - width) / 2).roundToInt()
-            val top = (size.height - height).roundToInt()
-            val mirror = faceRight != sheet.facesRight
-            scale(scaleX = if (mirror) -1f else 1f, scaleY = 1f) {
-                drawImage(
-                    image = current.bitmap,
-                    srcOffset = IntOffset(frame.coerceIn(0, sheet.frames - 1) * sheet.frameWidth, 0),
-                    srcSize = IntSize(sheet.frameWidth, sheet.frameHeight),
-                    dstOffset = IntOffset(left, top),
-                    dstSize = IntSize(width, height),
-                    filterQuality = FilterQuality.None,
-                )
-            }
+            drawSpriteFrame(sheet, current.bitmap, frame, Offset.Zero, size, mirror = faceRight != sheet.facesRight)
         }
+    }
+}
+
+/** La tira de [sheet] ya cargada, o `null` mientras carga o si falta el archivo. */
+@Composable
+fun rememberSpriteBitmap(sheet: SpriteSheet): ImageBitmap? {
+    val context = LocalContext.current
+    val image by produceState<SheetImage>(SheetImage.Loading, sheet.asset) {
+        value = loadSheet(context, sheet.asset)
+    }
+    return (image as? SheetImage.Ready)?.bitmap
+}
+
+/**
+ * Dibuja el cuadro [frame] de [sheet] dentro del rectángulo [topLeft]/[area]: entra completo,
+ * centrado y apoyado abajo. [mirror] lo da vuelta de izquierda a derecha.
+ */
+fun DrawScope.drawSpriteFrame(
+    sheet: SpriteSheet,
+    bitmap: ImageBitmap,
+    frame: Int,
+    topLeft: Offset,
+    area: Size,
+    mirror: Boolean = false,
+    alpha: Float = 1f,
+) {
+    val fit = min(area.width / sheet.frameWidth, area.height / sheet.frameHeight)
+    val width = (sheet.frameWidth * fit).roundToInt()
+    val height = (sheet.frameHeight * fit).roundToInt()
+    val left = (topLeft.x + (area.width - width) / 2).roundToInt()
+    val top = (topLeft.y + area.height - height).roundToInt()
+    scale(scaleX = if (mirror) -1f else 1f, scaleY = 1f, pivot = Offset(left + width / 2f, top + height / 2f)) {
+        drawImage(
+            image = bitmap,
+            srcOffset = IntOffset(frame.coerceIn(0, sheet.frames - 1) * sheet.frameWidth, 0),
+            srcSize = IntSize(sheet.frameWidth, sheet.frameHeight),
+            dstOffset = IntOffset(left, top),
+            dstSize = IntSize(width, height),
+            alpha = alpha,
+            filterQuality = if (sheet.smooth) FilterQuality.Medium else FilterQuality.None,
+        )
     }
 }
 

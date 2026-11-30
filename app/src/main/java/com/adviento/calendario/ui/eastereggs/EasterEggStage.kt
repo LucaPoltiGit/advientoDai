@@ -20,6 +20,7 @@ import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.eggs.AlexaEgg
 import com.adviento.calendario.ui.eastereggs.eggs.BurgerEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CassieEgg
 import com.adviento.calendario.ui.eastereggs.eggs.ClapCatEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CoffeeEgg
 import com.adviento.calendario.ui.eastereggs.eggs.OrangeEgg
@@ -98,6 +99,7 @@ fun EasterEggStage(
             EasterEggId.Burger -> BurgerEgg(effects.playClip, found, Modifier.align(Alignment.BottomStart))
             EasterEggId.Owl -> OwlEgg(effects.onSound, found, Modifier.align(Alignment.BottomEnd))
             EasterEggId.Orange -> OrangeEgg(effects.onSound, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Cassie -> CassieEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.ImpatientDoor -> Unit
         }
     }
