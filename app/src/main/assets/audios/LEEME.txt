@@ -11,5 +11,9 @@ Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
   pefeto.mp3        -> la hamburguesa
   cassie_burbujas.mp3 -> Cassie lavándose con el jabón (se lava lo que dure el audio)
   cassie_comiendo.mp3 -> Cassie comiendo la manzana
+  pelotuda.mp3      -> los auriculares (ASMR); el original era Ogg Opus y se pasó a mp3
+  le_chupa.mp3      -> el carpincho cuando agarra el mate
+  oscar.mp3         -> Oscar, la oveja (habla lo que dure el audio)
+  pedrope.mp3       -> el equipo de música de Pedro (boliche lo que dure el audio)
 
 Si falta alguno, la app funciona igual con duraciones por defecto.

@@ -8,6 +8,8 @@ import com.adviento.calendario.domain.repository.VideoState
 import com.adviento.calendario.domain.repository.EasterEggRepository
 import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
+import com.adviento.calendario.domain.repository.TreeRepository
+import com.adviento.calendario.model.TreeState
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.model.AdventProgress
 import com.adviento.calendario.model.AppSettings
@@ -83,3 +85,13 @@ class FakeDayVideoRepository(var states: Map<Int, List<VideoState>> = emptyMap()
     }
 }
 
+
+class FakeTreeRepository : TreeRepository {
+    override val state = MutableStateFlow(TreeState())
+    var failWrites = false
+
+    override suspend fun update(transform: (TreeState) -> TreeState) {
+        if (failWrites) throw IOException("sin espacio")
+        state.update(transform)
+    }
+}

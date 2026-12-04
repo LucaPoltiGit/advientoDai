@@ -43,6 +43,11 @@ object EggPalette {
     val spark = Color(0xFFFFD84D)
     val flash = Color(0xFFFFFFFF)
 
+    /** Marco del celular de la mini pantalla de Encontrados. */
+    val phoneBezel = Color(0xFF23282B)
+    val phoneBezelEdge = Color(0xFF3A4246)
+    val phoneScrim = Color(0xCC111518)
+
     val roma = Color(0xFFCFA57E)
     val romaShade = Color(0xFFB0875F)
     val romaLight = Color(0xFFEBD3B8)
@@ -115,4 +120,25 @@ object EggPalette {
         Color(0xFFA7D3F5),
         Color(0xFFD3B8F5),
     )
+
+    /** Luces de boliche del parlante de Pedro. */
+    val disco = listOf(
+        Color(0xFFFF2E93),
+        Color(0xFF00E5FF),
+        Color(0xFFFFE600),
+        Color(0xFF7CFF4F),
+        Color(0xFF9D4DFF),
+        Color(0xFFFF7A1A),
+    )
+    val discoDark = Color(0x8C0D0221)
+
+    val pianoBody = Color(0xFF2B1D1A)
+    val pianoBodyShine = Color(0xFF5A3C33)
+    val pianoFelt = Color(0xFFA3283A)
+    val pianoWhite = Color(0xFFFFFDF7)
+    val pianoWhitePressed = Color(0xFFE6DCCB)
+    val pianoBlack = Color(0xFF1A1718)
+    val pianoBlackPressed = Color(0xFF4A4245)
+    val pianoGap = Color(0xFF8B8178)
+    val note = Color(0xFFE85A8A)
 }

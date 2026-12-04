@@ -19,6 +19,15 @@ enum class EasterEggId {
     Orange,
     Cassie,
 
+    // v2 (parte 3).
+    Headphones,
+    DancingCat,
+    Capybara,
+    Sheep,
+    Raccoon,
+    Piano,
+    Sunflower,
+
     /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
     ImpatientDoor,
     ;

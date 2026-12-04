@@ -30,6 +30,22 @@ class SilentClipSessionTest {
     }
 
     @Test
+    fun `cortarlo termina antes de tiempo`() = runTest {
+        val session = SilentClipSession(EggClip.Pedrope.fallbackMillis)
+        var ended = false
+        launch {
+            session.awaitEnd()
+            ended = true
+        }
+        advanceTimeBy(1_000)
+        runCurrent()
+        assertFalse(ended)
+        session.stop()
+        runCurrent()
+        assertTrue(ended)
+    }
+
+    @Test
     fun `cada audio tiene una duracion de reemplazo`() {
         assertEquals(3_000, EggClip.MalaPersona.fallbackMillis)
         assertEquals(20_000, EggClip.Uiiai.fallbackMillis)

@@ -3,6 +3,14 @@ package com.adviento.calendario
 import android.content.Context
 import com.adviento.calendario.core.constants.CALENDAR_ASSET
 import com.adviento.calendario.core.constants.CALENDAR_YEAR
+import com.adviento.calendario.core.constants.FORCE_UNLOCK_TREE_TAB
+import com.adviento.calendario.core.constants.TESTER_TREE_STATE_FILE
+import com.adviento.calendario.core.constants.TREE_STATE_FILE
+import com.adviento.calendario.data.progress.treeDataStore
+import com.adviento.calendario.data.tree.DataStoreTreeRepository
+import com.adviento.calendario.data.tree.SwitchingTreeRepository
+import com.adviento.calendario.domain.repository.TreeRepository
+import com.adviento.calendario.domain.tree.TreeUnlockPolicy
 import com.adviento.calendario.data.content.JsonContentRepository
 import com.adviento.calendario.data.eastereggs.DataStoreEasterEggRepository
 import com.adviento.calendario.data.progress.easterEggDataStore
@@ -70,6 +78,15 @@ class AppContainer(context: Context) {
     private val realDoorAccess: DoorAccess = ClockDoorAccess(clock, unlockPolicy)
     private val realProgress: ProgressRepository by lazy {
         DataStoreProgressRepository(progressDataStore(dataFile("progress.json"), ioScope))
+    }
+    private val realTree: TreeRepository by lazy {
+        DataStoreTreeRepository(treeDataStore(dataFile(TREE_STATE_FILE), ioScope))
+    }
+    val treeUnlockPolicy = TreeUnlockPolicy(FORCE_UNLOCK_TREE_TAB)
+
+    /** La pestaña del arbolito aparece cuando se habilita la puerta del 8 (o la del Tester, si se usa). */
+    val treeTabVisible: Flow<Boolean> by lazy {
+        calendar.doorAccess.unlockedDays.map(treeUnlockPolicy::isTabVisible).distinctUntilChanged()
     }
 
     val contentRepository: ContentRepository = JsonContentRepository(
@@ -153,10 +170,11 @@ class AppContainer(context: Context) {
             CalendarSession(
                 SwitchingProgressRepository(realProgress, tester.session.progressRepository, usingTesterData),
                 SwitchingDoorAccess(realDoorAccess, tester.session.doorAccess, usingTesterData),
+                SwitchingTreeRepository(realTree, tester.session.treeRepository, usingTesterData),
                 clock,
             )
         } else {
-            CalendarSession(realProgress, realDoorAccess, clock)
+            CalendarSession(realProgress, realDoorAccess, realTree, clock)
         }
     }
 
@@ -166,7 +184,9 @@ class AppContainer(context: Context) {
             testerSettingsDataStore(dataFile("tester_settings.json"), ioScope),
         )
         val progress = DataStoreProgressRepository(progressDataStore(dataFile("tester_progress.json"), ioScope))
-        TesterContainer(settings, CalendarSession(progress, TesterDoorAccess(settings, realDoorAccess, unlockPolicy), clock))
+        val tree = DataStoreTreeRepository(treeDataStore(dataFile(TESTER_TREE_STATE_FILE), ioScope))
+        val doors = TesterDoorAccess(settings, realDoorAccess, unlockPolicy)
+        TesterContainer(settings, CalendarSession(progress, doors, tree, clock))
     }
 
     private companion object {
@@ -179,6 +199,7 @@ class AppContainer(context: Context) {
 class CalendarSession(
     val progressRepository: ProgressRepository,
     val doorAccess: DoorAccess,
+    val treeRepository: TreeRepository,
     clock: AppClock,
 ) {
     val openDoor = OpenDoorUseCase(progressRepository, doorAccess, clock)

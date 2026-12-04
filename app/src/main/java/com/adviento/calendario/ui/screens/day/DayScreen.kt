@@ -14,6 +14,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -42,6 +46,7 @@ import com.adviento.calendario.ui.screens.day.components.CodeEntryCard
 import com.adviento.calendario.ui.screens.day.components.HintCard
 import com.adviento.calendario.ui.screens.day.components.PhraseBlock
 import com.adviento.calendario.ui.screens.day.components.RevealedContent
+import com.adviento.calendario.ui.screens.day.components.TreeKitCard
 import com.adviento.calendario.ui.screens.day.components.VoucherBox
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
@@ -57,6 +62,7 @@ data class DayActions(
     val onGameSound: (SoundEffect) -> Unit = {},
     val onPlayVideo: () -> Unit = {},
     val onVideoClosed: () -> Unit = {},
+    val onOpenTree: () -> Unit = {},
 )
 
 @Composable
@@ -120,6 +126,7 @@ private fun DayContent(state: DayUiState.Ready, actions: DayActions) {
                 )
             }
         }
+        var vouchersShown by rememberSaveable { mutableStateOf(false) }
         Column(Modifier.padding(start = Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
             day.phrase?.let { PhraseBlock(it) }
             HintCard(
@@ -129,7 +136,22 @@ private fun DayContent(state: DayUiState.Ready, actions: DayActions) {
                 onSolved = actions.onHintSolved,
                 onSound = actions.onGameSound,
             )
-            VoucherBox(state.progress.vouchers, state.vouchersSpinning, actions.onVoucherBoxOpened, onSound = actions.onGameSound)
+            VoucherBox(
+                vouchers = state.progress.vouchers,
+                spinning = state.vouchersSpinning,
+                onOpen = actions.onVoucherBoxOpened,
+                onSound = actions.onGameSound,
+                spinsRoulette = state.spinsRoulette,
+                bonusCount = state.bonusVouchers,
+                treeInvitation = state.treeInvitation,
+                onOpenTree = actions.onOpenTree,
+                onAllShown = { vouchersShown = true },
+            )
+            // Los adornos salen del regalo: aparecen apenas se terminan de mostrar los vales.
+            val kit = state.treeKit
+            if (kit != null && vouchersShown && !state.treeInvitation) {
+                TreeKitCard(kit, actions.onOpenTree)
+            }
             if (state.progress.isRevealed) {
                 RevealedContent(day.drawing, state.video, actions.onPlayVideo, Modifier.bringIntoViewRequester(revealed))
             } else {

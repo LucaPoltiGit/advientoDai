@@ -9,7 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 
 @Composable
-fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
+fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit, onOpenTree: () -> Unit) {
     val viewModel: DayViewModel = viewModel(
         key = "day-$day",
         factory = viewModelFactory {
@@ -43,6 +43,7 @@ fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
             onGameSound = viewModel::onGameSound,
             onPlayVideo = viewModel::onPlayVideo,
             onVideoClosed = viewModel::onVideoClosed,
+            onOpenTree = onOpenTree,
         ),
     )
 }

@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -15,6 +16,7 @@ import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
 import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.found.FoundNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
+import com.adviento.calendario.ui.screens.tree.TreeNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
 
 @Composable
@@ -33,7 +35,20 @@ fun AppNavHost(
                 onOpenTester = if (BuildConfig.DEBUG) ({ navController.navigate(TesterRoute) }) else null,
             )
         }
-        composable<DayRoute> { entry -> DayNavigation(container, entry.toRoute<DayRoute>().day, onBack = back) }
+        composable<DayRoute> { entry ->
+            DayNavigation(
+                container = container,
+                day = entry.toRoute<DayRoute>().day,
+                onBack = back,
+                // Como la barra, pero sin guardar el día: al volver al calendario se ve la grilla.
+                onOpenTree = {
+                    navController.navigate(TreeRoute) {
+                        popUpTo(navController.graph.findStartDestination().id)
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
         composable<AlbumRoute> { AlbumNavigation(container, onOpenDrawing = { navController.navigate(DrawingRoute(it)) }) }
         composable<DrawingRoute> { entry ->
             DrawingNavigation(container, entry.toRoute<DrawingRoute>().day, onBack = back)
@@ -41,6 +56,7 @@ fun AppNavHost(
         composable<SettingsRoute> { SettingsNavigation(container, onBack = back) }
         composable<VouchersRoute> { VouchersNavigation(container) }
         composable<FoundRoute> { FoundNavigation(container) }
+        composable<TreeRoute> { TreeNavigation(container) }
         if (BuildConfig.DEBUG) {
             composable<TesterRoute> { TesterNavigation(container, onBack = { navController.popBackStack() }) }
         }

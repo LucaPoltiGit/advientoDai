@@ -1,13 +1,55 @@
-# Estado y decisiones — 2026-11-30
+# Estado y decisiones — 2026-12-03
 
 ## Estado
-**Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). Falta: subir los videos que faltan el 5/12, la prueba final y la instalación firmada en el celular.
-- Barra inferior: Calendario, Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
+**Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). La versión 1.0.1 ya está instalada en su celular y la está usando (etapa 1).
+**Actualización v2 (3/12/2026, versión 1.1.0):** arbolito, mini pantalla de los easter eggs y 7 easter eggs nuevos (parte 3) hechos; falta subir los videos que faltan el 5/12 e instalar la actualización antes del 8/12. Especificación: `docs/especificaci_n_actualizaci_n_v2_arbolito_visor_easter_eggs.md`.
+- Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
+- APK final (30/11/2026): `./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk`, versión 1.1.0 (`versionCode` 3; la 1.0.1 era el 2), sin Tester. Se firma con `adviento.jks` en `../adviento-firma/` (fuera de Git, con su `LEEME.txt`); los datos van en `local.properties` (`release.storeFile` relativo a la raíz, sin `E:` porque lint lo marca). Sin la clave se arma sin firmar. **La clave hay que conservarla**: un APK nuevo solo se instala encima (sin perder el progreso) si tiene la misma firma; para cada actualización, subir `versionCode`.
+- La de prueba se instala aparte (`com.adviento.calendario.prueba`, "Adviento (prueba)", nombre en `src/debug/res/values/strings.xml`): conviven en el mismo celular con progreso separado.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
-- Contexto: `paso_a_paso_y_prompts_para_claude_code.md` e `ideas_y_prompt_de_easter_eggs.md` en la raíz del repo
+- Contexto: `paso_a_paso_y_prompts_para_claude_code.md` e `ideas_y_prompt_de_easter_eggs.md` en `docs/listo/` (etapa 1, ya hecha)
   (otros textos los nombran `paso_a_paso_prompts.md` y `easter_eggs.md`).
+
+## Actualización v2 — Arbolito (3/12/2026)
+- **Sin tocar lo guardado:** mismo `applicationId` y misma firma. El arbolito vive en `tree.json` (`TreeState`); el del Tester, en `tester_tree.json`, que también se borra al resetear el Tester. `progress.json`, `eggs.json` y `app_settings.json` no cambian.
+- **Pestaña:** aparece cuando se habilita la puerta del 8 (`TreeUnlockPolicy.isTabVisible`, con el mismo reloj que las puertas, así el Tester simulando el 8 o un día posterior también la muestra). Hasta entonces la barra queda igual que en la 1.0.1. `FORCE_UNLOCK_TREE_TAB` (`core/constants/TreeConstants.kt`) la muestra con todos los paquetes para probar; **tiene que quedar en `false` para el APK final**.
+- **Paquetes:** del 8 al 24, uno por día, y se gana **al abrir la puerta de ese día** (aunque se abra tarde; decisión de la persona a cargo). Cada uno trae 5 bolitas, 1 color de guirnalda y 1 de luces. Orden en `domain/tree/TreeCatalog.kt`: 8 navidad, 9 gatitos, 10 fruta, 11 caramelo, 12 animales, 13 flores, 14 estaciones, 15 comida, 16 lanas, 17 deporte, 18 verdura, 19 cuadriculado, 20 instrumentos, 21 mar, 22 espacio, 23 cuadros, 24 navidad2 ("Nochebuena"). El 24 la guirnalda es arcoíris y las luces son de colores.
+- **En la puertita:** cuando abre la caja de regalo del día, abajo aparece "Para el arbolito" con las 5 bolitas, los colores nuevos y "Ir al arbolito" (`day/components/TreeKitCard.kt`).
+- **Solo en el árbol** (pedido de la persona a cargo): bolitas, guirnalda y luces van sobre el pino, con un margen chico (`TreeGeometry.isOnTree`, misma silueta que el dibujo). Una bolita tocada o soltada en la pared no se cuelga o vuelve a su lugar; de un trazo quedan solo los tramos sobre el pino. El lienzo pide excluir el gesto de "atrás" del sistema, pero Android solo lo respeta en los últimos ~200 dp de cada borde: un trazo que arranca pegado al borde más arriba igual vuelve atrás.
+- **Bolitas:** `assets/tree/ornaments/<paquete>_<1..5>.webp` (192 px, fondo transparente), sacadas de las hojas de 5 con `scripts/extraer_bolas.py` (originales en `cosas son terminar/imagenes/listo/arbolito/`). Cada bolita se cuelga **una sola vez**: sale de la bandeja y vuelve si se borra (propuesta de Claude). Se pueden arrastrar para moverlas.
+- **Guirnalda y luces:** lápiz libre (lo que se dibuja queda). Guirnalda de lamé en 3 grosores; luces con un solo grosor, lamparitas cada tanto que titilan cada una a su ritmo (quietas con animaciones reducidas). Coordenadas de 0 a 1 sobre un lienzo de proporción fija (`TreeGeometry.ASPECT`), así no se corren entre pantallas.
+- **Goma y Deshacer:** la goma saca lo que esté más arriba donde se toca. Deshacer vuelve atrás colocar, mover, dibujar y borrar (hasta 50 pasos, solo mientras está abierta la pantalla). Todo se guarda solo.
+- **Luces y cuarto:** botón para prender/apagar las luces y otro para apagar la luz del cuarto. A oscuras, el pino y los adornos se oscurecen, las luces brillan más, tiñen la pared con su color y la estrella brilla.
+- **Paquete nuevo:** al entrar con paquetes sin ver, un cartel muestra sus bolitas y los colores que estrena (`TreeState.seenKits`).
+- Diseño: pino vectorial propio de 5 pisos inspirado en `Arbol 1.jpg` (`components/PineTree.kt`), living con pared a rayas y piso de madera; colores en `ui/theme/TreeColors.kt`.
+
+## Actualización v2 — Vales especiales (3/12/2026)
+- **Día 8:** la caja no gira la ruleta. Dice "¡Es momento de armar el arbolito!", guarda un vale de cada uno de los 7 tipos y a los 3,5 s (o con "Ir al arbolito") lleva a la pestaña del arbolito; al volver al día se ven los 7 vales.
+- **Día 24:** gira la ruleta como siempre y suma, además, un vale de cada tipo. La ruleta muestra solo lo que salió al girar.
+- Reglas en `domain/usecase/VoucherPlan.kt`, aplicadas en `DrawVouchersUseCase`.
+
+## Actualización v2 — Mini pantalla de Encontrados (3/12/2026)
+- Tocar un easter egg ya encontrado abre un celular dibujado con ese easter egg jugable, igual que en el calendario: destello, lluvia y fiesta del uiiai quedan dentro del marco. No guarda nada (ni encontrados ni el uiiai). "Otra vez" lo reinicia; tocar afuera o "Cerrar" lo cierra y corta los audios.
+- La puerta impaciente se prueba con una puerta cerrada: toc-toc con cada toque y una frase con tres seguidos.
+- Los que no se encontraron siguen sin abrir nada. Código: `ui/screens/found/components/EggSimulatorDialog.kt` e `ImpatientDoorDemo.kt`; el fondo de la fiesta pasó a `ui/eastereggs/PartyColor.kt`.
+
+## Actualización v2 — Easter eggs nuevos (parte 3, 3/12/2026)
+Ahora son 24 en Encontrados (23 en el sorteo más la puerta impaciente). Imágenes preparadas con `scripts/preparar_easter_eggs_v2.py` desde los originales, ahora en `cosas son terminar/imagenes/listo/easter_eggs_v2/` (separa los cuadros de cada hoja, saca el fondo y arma tiras WebP en `assets/eggs/anim/`).
+- **ASMR** (`Headphones`): auriculares rosas; al tocarlos suena `pelotuda.mp3` y alternan los cuadros "vibrando" y "saltando con notas" hasta que termina. El audio venía en Ogg Opus con nombre .mp3: se pasó a mp3 de verdad.
+- **Gato baile** (`DancingCat`): gato blanco sentado (`gato_blanco.webp`, de `gato.jpg`); al tocarlo se cambia por `gato_baile.gif` 10 s (dos vueltas del GIF).
+- **Le chupa** (`Capybara`): carpincho echado que pestañea (a veces lento, con sueño) y el mate en la otra punta. Se lo da tocando o arrastrando el mate: suena `le_chupa.mp3` y toma (cuadros de `tomando.png`) unos 5 s; después el mate vuelve.
+- **Oscar** (`Sheep`): oveja de boina que pasea libre, cada tanto se agacha, come pasto y mastica. Al tocarla se queda quieta "hablando" (cuadros de masticar) mientras suena `oscar.mp3`. Los cuadros están alineados por la cola.
+- **Pedrope** (`Raccoon`): mapache que pasea libre y cada tanto se sienta (y a veces ladea la cabeza). En la punta, el equipo de música: al tocarlo suena `pedrope.mp3`, Pedro se cambia por el GIF en el círculo (`pedro_baile.webp`, sin el fondo negro y más liviano) y la pantalla se llena de luces de boliche (`DiscoOverlay`, efecto de pantalla completa como la lluvia; en la mini pantalla queda dentro del marco). Tocar el parlante otra vez lo corta; si el escenario desaparece, las luces se apagan.
+- **Piano** (`Piano`): una octava de do a do con sostenidos (8 blancas, 5 negras), dibujado. Cada tecla suena al apoyarla (sonido sintetizado `SoundEffect.Piano*`, respeta el silencio) y se pueden tocar varias a la vez.
+- **Planta** (`Sunflower`): girasol que baila contento y una regadera. Al llevarla encima (arrastrando o tocando) la inclina, riega, y el girasol se preocupa, llora y se marchita. Queda marchito hasta la próxima apertura (en la mini pantalla, "Otra vez" lo revive). Sin sonido (no se pidió).
+- Un audio mudo (sonido apagado o sin archivo) ahora también se puede cortar antes de tiempo (`SilentClipSession`).
+
+## Cómo sumar un easter egg nuevo
+- Agregarlo a `EasterEggId` (antes de `ImpatientDoor`): entra solo en el sorteo (`sessionEggs`, sin repetir el anterior) y en Encontrados.
+- Textos en `EggTexts.kt` y `strings.xml`; dibujo de la tarjeta en `FoundCard.EggPicture`; el personaje en `ui/eastereggs/eggs/` y su caso en `EasterEggStage` (así anda también en la mini pantalla). Recursos en `assets/eggs/` y `assets/audios/`.
+- Los nombres de `EasterEggId` se guardan en `eggs.json`: no renombrar los que ya existen.
 
 ## Reglas implementadas (Paso 1)
 - Una puerta abierta sigue abierta aunque después se atrase el reloj.
@@ -26,14 +68,14 @@
 
 ## Reglas implementadas (Paso 3)
 - Álbum: solo dibujos revelados, en orden de día. Nota (en blanco = sin nota) y foto de la galería con permiso persistente; ambas solo para dibujos revelados.
-- Vales (rediseño 2026-11-28): no van en `calendario.json`. Al abrir la puerta aparece una caja; al tocarla gira una ruleta 1·2·3 y salen esa cantidad de vales al azar entre los 7 tipos (pueden repetirse): matecito, masaje, 5 minutos de puntitos sin quejarte, peli que quieras ver, actividad sin celulares, juego de mesa y comidita que quieras (`model/VoucherKind.kt`, textos en `strings.xml`). Se guardan apenas salen (`DayProgress.vouchers`); volver a entrar muestra los mismos.
+- Vales (rediseño 2026-11-28; el 8 y el 24 tienen vales extra, ver "Vales especiales"): no van en `calendario.json`. Al abrir la puerta aparece una caja; al tocarla gira una ruleta 1·2·3 y salen esa cantidad de vales al azar entre los 7 tipos (pueden repetirse): matecito, masaje, 5 minutos de puntitos sin quejarte, peli que quieras ver, actividad sin celulares, juego de mesa y comidita que quieras (`model/VoucherKind.kt`, textos en `strings.xml`). Se guardan apenas salen (`DayProgress.vouchers`); volver a entrar muestra los mismos.
 - Pestaña Vales: tarjetas "VALE POR:" agrupadas por tipo con sello xN, botón Canjear con confirmación (resta uno, no se deshace; `AdventProgress.redeemedVouchers`) y "!" con la cláusula de uso responsable. Besos y abrazos son infinitos (∞): se confirman y tiran corazones, pero no se restan. Un tipo en 0 desaparece.
 - Tester: muestra los vales del día y "Volver a tirar la ruleta" (cierra la caja otra vez).
 - Imágenes con Coil desde `assets/`; si falta el archivo se ve el marcador de lugar.
 - La pestaña Stickers y el pack de WhatsApp se quitaron por decisión de la persona a cargo.
 
 ## Reglas implementadas (Paso 5: easter eggs)
-- Cada apertura de la app (no al rotar) sortea uno de los 16 del sorteo, distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
+- Cada apertura de la app (no al rotar) sortea uno de los del sorteo (23 desde la v2), distinto del anterior (`domain/eastereggs/`). Se guarda en `eggs.json` junto con los encontrados.
 - Aparecen solo en el calendario, en un escenario al pie de la grilla (no tapan puertas), pegado al borde de abajo de la pantalla aunque sobre lugar. Al completar la interacción quedan encontrados. Gatos con nombre: **Pistacho** (negro, más chiquito, ojos verdes) y **Almendra** (naranja y blanca).
   - Pistacho: se asoma desde abajo con el Lottie y mira para los costados (después de la subida repite desde el cuadro 24); al tocarlo sale corriendo con su tira de sprites.
   - Palomita: alterna entre picotear y caminar (tiras de sprites); al tocarla entra Almendra corriendo y se la lleva.
@@ -54,7 +96,7 @@
 - Los que tienen audio quedan encontrados apenas se los toca (antes la abuela y Alexa recién contaban al terminar el audio, y si se cambiaba de pestaña no se guardaban).
 - Audios en `app/src/main/assets/audios/` (ver `LEEME.txt`). Respetan el silencio de la app; si falta un archivo o el sonido está apagado, todo dura lo mismo sin sonido (`sound/EggClips.kt`).
 - Puerta impaciente (reactiva): 3 toques en 2,5 s sobre la misma puerta bloqueada → frase graciosa. El aviso de puerta bloqueada es un cartel no modal que se cierra solo, para poder seguir tocando.
-- Pestaña Encontrados: los 17, con silueta y pista para los que faltan. Nombres, textos y pistas en `ui/eastereggs/EggTexts.kt` (los usa también el Tester).
+- Pestaña Encontrados: todos (24 desde la v2), con silueta y pista para los que faltan. Nombres, textos y pistas en `ui/eastereggs/EggTexts.kt` (los usa también el Tester).
 - Personajes vectoriales con contorno, sombras y partes animadas por separado (patas, colas, antenas, boca, ojos) en `ui/eastereggs/art/`. Se reemplazan dejando `assets/eggs/<archivo>.webp` (nombres en `ui/eastereggs/EggSprite.kt`); con imagen propia se pierden las partes animadas por separado, pero se mantienen los movimientos de conjunto.
 - Con animaciones del sistema desactivadas: sin movimientos de reposo, reacciones instantáneas y destello más suave.
 - Tester: elegir qué easter egg mostrar (vuelve al calendario, lo arma de cero y baja hasta él; el chip del actual queda marcado) y reiniciar encontrados (también duerme al uiiai).
@@ -63,11 +105,11 @@
 - Recursos de trabajo: `cosas son terminar/` es local y está en `.gitignore`. Lo que ya se copió a la app va a `audios/listo/` e `imagenes/listo/`.
 
 ## Reglas implementadas (Paso 6: pistas y minijuegos)
-- Fuente: `docs/pistas_y_escondites_24_d_as.md` (escondites y textos) y `docs/especificaci_n_de_minijuegos_8_puzzles.md` (juegos).
+- Fuente: `docs/listo/pistas_y_escondites_24_d_as.md` (escondites y textos) y `docs/listo/especificaci_n_de_minijuegos_8_puzzles.md` (juegos).
 - La pista de cada día es `DayHint` (`model/DayHint.kt`), con `"type"` en `calendario.json`: 8 adivinanzas (`riddle`: versos, pista extra y escondite), 8 ahorcados (`hangman`: palabra, ayuda y escondite) y 8 puzzles (`puzzle`: juego, nivel y escondite). Días 1, 4, 7… adivinanza; 2, 5, 8… puzzle; 3, 6, 9… ahorcado.
 - Resolver queda guardado en `DayProgress.hintSolvedAt` (`SolveHintUseCase`) y suena una campanita. Volver a entrar muestra el escondite directo.
 - Adivinanza: versos y botón "Ver pista extra". El escondite nunca se muestra (decisión de la persona a cargo); pedir la pista extra es lo que se guarda.
-- Ahorcado: teclado de 27 letras (con Ñ), los espacios ya visibles, 6 errores. En vez de ahorcado, un muñeco de nieve que pierde gorro, brazos, bufanda y nariz y se derrite (`hint/MeltingSnowman.kt`). Al perder no se muestra la palabra: "Volver a intentar" reinicia sin castigo. Al ganar aparece el escondite.
+- Ahorcado: la "Ayuda:" se ve solo en la de prueba; en la final no (decisión de la persona a cargo, 30/11/2026, versión 1.0.1). Teclado de 27 letras (con Ñ), los espacios ya visibles, 6 errores. En vez de ahorcado, un muñeco de nieve que pierde gorro, brazos, bufanda y nariz y se derrite (`hint/MeltingSnowman.kt`). Al perder no se muestra la palabra: "Volver a intentar" reinicia sin castigo. Al ganar aparece el escondite.
 - Puzzles (`components/puzzle/PuzzleHost.kt`), todos con "Reiniciar tablero", vibración y sonido al acertar:
   - Rompecabezas de intercambio: 3×3 (día 2) y 4×4 con "Ver guía" 2 s (día 14). Arranca sin piezas en su lugar. Imagen: ilustración propia vectorial (noche de nieve con casita, arbolito, regalos, Pistacho y Almendra, `WinterScene.kt`), por decisión de la persona a cargo para no spoilear dibujos.
   - Memotest: 6 pares (día 5) y 8 pares (día 17), con íconos dibujados (gatos, corazón, estrella, mate, fardo, arbolito, regalo). Un par distinto se da vuelta a los 700 ms.
@@ -99,6 +141,7 @@
 - Verificado en el emulador (Android 15): alarma exacta para el 1/12 00:00, aviso de prueba recibido y alarma reprogramada después de reiniciar.
 
 ## Cómo cargar el contenido real
+- Bolitas del arbolito: hojas de 5 bolitas sobre fondo blanco → `python scripts/extraer_bolas.py <carpeta> app/src/main/assets/tree/ornaments`; el paquete de cada día en `TreeCatalog.kt` y su nombre en `strings.xml` (`tree_pack_*`).
 - Dibujos: cargados en `app/src/main/assets/drawings/dia_01.jpeg` … `dia_24.jpeg` (copiados de `cosas son terminar/Dibj/N.jpeg`), con títulos en `calendario.json`.
 - Animaciones de los easter eggs: `app/src/main/assets/eggs/anim/` (ver `EggAnimations.kt`).
 - Personajes de los easter eggs (opcional): `app/src/main/assets/eggs/<archivo>.webp`, con fondo transparente.
@@ -140,8 +183,8 @@ com.adviento.calendario/
 ├─ AdvientoApp.kt, AppContainer.kt, MainActivity.kt
 ├─ core/{helper,constants}
 ├─ model/
-├─ domain/{repository,usecase,time,minigames}
-├─ data/{content,progress,video}
+├─ domain/{repository,usecase,time,minigames,tree}
+├─ data/{content,progress,video,tree}
 ├─ domain/eastereggs, data/{eastereggs,settings}
 ├─ notifications/
 ├─ sound/

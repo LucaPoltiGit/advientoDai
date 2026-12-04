@@ -72,4 +72,23 @@ class VoucherUseCasesTest {
         assertTrue(RedeemVoucherUseCase(progress)(VoucherKind.Hugs))
         assertEquals(emptyMap<VoucherKind, Int>(), progress.progress.value.redeemedVouchers)
     }
+
+    @Test
+    fun `el 8 no gira la ruleta y trae un vale de cada tipo`() = runTest {
+        progress.progress.value = AdventProgress().with(8, DayProgress(openedAt = Instant.EPOCH))
+        assertEquals(VoucherKind.prizes, DrawVouchersUseCase(progress, Random(1))(8))
+        assertFalse(VoucherPlan.spinsRoulette(8))
+        assertTrue(VoucherPlan.invitesToTree(8))
+    }
+
+    @Test
+    fun `el 24 gira la ruleta y suma uno de cada tipo`() = runTest {
+        repeat(20) { seed ->
+            progress.progress.value = AdventProgress().with(24, DayProgress(openedAt = Instant.EPOCH))
+            val won = DrawVouchersUseCase(progress, Random(seed))(24).orEmpty()
+            assertTrue("$won", won.size - VoucherKind.prizes.size in 1..3)
+            assertEquals(VoucherKind.prizes, won.takeLast(VoucherKind.prizes.size))
+        }
+        assertTrue(VoucherPlan.spinsRoulette(24))
+    }
 }

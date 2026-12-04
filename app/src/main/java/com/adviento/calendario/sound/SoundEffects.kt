@@ -18,10 +18,19 @@ enum class SoundEffect {
 
     /** Minijuegos de las pistas: un tono por botón del Simón, acierto, error y pista resuelta. */
     Tone1, Tone2, Tone3, Tone4, Match, Miss, HintSolved,
+
+    /** Piano de los easter eggs: una octava de do a do, con los sostenidos. */
+    PianoC, PianoCSharp, PianoD, PianoDSharp, PianoE, PianoF, PianoFSharp, PianoG, PianoGSharp, PianoA, PianoASharp, PianoB, PianoHighC,
     ;
 
     companion object {
         val simonTones = listOf(Tone1, Tone2, Tone3, Tone4)
+
+        /** Las 13 teclas en orden, de do a do. */
+        val pianoKeys = listOf(
+            PianoC, PianoCSharp, PianoD, PianoDSharp, PianoE, PianoF, PianoFSharp,
+            PianoG, PianoGSharp, PianoA, PianoASharp, PianoB, PianoHighC,
+        )
         val voucherPops = listOf(VoucherPop1, VoucherPop2, VoucherPop3)
     }
 }

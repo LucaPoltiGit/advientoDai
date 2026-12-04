@@ -13,12 +13,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,6 +34,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -59,6 +64,11 @@ fun VoucherBox(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
     onSound: (SoundEffect) -> Unit = {},
+    spinsRoulette: Boolean = true,
+    bonusCount: Int = 0,
+    treeInvitation: Boolean = false,
+    onOpenTree: () -> Unit = {},
+    onAllShown: () -> Unit = {},
 ) {
     val reducedMotion = rememberReducedMotion()
     var landed by rememberSaveable { mutableStateOf(false) }
@@ -69,21 +79,23 @@ fun VoucherBox(
             color = MaterialTheme.colorScheme.primary,
         )
         when {
-            vouchers == null && !spinning -> ClosedBox(reducedMotion, onOpen)
+            treeInvitation -> TreeInvitation(onOpenTree)
+            vouchers == null && !spinning -> ClosedBox(reducedMotion, spinsRoulette, onOpen)
             spinning && !landed -> VoucherRoulette(
-                result = vouchers?.size,
+                // La ruleta muestra solo lo que salió de girar, sin los vales extra.
+                result = vouchers?.size?.minus(bonusCount),
                 reducedMotion = reducedMotion,
                 onLanded = { landed = true },
                 onSound = onSound,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
-            vouchers != null -> WonVouchers(vouchers, animate = spinning && !reducedMotion, onSound = onSound)
+            vouchers != null -> WonVouchers(vouchers, bonusCount > 0, animate = spinning && !reducedMotion, onSound = onSound, onAllShown = onAllShown)
         }
     }
 }
 
 @Composable
-private fun ClosedBox(reducedMotion: Boolean, onOpen: () -> Unit) {
+private fun ClosedBox(reducedMotion: Boolean, spinsRoulette: Boolean, onOpen: () -> Unit) {
     val wiggle by rememberInfiniteTransition(label = "caja").animateFloat(
         initialValue = 0f,
         targetValue = 0f,
@@ -117,7 +129,7 @@ private fun ClosedBox(reducedMotion: Boolean, onOpen: () -> Unit) {
                 .graphicsLayer { rotationZ = if (reducedMotion) 0f else wiggle },
         )
         Text(
-            stringResource(R.string.voucher_box_hint),
+            stringResource(if (spinsRoulette) R.string.voucher_box_hint else R.string.voucher_box_hint_special),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
         )
@@ -162,7 +174,14 @@ private fun GiftBox(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun WonVouchers(vouchers: List<VoucherKind>, animate: Boolean, onSound: (SoundEffect) -> Unit) {
+private fun WonVouchers(
+    vouchers: List<VoucherKind>,
+    withBonus: Boolean,
+    animate: Boolean,
+    onSound: (SoundEffect) -> Unit,
+    onAllShown: () -> Unit,
+) {
+    val allShown by rememberUpdatedState(onAllShown)
     var shown by rememberSaveable { mutableIntStateOf(if (animate) 0 else vouchers.size) }
     LaunchedEffect(vouchers) {
         while (shown < vouchers.size) {
@@ -170,6 +189,7 @@ private fun WonVouchers(vouchers: List<VoucherKind>, animate: Boolean, onSound: 
             onSound(SoundEffect.voucherPops[shown.coerceAtMost(SoundEffect.voucherPops.lastIndex)])
             shown++
         }
+        allShown()
     }
     Text(
         pluralStringResource(R.plurals.voucher_won, vouchers.size, vouchers.size),
@@ -182,12 +202,49 @@ private fun WonVouchers(vouchers: List<VoucherKind>, animate: Boolean, onSound: 
             }
         }
     }
+    if (withBonus) {
+        Text(stringResource(R.string.voucher_bonus_line), style = MaterialTheme.typography.bodyLarge)
+    }
     Text(
         stringResource(R.string.voucher_won_saved),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
+
+/** El 8: la caja invita a armar el arbolito y, a los pocos segundos, lleva a la pestaña. */
+@Composable
+private fun TreeInvitation(onOpenTree: () -> Unit) {
+    val open by rememberUpdatedState(onOpenTree)
+    LaunchedEffect(Unit) {
+        delay(TREE_REDIRECT_MILLIS)
+        open()
+    }
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        Icon(
+            painterResource(R.drawable.ic_nav_tree),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(72.dp),
+        )
+        Text(
+            stringResource(R.string.tree_invitation_title),
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+        )
+        Text(stringResource(R.string.tree_invitation_body), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        Button(onClick = onOpenTree, modifier = Modifier.heightIn(min = Spacing.touchTarget)) {
+            Text(stringResource(R.string.tree_open))
+        }
+    }
+}
+
+private const val TREE_REDIRECT_MILLIS = 3_500L
 
 @Preview(showBackground = true)
 @Composable

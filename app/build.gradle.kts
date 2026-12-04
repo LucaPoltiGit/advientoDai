@@ -21,10 +21,32 @@ android {
         applicationId = "com.adviento.calendario"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "1.1.0"
         buildConfigField("String", "VIDEOS_REPO", "\"${localProperties.getProperty("videos.repo", "")}\"")
         buildConfigField("String", "VIDEOS_TOKEN", "\"${localProperties.getProperty("videos.token", "")}\"")
+    }
+    // Firma de la versión final: la clave y sus datos viven en local.properties (fuera de Git).
+    val releaseStore = localProperties.getProperty("release.storeFile")?.let(rootProject::file)?.takeIf { it.isFile }
+    signingConfigs {
+        if (releaseStore != null) {
+            create("release") {
+                storeFile = releaseStore
+                storePassword = localProperties.getProperty("release.storePassword")
+                keyAlias = localProperties.getProperty("release.keyAlias")
+                keyPassword = localProperties.getProperty("release.keyPassword")
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            // La de prueba (con Tester) se instala aparte de la final, sin pisarla.
+            applicationIdSuffix = ".prueba"
+        }
+        release {
+            // Sin clave (otra PC), se arma igual pero sin firmar.
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

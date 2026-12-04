@@ -12,6 +12,8 @@ import com.adviento.calendario.domain.usecase.OpenDoorResult
 import com.adviento.calendario.domain.usecase.OpenDoorUseCase
 import com.adviento.calendario.domain.usecase.SolveHintUseCase
 import com.adviento.calendario.domain.usecase.DrawVouchersUseCase
+import com.adviento.calendario.domain.usecase.VoucherPlan
+import com.adviento.calendario.domain.tree.TreeCatalog
 import com.adviento.calendario.domain.usecase.ValidateCodeResult
 import com.adviento.calendario.domain.usecase.ValidateCodeUseCase
 import com.adviento.calendario.model.AdventDay
@@ -48,6 +50,7 @@ class DayViewModel(
         val wrongCode: Boolean = false,
         val celebrating: Boolean = false,
         val vouchersSpinning: Boolean = false,
+        val treeInvitation: Boolean = false,
         val saveFailed: Boolean = false,
     )
 
@@ -75,6 +78,10 @@ class DayViewModel(
                 vouchersSpinning = form.vouchersSpinning,
                 saveFailed = form.saveFailed,
                 video = video,
+                spinsRoulette = VoucherPlan.spinsRoulette(day),
+                bonusVouchers = if (VoucherPlan.spinsRoulette(day)) VoucherPlan.bonus(day).size else 0,
+                treeInvitation = form.treeInvitation,
+                treeKit = TreeCatalog.kit(day),
             )
             else -> DayUiState.Loading
         }
@@ -114,6 +121,7 @@ class DayViewModel(
 
     /** Toque en la caja: la ruleta arranca a girar ya y frena cuando se guardó lo que salió. */
     fun onVoucherBoxOpened() {
+        if (!VoucherPlan.spinsRoulette(day)) return openTreeInvitation()
         if (form.value.vouchersSpinning) return
         form.update { it.copy(vouchersSpinning = true, saveFailed = false) }
         viewModelScope.launch {
@@ -122,6 +130,22 @@ class DayViewModel(
                 if (drawVouchers(day) == null) form.update { it.copy(vouchersSpinning = false) }
             } catch (_: IOException) {
                 form.update { it.copy(vouchersSpinning = false, saveFailed = true) }
+            }
+        }
+    }
+
+    /** El 8: sin ruleta, se guardan los vales de regalo y aparece la invitación al arbolito. */
+    private fun openTreeInvitation() {
+        form.update { it.copy(saveFailed = false) }
+        viewModelScope.launch {
+            play(SoundEffect.BoxOpened)
+            try {
+                if (drawVouchers(day) != null && VoucherPlan.invitesToTree(day)) {
+                    play(SoundEffect.RouletteWin)
+                    form.update { it.copy(treeInvitation = true) }
+                }
+            } catch (_: IOException) {
+                form.update { it.copy(saveFailed = true) }
             }
         }
     }

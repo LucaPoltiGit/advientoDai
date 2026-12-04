@@ -8,6 +8,7 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import com.adviento.calendario.model.AppSettings
 import com.adviento.calendario.model.EasterEggState
 import com.adviento.calendario.model.TesterSettings
+import com.adviento.calendario.model.TreeState
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
@@ -27,6 +28,9 @@ internal fun appSettingsDataStore(file: File, scope: CoroutineScope): DataStore<
 
 internal fun easterEggDataStore(file: File, scope: CoroutineScope): DataStore<EasterEggState> =
     jsonDataStore(file, scope, EasterEggState.serializer(), EasterEggState())
+
+internal fun treeDataStore(file: File, scope: CoroutineScope): DataStore<TreeState> =
+    jsonDataStore(file, scope, TreeState.serializer(), TreeState())
 
 private fun <T> jsonDataStore(
     file: File,

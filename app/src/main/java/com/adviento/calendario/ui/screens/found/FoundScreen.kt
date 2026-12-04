@@ -16,12 +16,26 @@ import com.adviento.calendario.R
 import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.components.ScreenHeader
+import com.adviento.calendario.ui.screens.found.components.EggSimulatorDialog
 import com.adviento.calendario.ui.screens.found.components.FoundCard
+import com.adviento.calendario.sound.ClipPlayer
+import com.adviento.calendario.sound.SilentClipSession
+import com.adviento.calendario.sound.SoundEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
 @Composable
-fun FoundScreen(uiState: FoundUiState, modifier: Modifier = Modifier) {
+fun FoundScreen(
+    uiState: FoundUiState,
+    playClip: ClipPlayer,
+    onSound: (SoundEffect) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var simulated by rememberSaveable { mutableStateOf<EasterEggId?>(null) }
     when (uiState) {
         FoundUiState.Loading -> Unit
         FoundUiState.StorageError -> MessagePanel(
@@ -42,15 +56,20 @@ fun FoundScreen(uiState: FoundUiState, modifier: Modifier = Modifier) {
                     pluralStringResource(R.plurals.found_count, uiState.foundCount, uiState.foundCount, uiState.items.size),
                 )
             }
-            items(uiState.items, key = { it.id }) { FoundCard(it) }
+            items(uiState.items, key = { it.id }) { item -> FoundCard(item, onOpen = { simulated = item.id }) }
         }
     }
+    simulated?.let { egg -> EggSimulatorDialog(egg, playClip, onSound, onDismiss = { simulated = null }) }
 }
 
 @Preview(showBackground = true, heightDp = 900)
 @Composable
 private fun FoundPreview() {
     AdvientoTheme {
-        FoundScreen(FoundUiState.Ready(EasterEggId.entries.mapIndexed { i, id -> FoundItem(id, i % 2 == 0) }))
+        FoundScreen(
+            FoundUiState.Ready(EasterEggId.entries.mapIndexed { i, id -> FoundItem(id, i % 2 == 0) }),
+            playClip = { SilentClipSession(0) },
+            onSound = {},
+        )
     }
 }

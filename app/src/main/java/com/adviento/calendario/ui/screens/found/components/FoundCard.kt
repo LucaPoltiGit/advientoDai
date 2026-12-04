@@ -25,6 +25,8 @@ import com.adviento.calendario.ui.components.AdventDoor
 import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
+import com.adviento.calendario.ui.eastereggs.anim.EggAnimations
+import com.adviento.calendario.ui.eastereggs.anim.SpriteFrame
 import com.adviento.calendario.ui.eastereggs.texts
 import com.adviento.calendario.ui.screens.found.FoundItem
 import com.adviento.calendario.ui.theme.AdvientoTheme
@@ -33,9 +35,11 @@ import com.adviento.calendario.ui.theme.Spacing
 private const val HIDDEN_ALPHA = 0.12f
 
 @Composable
-fun FoundCard(item: FoundItem, modifier: Modifier = Modifier) {
+fun FoundCard(item: FoundItem, modifier: Modifier = Modifier, onOpen: () -> Unit = {}) {
     val texts = item.id.texts()
     Surface(
+        onClick = onOpen,
+        enabled = item.found,
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -67,6 +71,13 @@ fun FoundCard(item: FoundItem, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (item.found) {
+                Text(
+                    stringResource(R.string.found_replay_hint),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
         }
     }
 }
@@ -88,12 +99,24 @@ private fun EggPicture(id: EasterEggId) {
         EasterEggId.Owl -> EggSprite.Owl
         EasterEggId.Orange -> EggSprite.Orange
         EasterEggId.Cassie -> EggSprite.Cassie
-        EasterEggId.Coffee, EasterEggId.Burger, EasterEggId.ImpatientDoor -> null
+        EasterEggId.DancingCat -> EggSprite.WhiteCat
+        else -> null
     }
+    val sheet = when (id) {
+        EasterEggId.Headphones -> EggAnimations.Headphones
+        EasterEggId.Capybara -> EggAnimations.Capybara
+        EasterEggId.Sheep -> EggAnimations.Sheep
+        EasterEggId.Raccoon -> EggAnimations.Raccoon
+        EasterEggId.Sunflower -> EggAnimations.Sunflower
+        else -> null
+    }
+    val pictureSize = Modifier.size(width = 120.dp, height = 90.dp)
     when {
-        sprite != null -> EggSpriteImage(sprite, Modifier.size(width = 120.dp, height = 90.dp))
+        sprite != null -> EggSpriteImage(sprite, pictureSize)
+        sheet != null -> SpriteFrame(sheet, frame = if (id == EasterEggId.Raccoon) 3 else 0, modifier = pictureSize)
         id == EasterEggId.Coffee -> Text(stringResource(R.string.emoji_coffee), fontSize = 56.sp)
         id == EasterEggId.Burger -> Text(stringResource(R.string.emoji_burger), fontSize = 56.sp)
+        id == EasterEggId.Piano -> Text(stringResource(R.string.emoji_piano), fontSize = 56.sp)
         else -> AdventDoor(day = 7, status = DoorStatus.Available, modifier = Modifier.size(80.dp))
     }
 }

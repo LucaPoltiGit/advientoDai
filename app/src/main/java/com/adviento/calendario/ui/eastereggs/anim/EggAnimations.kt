@@ -25,6 +25,30 @@ object EggAnimations {
     /** Mosca: alas arriba y alas abajo. */
     val CassieFly = SpriteSheet("$FOLDER/cassie_mosca.webp", frames = 2, frameWidth = 96, frameHeight = 96, fps = 18, facesRight = true, smooth = true)
 
+    /** Auriculares (ASMR): quietos, vibrando y saltando con notas. */
+    val Headphones = SpriteSheet("$FOLDER/auris.webp", frames = 3, frameWidth = 232, frameHeight = 220, fps = 5, facesRight = true, smooth = true)
+
+    /** Carpincho: 0 descansando, 1 ojos cerrados (pestañeo), 2 a 4 tomando mate. */
+    val Capybara = SpriteSheet("$FOLDER/carpincho.webp", frames = 5, frameWidth = 304, frameHeight = 200, fps = 3, facesRight = true, smooth = true)
+
+    /** Oscar, la oveja: 0 a 2 camina, 3 y 4 se agacha, 5 come pasto y 6 y 7 mastica. Alineada por la cola. */
+    val Sheep = SpriteSheet("$FOLDER/oscar.webp", frames = 8, frameWidth = 248, frameHeight = 200, fps = 6, facesRight = false, smooth = true)
+
+    /** Pedro, el mapache: 0 a 2 camina y 3 y 4 sentado. */
+    val Raccoon = SpriteSheet("$FOLDER/pedro.webp", frames = 5, frameWidth = 220, frameHeight = 220, fps = 6, facesRight = true, smooth = true)
+
+    /** Girasol: 0 a 2 bailando y 3 a 5 marchitándose. */
+    val Sunflower = SpriteSheet("$FOLDER/girasol.webp", frames = 6, frameWidth = 175, frameHeight = 260, fps = 4, facesRight = true, smooth = true)
+
+    /** Regadera: quieta, goteando y regando (el pico a la izquierda). */
+    val WateringCan = SpriteSheet("$FOLDER/regadera.webp", frames = 3, frameWidth = 225, frameHeight = 200, fps = 4, facesRight = true, smooth = true)
+
+    /** Gato blanco bailando (GIF con fondo transparente). */
+    const val DANCING_CAT_GIF = "$FOLDER/gato_baile.gif"
+
+    /** Pedro bailando dentro de un círculo (WebP animado sacado de `pedro_baile.gif`, sin el fondo negro). */
+    const val RACCOON_DANCE = "$FOLDER/pedro_baile.webp"
+
     /** Lottie de Pistacho asomándose (extraído del `.lottie` original, que es un zip). */
     const val PISTACHO_PEEKING_LOTTIE = "$FOLDER/pistacho_asomado.json"
 

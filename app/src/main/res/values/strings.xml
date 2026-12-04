@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Calendario de Adviento</string>
 
 
@@ -147,6 +147,13 @@
         <item quantity="other">¡Te tocaron %1$d vales!</item>
     </plurals>
     <string name="voucher_won_saved">Ya están en la pestaña Vales.</string>
+    <string name="voucher_box_hint_special">Tocá la caja: hoy trae algo especial.</string>
+    <string name="voucher_bonus_line">Y por Nochebuena, además de la ruleta: un vale de cada uno.</string>
+    <string name="tree_invitation_title" tools:ignore="Typos">¡Es momento de armar el arbolito!</string>
+    <string name="tree_invitation_body">Y para festejar, hoy la caja trae un vale de cada uno. Ya te llevo…</string>
+    <string name="tree_open">Ir al arbolito</string>
+    <string name="day_tree_kit_title">Para el arbolito</string>
+    <string name="day_tree_kit_body">Paquete %1$s: guirnalda %2$s y luces %3$s.</string>
     <string name="tester_vouchers_closed">Caja sin abrir</string>
     <string name="tester_vouchers_redraw">Volver a tirar la ruleta</string>
 
@@ -179,6 +186,11 @@
     </plurals>
     <string name="found_unknown_name">Sin descubrir</string>
     <string name="found_unknown_mark">?</string>
+    <string name="found_replay_hint">Tocá para volver a verlo</string>
+    <string name="found_simulator_description">Mini pantalla con %1$s</string>
+    <string name="found_simulator_replay">Otra vez</string>
+    <string name="found_simulator_close">Cerrar</string>
+    <string name="found_simulator_door_hint">Tocala tres veces seguidas</string>
 
     <string name="video_play">Ver video</string>
     <string name="video_downloading">Bajando el video…</string>
@@ -275,6 +287,51 @@
     <string name="egg_cassie_give_soap">Darle el jabón a Cassie</string>
     <string name="egg_cassie_found">Se bañó con burbujas y se comió una manzana.</string>
     <string name="egg_cassie_hint">Alguien anda con moscas.</string>
+    <string name="egg_headphones_name">ASMR</string>
+    <string name="egg_headphones_found">Te susurraron algo muy tierno al oído.</string>
+    <string name="egg_headphones_hint">Unos auriculares que esperan que alguien los escuche.</string>
+    <string name="egg_dancing_cat_name">Gato baile</string>
+    <string name="egg_dancing_cat_found">Un gato blanco que no se pudo resistir a bailar.</string>
+    <string name="egg_dancing_cat_hint">Un gato blanco muy serio… ¿o no tanto?</string>
+    <string name="egg_capybara_name">Le chupa</string>
+    <string name="egg_capybara_mate">Mate</string>
+    <string name="egg_capybara_give_mate">Darle el mate al carpincho</string>
+    <string name="egg_capybara_found">Un carpincho que se tomó un mate bien tranquilo.</string>
+    <string name="egg_capybara_hint">Alguien está echado y le falta algo para la tarde.</string>
+    <string name="egg_sheep_name">Oscar</string>
+    <string name="egg_sheep_found">Oscar, la oveja de boina, tenía algo para decir.</string>
+    <string name="egg_sheep_hint">Alguien con boina anda comiendo pasto.</string>
+    <string name="egg_raccoon_name">Pedrope</string>
+    <string name="egg_raccoon_speakers">Equipo de música</string>
+    <string name="egg_raccoon_play">Prender el equipo de música</string>
+    <string name="egg_raccoon_found">Pedro, el mapache, armó un boliche.</string>
+    <string name="egg_raccoon_hint">Un mapache que pasea cerca de un equipo de música.</string>
+    <string name="egg_piano_name">Piano</string>
+    <string name="egg_piano_key">Tecla %1$s</string>
+    <string name="egg_piano_found">Un pianito de una octava para tocar lo que quieras.</string>
+    <string name="egg_piano_hint">Ocho teclas blancas y cinco negras.</string>
+    <string-array name="egg_piano_notes">
+        <item>do</item>
+        <item>do sostenido</item>
+        <item>re</item>
+        <item>re sostenido</item>
+        <item>mi</item>
+        <item>fa</item>
+        <item>fa sostenido</item>
+        <item>sol</item>
+        <item>sol sostenido</item>
+        <item>la</item>
+        <item>la sostenido</item>
+        <item>si</item>
+        <item>do agudo</item>
+    </string-array>
+    <string name="egg_sunflower_name">Planta</string>
+    <string name="egg_sunflower_wilted">Girasol marchito</string>
+    <string name="egg_sunflower_can">Regadera</string>
+    <string name="egg_sunflower_water">Regar el girasol</string>
+    <string name="egg_sunflower_found">Lo regaste con todo el amor… y se marchitó.</string>
+    <string name="egg_sunflower_hint">Un girasol muy contento al lado de una regadera.</string>
+    <string name="emoji_piano" translatable="false">🎹</string>
     <string name="emoji_coffee" translatable="false">☕</string>
     <string name="emoji_smile" translatable="false">😊</string>
     <string name="emoji_hug" translatable="false">🫂</string>
@@ -338,4 +395,91 @@
     <string name="tester_hint_pending">Pista sin resolver</string>
     <string name="tester_hint_solve">Marcar la pista como resuelta</string>
     <string name="tester_hint_clear">Volver a cerrar la pista</string>
+
+    <!-- Arbolito -->
+    <string name="nav_tree">Arbolito</string>
+    <string name="tree_title">Arbolito</string>
+    <string name="tree_tool_ornaments">Bolitas</string>
+    <string name="tree_tool_garland">Guirnalda</string>
+    <string name="tree_tool_lights">Luces</string>
+    <string name="tree_tool_eraser">Goma</string>
+    <string name="tree_undo">Deshacer</string>
+    <string name="tree_lights_turn_off">Apagar las luces</string>
+    <string name="tree_lights_turn_on">Prender las luces</string>
+    <string name="tree_night_on">Apagar la luz del cuarto</string>
+    <string name="tree_night_off">Prender la luz del cuarto</string>
+    <string name="tree_canvas_description">Arbolito de Navidad para decorar</string>
+    <string name="tree_no_kits">Abrí la puerta del 8 y te llega el primer paquete de adornos.</string>
+    <string name="tree_all_placed">Ya colgaste todas las bolitas. Para cambiar una de lugar, arrastrala en el árbol.</string>
+    <string name="tree_ornaments_hint">Elegí una bolita y tocá el árbol para colgarla. Para moverla, arrastrala.</string>
+    <string name="tree_lights_hint">Pasá el dedo por el árbol para tender las luces.</string>
+    <string name="tree_eraser_hint">Tocá una bolita, guirnalda o tira de luces para sacarla.</string>
+    <string name="tree_width_thin">Fina</string>
+    <string name="tree_width_medium">Mediana</string>
+    <string name="tree_width_thick">Gruesa</string>
+    <string name="tree_ornament_description">Paquete %2$s, bolita %1$d</string>
+    <string name="tree_garland_color_description">Guirnalda %1$s</string>
+    <string name="tree_lights_color_description">Luces %1$s</string>
+    <string name="tree_save_error">No se pudo guardar el último cambio. Probá de nuevo.</string>
+    <plurals name="tree_new_kit_title">
+        <item quantity="one">¡Llegó un paquete de adornos!</item>
+        <item quantity="other">¡Llegaron %1$d paquetes de adornos!</item>
+    </plurals>
+    <string name="tree_new_kit_extras">Y para estrenar: guirnalda %1$s y luces %2$s.</string>
+    <string name="tree_new_kit_button">¡A decorar!</string>
+    <string name="tree_pack_navidad">Navidad</string>
+    <string name="tree_pack_gatitos">Gatitos</string>
+    <string name="tree_pack_fruta">Frutas</string>
+    <string name="tree_pack_caramelo">Caramelos</string>
+    <string name="tree_pack_animales">Animales de granja</string>
+    <string name="tree_pack_flores">Flores</string>
+    <string name="tree_pack_estaciones">Estaciones</string>
+    <string name="tree_pack_comida">Comidas</string>
+    <string name="tree_pack_lanas">Ovillos de lana</string>
+    <string name="tree_pack_deporte">Deportes</string>
+    <string name="tree_pack_verdura">Verduras</string>
+    <string name="tree_pack_cuadriculado">Cuadrillé</string>
+    <string name="tree_pack_instrumentos">Instrumentos</string>
+    <string name="tree_pack_mar">Mar</string>
+    <string name="tree_pack_espacio">Espacio</string>
+    <string name="tree_pack_cuadros">Cuadros famosos</string>
+    <string name="tree_pack_navidad2">Nochebuena</string>
+    <string-array name="tree_garland_colors">
+        <item>dorada</item>
+        <item>roja</item>
+        <item>plateada</item>
+        <item>verde</item>
+        <item>rosa</item>
+        <item>celeste</item>
+        <item>violeta</item>
+        <item>cobre</item>
+        <item>blanca</item>
+        <item>turquesa</item>
+        <item>naranja</item>
+        <item>lila</item>
+        <item>menta</item>
+        <item>fucsia</item>
+        <item>azul</item>
+        <item>champán</item>
+        <item>arcoíris</item>
+    </string-array>
+    <string-array name="tree_light_colors">
+        <item>blanco cálido</item>
+        <item>rojas</item>
+        <item>verdes</item>
+        <item>azules</item>
+        <item>amarillas</item>
+        <item>rosas</item>
+        <item>naranjas</item>
+        <item>violetas</item>
+        <item>celeste hielo</item>
+        <item>lima</item>
+        <item>coral</item>
+        <item>blanco frío</item>
+        <item>magenta</item>
+        <item>ámbar</item>
+        <item>turquesa</item>
+        <item>lavanda</item>
+        <item>de colores</item>
+    </string-array>
 </resources>

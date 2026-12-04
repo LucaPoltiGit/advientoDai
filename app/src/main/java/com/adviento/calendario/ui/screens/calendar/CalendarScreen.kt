@@ -40,8 +40,10 @@ import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.SilentClipSession
+import com.adviento.calendario.ui.eastereggs.DiscoOverlay
 import com.adviento.calendario.ui.eastereggs.EggEffects
 import com.adviento.calendario.ui.eastereggs.EasterEggStage
+import com.adviento.calendario.ui.eastereggs.partyColor
 import com.adviento.calendario.ui.eastereggs.RainOverlay
 import com.adviento.calendario.ui.eastereggs.UiiaiParty
 import com.adviento.calendario.ui.eastereggs.WhiteFlash
@@ -104,6 +106,7 @@ private fun CalendarContent(
     var party by remember { mutableStateOf(false) }
     var flashes by remember { mutableIntStateOf(0) }
     var rain by remember { mutableStateOf(false) }
+    var disco by remember { mutableStateOf(false) }
     val scroll = rememberScrollState()
     // Cuando el Tester elige un easter egg, la vista baja hasta el escenario.
     var scrolledForForced by rememberSaveable { mutableIntStateOf(state.easterEggForcedTimes) }
@@ -153,6 +156,7 @@ private fun CalendarContent(
                             onFlash = { flashes++ },
                             onRainChange = { rain = it },
                             onPartyStart = { party = true },
+                            onDiscoChange = { disco = it },
                         ),
                         onFound = actions.onEasterEggFound,
                     )
@@ -160,6 +164,7 @@ private fun CalendarContent(
             }
         }
         RainOverlay(rain)
+        DiscoOverlay(disco)
         if (party) UiiaiParty(actions.onPlayClip, onFinished = { party = false })
         state.lockedNotice?.let {
             LockedNoticeBanner(
@@ -172,20 +177,6 @@ private fun CalendarContent(
         }
         if (flashes > 0) WhiteFlash(flashes)
     }
-}
-
-/** Fondo que va cambiando de color mientras gira el gatito uiiai. */
-@Composable
-private fun partyColor(): Color {
-    val colors = EggPalette.party
-    val phase by rememberInfiniteTransition(label = "fiesta").animateFloat(
-        initialValue = 0f,
-        targetValue = colors.size.toFloat(),
-        animationSpec = infiniteRepeatable(tween(colors.size * 600, easing = LinearEasing), RepeatMode.Restart),
-        label = "color",
-    )
-    val index = phase.toInt() % colors.size
-    return lerp(colors[index], colors[(index + 1) % colors.size], phase - phase.toInt())
 }
 
 @Preview(showBackground = true, heightDp = 900)

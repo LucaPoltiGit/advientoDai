@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.adviento.calendario.BuildConfig
 import com.adviento.calendario.R
 import com.adviento.calendario.domain.minigames.HangmanGame
 import com.adviento.calendario.model.DayHint
@@ -52,6 +53,8 @@ fun HangmanContent(
     onSolved: () -> Unit,
     onSound: (SoundEffect) -> Unit,
     modifier: Modifier = Modifier,
+    // La versión final no muestra la ayuda (decisión de la persona a cargo); la de prueba sí.
+    showHelp: Boolean = BuildConfig.DEBUG,
 ) {
     var game by remember(hangman.answer) { mutableStateOf(HangmanGame(hangman.answer)) }
     val haptics = LocalHapticFeedback.current
@@ -77,7 +80,9 @@ fun HangmanContent(
     }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        Text(stringResource(R.string.hint_hangman_help, hangman.help), style = MaterialTheme.typography.bodyLarge)
+        if (showHelp) {
+            Text(stringResource(R.string.hint_hangman_help, hangman.help), style = MaterialTheme.typography.bodyLarge)
+        }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             MeltingSnowman(
                 mistakes = game.mistakes,

@@ -79,6 +79,33 @@ fun SpriteAnimation(
     }
 }
 
+/**
+ * Dibuja siempre el cuadro [frame] de [sheet] (quien lo usa decide cuándo cambiarlo). Entra completo
+ * y apoyado abajo. Si falta el archivo se ve [fallback].
+ */
+@Composable
+fun SpriteFrame(
+    sheet: SpriteSheet,
+    frame: Int,
+    modifier: Modifier = Modifier,
+    faceRight: Boolean = sheet.facesRight,
+    contentDescription: String? = null,
+    fallback: @Composable () -> Unit = {},
+) {
+    val context = LocalContext.current
+    val image by produceState<SheetImage>(SheetImage.Loading, sheet.asset) {
+        value = loadSheet(context, sheet.asset)
+    }
+    val semantics = if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier
+    when (val current = image) {
+        SheetImage.Loading -> Box(modifier)
+        SheetImage.Missing -> Box(modifier.then(semantics)) { fallback() }
+        is SheetImage.Ready -> Canvas(modifier.then(semantics).fillMaxSize()) {
+            drawSpriteFrame(sheet, current.bitmap, frame, Offset.Zero, size, mirror = faceRight != sheet.facesRight)
+        }
+    }
+}
+
 /** La tira de [sheet] ya cargada, o `null` mientras carga o si falta el archivo. */
 @Composable
 fun rememberSpriteBitmap(sheet: SpriteSheet): ImageBitmap? {

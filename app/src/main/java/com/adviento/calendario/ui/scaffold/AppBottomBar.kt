@@ -17,11 +17,12 @@ import com.adviento.calendario.ui.theme.AdvientoTheme
 @Composable
 fun AppBottomBar(
     current: TopLevelDestination,
+    destinations: List<TopLevelDestination>,
     modifier: Modifier = Modifier,
     onSelect: (TopLevelDestination) -> Unit,
 ) {
     NavigationBar(modifier = modifier, containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
-        TopLevelDestination.entries.forEach { destination ->
+        destinations.forEach { destination ->
             NavigationBarItem(
                 selected = destination == current,
                 onClick = { if (destination != current) onSelect(destination) },
@@ -40,5 +41,5 @@ fun AppBottomBar(
 @Preview(showBackground = true)
 @Composable
 private fun AppBottomBarPreview() {
-    AdvientoTheme { AppBottomBar(TopLevelDestination.Album) {} }
+    AdvientoTheme { AppBottomBar(TopLevelDestination.Album, TopLevelDestination.entries) {} }
 }

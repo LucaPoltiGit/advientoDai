@@ -2,6 +2,7 @@ package com.adviento.calendario.sound
 
 import kotlin.math.PI
 import kotlin.math.exp
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -47,11 +48,24 @@ internal object SoundRecipes {
         SoundEffect.Tone4 -> bells(listOf(1046.5 to 0.0), seconds = 0.45)
         SoundEffect.Match -> bells(listOf(784.0 to 0.0, 1174.7 to 0.08), seconds = 0.5)
         SoundEffect.Miss -> bells(listOf(311.1 to 0.0, 261.6 to 0.1), seconds = 0.45)
+        SoundEffect.PianoC, SoundEffect.PianoCSharp, SoundEffect.PianoD, SoundEffect.PianoDSharp,
+        SoundEffect.PianoE, SoundEffect.PianoF, SoundEffect.PianoFSharp, SoundEffect.PianoG,
+        SoundEffect.PianoGSharp, SoundEffect.PianoA, SoundEffect.PianoASharp, SoundEffect.PianoB,
+        SoundEffect.PianoHighC -> piano(SoundEffect.pianoKeys.indexOf(effect))
         SoundEffect.HintSolved -> SoundBuffer(1.3).apply {
             listOf(587.3, 784.0, 987.8, 1174.7).forEachIndexed { i, f -> add(i * 0.1, bell(f)) }
             sparkle(0.3, 0.5, count = 6, seed = 7)
         }.toPcm(0.5)
     }
+
+    /** Nota de piano: [semitone] semitonos arriba del do central, con martillo suave y cola larga. */
+    private fun piano(semitone: Int) = SoundBuffer(1.6).apply {
+        val f = 261.63 * 2.0.pow(semitone / 12.0)
+        add(0.0, tone(listOf(1.0, 0.55, 0.3, 0.18, 0.1, 0.05)) { f }.shaped { t -> envelope(t, 0.004, 2.6) * (0.75 + 0.25 * exp(-t * 9)) })
+        // Un poquito desafinada contra sí misma, como dos cuerdas de la misma tecla.
+        add(0.0, tone(listOf(0.5, 0.2)) { f * 1.0018 }.shaped { t -> envelope(t, 0.004, 3.2) })
+        add(0.0, noise(semitone + 11, 1_500.0, 5_000.0).shaped { t -> 0.12 * envelope(t, 0.0005, 90.0) })
+    }.toPcm(0.5)
 
     private fun bells(notes: List<Pair<Double, Double>>, seconds: Double, decay: Double = 5.0, volume: Double = 0.5) =
         SoundBuffer(seconds).apply { notes.forEach { (f, start) -> add(start, bell(f, decay)) } }.toPcm(volume)

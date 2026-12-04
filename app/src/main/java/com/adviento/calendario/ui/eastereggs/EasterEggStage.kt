@@ -20,7 +20,14 @@ import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.eggs.AlexaEgg
 import com.adviento.calendario.ui.eastereggs.eggs.BurgerEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CapybaraEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CassieEgg
+import com.adviento.calendario.ui.eastereggs.eggs.DancingCatEgg
+import com.adviento.calendario.ui.eastereggs.eggs.HeadphonesEgg
+import com.adviento.calendario.ui.eastereggs.eggs.PianoEgg
+import com.adviento.calendario.ui.eastereggs.eggs.RaccoonEgg
+import com.adviento.calendario.ui.eastereggs.eggs.SheepEgg
+import com.adviento.calendario.ui.eastereggs.eggs.SunflowerEgg
 import com.adviento.calendario.ui.eastereggs.eggs.ClapCatEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CoffeeEgg
 import com.adviento.calendario.ui.eastereggs.eggs.OrangeEgg
@@ -43,6 +50,8 @@ data class EggEffects(
     val onFlash: () -> Unit,
     val onRainChange: (Boolean) -> Unit,
     val onPartyStart: () -> Unit,
+    /** Luces de boliche sobre toda la pantalla (parlante de Pedro). */
+    val onDiscoChange: (Boolean) -> Unit = {},
 )
 
 /**
@@ -100,6 +109,13 @@ fun EasterEggStage(
             EasterEggId.Owl -> OwlEgg(effects.onSound, found, Modifier.align(Alignment.BottomEnd))
             EasterEggId.Orange -> OrangeEgg(effects.onSound, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Cassie -> CassieEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Headphones -> HeadphonesEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.DancingCat -> DancingCatEgg(found, Modifier.align(Alignment.BottomEnd).padding(end = 24.dp))
+            EasterEggId.Capybara -> CapybaraEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Sheep -> SheepEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Raccoon -> RaccoonEgg(effects.playClip, effects.onDiscoChange, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Piano -> PianoEgg(effects.onSound, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Sunflower -> SunflowerEgg(found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.ImpatientDoor -> Unit
         }
     }

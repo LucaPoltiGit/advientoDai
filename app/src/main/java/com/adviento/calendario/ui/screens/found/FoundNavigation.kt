@@ -2,6 +2,8 @@ package com.adviento.calendario.ui.screens.found
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -14,5 +16,10 @@ fun FoundNavigation(container: AppContainer) {
         factory = viewModelFactory { initializer { FoundViewModel(container.easterEggRepository) } },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    FoundScreen(uiState)
+    val scope = rememberCoroutineScope()
+    FoundScreen(
+        uiState = uiState,
+        playClip = container.clipPlayer,
+        onSound = { effect -> scope.launch { container.appSound.play(effect) } },
+    )
 }

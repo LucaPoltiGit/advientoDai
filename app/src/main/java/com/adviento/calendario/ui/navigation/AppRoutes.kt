@@ -21,6 +21,9 @@ data object VouchersRoute
 data object FoundRoute
 
 @Serializable
+data object TreeRoute
+
+@Serializable
 data object SettingsRoute
 
 @Serializable

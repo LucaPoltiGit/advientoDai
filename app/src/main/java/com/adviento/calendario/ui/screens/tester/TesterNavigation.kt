@@ -53,6 +53,7 @@ private fun testerViewModelFactory(container: AppContainer) = viewModelFactory {
             validateCode = tester.session.validateCode,
             drawVouchers = tester.session.drawVouchers,
             solveHint = tester.session.solveHint,
+            treeRepository = tester.session.treeRepository,
         )
     }
 }

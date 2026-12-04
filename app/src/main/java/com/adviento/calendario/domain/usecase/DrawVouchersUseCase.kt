@@ -4,7 +4,10 @@ import com.adviento.calendario.domain.repository.ProgressRepository
 import com.adviento.calendario.model.VoucherKind
 import kotlin.random.Random
 
-/** La ruleta del día: entre [MIN] y [MAX] vales de tipos al azar (se pueden repetir). */
+/**
+ * La ruleta del día: entre [MIN] y [MAX] vales de tipos al azar (se pueden repetir), más los
+ * vales extra de los días especiales ([VoucherPlan]).
+ */
 class DrawVouchersUseCase(
     private val progressRepository: ProgressRepository,
     private val random: Random = Random.Default,
@@ -21,7 +24,12 @@ class DrawVouchersUseCase(
                 !current.isOpened -> progress.also { result = null }
                 current.vouchers != null -> progress.also { result = current.vouchers }
                 else -> {
-                    val drawn = List(random.nextInt(MIN, MAX + 1)) { VoucherKind.prizes.random(random) }
+                    val spun = if (VoucherPlan.spinsRoulette(day)) {
+                        List(random.nextInt(MIN, MAX + 1)) { VoucherKind.prizes.random(random) }
+                    } else {
+                        emptyList()
+                    }
+                    val drawn = spun + VoucherPlan.bonus(day)
                     result = drawn
                     progress.with(day, current.copy(vouchers = drawn))
                 }

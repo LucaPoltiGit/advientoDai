@@ -1,6 +1,7 @@
 package com.adviento.calendario.sound
 
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Audios de los easter eggs en `assets/audios/`. Sin archivo (o en silencio) se usa [fallbackMillis].
@@ -18,6 +19,10 @@ enum class EggClip(val file: String, val fallbackMillis: Long, val startMillis: 
     Perfecto("pefeto.mp3", 16_300),
     CassieBubbles("cassie_burbujas.mp3", 5_510),
     CassieMunch("cassie_comiendo.mp3", 5_510),
+    Pelotuda("pelotuda.mp3", 16_820),
+    LeChupa("le_chupa.mp3", 1_410),
+    Oscar("oscar.mp3", 12_120),
+    Pedrope("pedrope.mp3", 26_800),
 }
 
 /** Un audio en curso. */
@@ -36,13 +41,14 @@ fun interface ClipPlayer {
 
 /** Reemplazo mudo: dura lo mismo que el audio para que la animación no cambie. */
 class SilentClipSession(override val durationMillis: Long) : ClipSession {
-    private var stopped = false
+    private val stopped = CompletableDeferred<Unit>()
 
+    /** Vuelve al cumplirse la duración o antes, si se corta con [stop]. */
     override suspend fun awaitEnd() {
-        if (!stopped) delay(durationMillis)
+        withTimeoutOrNull(durationMillis) { stopped.await() }
     }
 
     override fun stop() {
-        stopped = true
+        stopped.complete(Unit)
     }
 }

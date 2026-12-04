@@ -6,6 +6,8 @@ import com.adviento.calendario.core.constants.FIRST_DAY
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.repository.ProgressRepository
+import com.adviento.calendario.domain.repository.TreeRepository
+import com.adviento.calendario.model.TreeState
 import com.adviento.calendario.domain.repository.TesterSettingsRepository
 import com.adviento.calendario.domain.time.DoorAccess
 import com.adviento.calendario.domain.usecase.OpenDoorResult
@@ -38,6 +40,7 @@ class TesterViewModel(
     private val validateCode: ValidateCodeUseCase,
     private val drawVouchers: DrawVouchersUseCase,
     private val solveHint: SolveHintUseCase,
+    private val treeRepository: TreeRepository,
 ) : ViewModel() {
 
     private data class Form(
@@ -129,6 +132,7 @@ class TesterViewModel(
 
     fun onReset() = launchWrite {
         progressRepository.reset()
+        treeRepository.update { TreeState() }
         settingsRepository.update { TesterSettings() }
         form.value = Form(feedback = TesterFeedback.ResetDone)
     }
