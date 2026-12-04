@@ -2,7 +2,7 @@
 
 ## Estado
 **Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). La versión 1.0.1 ya está instalada en su celular y la está usando (etapa 1).
-**Actualización v2 (3/12/2026, versión 1.1.0):** arbolito, mini pantalla de los easter eggs y 7 easter eggs nuevos (parte 3) hechos; falta subir los videos que faltan el 5/12 e instalar la actualización antes del 8/12. Especificación: `docs/especificaci_n_actualizaci_n_v2_arbolito_visor_easter_eggs.md`.
+**Actualización v2 (3/12/2026, versión 1.1.0):** arbolito, mini pantalla de los easter eggs y 7 easter eggs nuevos (parte 3) hechos; falta subir los videos que faltan el 5/12 e instalar la actualización antes del 8/12. Resumen de la sesión: `docs/resumen-sesion-v2.md`. Especificación: `docs/listo/especificaci_n_actualizaci_n_v2_arbolito_visor_easter_eggs.md`.
 - Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
