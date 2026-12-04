@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val FLOWER_HEIGHT = 118.dp
-private val FLOWER_WIDTH = FLOWER_HEIGHT * (175f / 260f)
+private val FLOWER_WIDTH = FLOWER_HEIGHT * (171f / 260f)
 private val CAN_HEIGHT = 66.dp
 private val CAN_WIDTH = CAN_HEIGHT * (225f / 200f)
 private val DANCE_FRAMES = listOf(0, 2, 1, 2)

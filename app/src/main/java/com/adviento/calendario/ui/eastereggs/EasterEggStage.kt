@@ -30,6 +30,8 @@ import com.adviento.calendario.ui.eastereggs.eggs.SheepEgg
 import com.adviento.calendario.ui.eastereggs.eggs.SunflowerEgg
 import com.adviento.calendario.ui.eastereggs.eggs.ClapCatEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CoffeeEgg
+import com.adviento.calendario.ui.eastereggs.eggs.DuckEgg
+import com.adviento.calendario.ui.eastereggs.eggs.MonkeyEgg
 import com.adviento.calendario.ui.eastereggs.eggs.OrangeEgg
 import com.adviento.calendario.ui.eastereggs.eggs.OwlEgg
 import com.adviento.calendario.ui.eastereggs.eggs.RocksEgg
@@ -52,6 +54,10 @@ data class EggEffects(
     val onPartyStart: () -> Unit,
     /** Luces de boliche sobre toda la pantalla (parlante de Pedro). */
     val onDiscoChange: (Boolean) -> Unit = {},
+    /** Papelitos de festejo sobre toda la pantalla (canción del piano terminada). */
+    val onConfetti: () -> Unit = {},
+    /** Luz tenue celeste y azul sobre toda la pantalla (coro de patos de Onini). */
+    val onMoodLightChange: (Boolean) -> Unit = {},
 )
 
 /**
@@ -114,8 +120,10 @@ fun EasterEggStage(
             EasterEggId.Capybara -> CapybaraEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Sheep -> SheepEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Raccoon -> RaccoonEgg(effects.playClip, effects.onDiscoChange, found, Modifier.align(Alignment.BottomCenter))
-            EasterEggId.Piano -> PianoEgg(effects.onSound, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Piano -> PianoEgg(effects.onSound, effects.onConfetti, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Sunflower -> SunflowerEgg(found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Monkey -> MonkeyEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Duck -> DuckEgg(effects.playClip, effects.onMoodLightChange, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.ImpatientDoor -> Unit
         }
     }

@@ -21,8 +21,8 @@ android {
         applicationId = "com.adviento.calendario"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 4
+        versionName = "1.2.0"
         buildConfigField("String", "VIDEOS_REPO", "\"${localProperties.getProperty("videos.repo", "")}\"")
         buildConfigField("String", "VIDEOS_TOKEN", "\"${localProperties.getProperty("videos.token", "")}\"")
     }

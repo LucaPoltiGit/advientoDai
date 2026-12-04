@@ -3,13 +3,13 @@ package com.adviento.calendario.ui.screens.found.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,9 +46,11 @@ import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.AdventDoor
+import com.adviento.calendario.ui.components.CelebrationOverlay
 import com.adviento.calendario.ui.components.DoorStatus
-import com.adviento.calendario.ui.eastereggs.EasterEggStage
 import com.adviento.calendario.ui.eastereggs.DiscoOverlay
+import com.adviento.calendario.ui.eastereggs.MoodLightOverlay
+import com.adviento.calendario.ui.eastereggs.EasterEggStage
 import com.adviento.calendario.ui.eastereggs.EggEffects
 import com.adviento.calendario.ui.eastereggs.RainOverlay
 import com.adviento.calendario.ui.eastereggs.UiiaiParty
@@ -143,6 +145,8 @@ private fun MiniScreen(
     var flashes by remember { mutableIntStateOf(0) }
     var rain by remember { mutableStateOf(false) }
     var disco by remember { mutableStateOf(false) }
+    var confetti by remember { mutableIntStateOf(0) }
+    var moodLight by remember { mutableStateOf(false) }
     var uiiaiActivated by remember { mutableStateOf(false) }
     Box(
         modifier
@@ -168,6 +172,8 @@ private fun MiniScreen(
                         onRainChange = { rain = it },
                         onPartyStart = { party = true },
                         onDiscoChange = { disco = it },
+                        onConfetti = { confetti++ },
+                        onMoodLightChange = { moodLight = it },
                     ),
                     onFound = {},
                 )
@@ -175,6 +181,8 @@ private fun MiniScreen(
         }
         RainOverlay(rain)
         DiscoOverlay(disco)
+        MoodLightOverlay(moodLight)
+        if (confetti > 0) key(confetti) { CelebrationOverlay(onFinished = { confetti = 0 }) }
         if (party) UiiaiParty(playClip, onFinished = { party = false })
         if (flashes > 0) WhiteFlash(flashes)
     }

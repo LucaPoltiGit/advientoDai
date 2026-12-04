@@ -28,6 +28,10 @@ enum class EasterEggId {
     Piano,
     Sunflower,
 
+    // Diciembre (4/12).
+    Monkey,
+    Duck,
+
     /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
     ImpatientDoor,
     ;

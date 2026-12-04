@@ -35,18 +35,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
 import com.adviento.calendario.model.EasterEggId
-import com.adviento.calendario.sound.SoundEffect
-import com.adviento.calendario.ui.components.DoorStatus
-import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.sound.ClipPlayer
 import com.adviento.calendario.sound.SilentClipSession
+import com.adviento.calendario.sound.SoundEffect
+import com.adviento.calendario.ui.components.CelebrationOverlay
+import com.adviento.calendario.ui.components.DoorStatus
+import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.eastereggs.DiscoOverlay
-import com.adviento.calendario.ui.eastereggs.EggEffects
+import com.adviento.calendario.ui.eastereggs.MoodLightOverlay
 import com.adviento.calendario.ui.eastereggs.EasterEggStage
-import com.adviento.calendario.ui.eastereggs.partyColor
+import com.adviento.calendario.ui.eastereggs.EggEffects
 import com.adviento.calendario.ui.eastereggs.RainOverlay
 import com.adviento.calendario.ui.eastereggs.UiiaiParty
 import com.adviento.calendario.ui.eastereggs.WhiteFlash
+import com.adviento.calendario.ui.eastereggs.partyColor
 import com.adviento.calendario.ui.screens.calendar.components.CalendarDoorGrid
 import com.adviento.calendario.ui.screens.calendar.components.CalendarHeader
 import com.adviento.calendario.ui.screens.calendar.components.LockedNoticeBanner
@@ -107,6 +109,8 @@ private fun CalendarContent(
     var flashes by remember { mutableIntStateOf(0) }
     var rain by remember { mutableStateOf(false) }
     var disco by remember { mutableStateOf(false) }
+    var confetti by remember { mutableIntStateOf(0) }
+    var moodLight by remember { mutableStateOf(false) }
     val scroll = rememberScrollState()
     // Cuando el Tester elige un easter egg, la vista baja hasta el escenario.
     var scrolledForForced by rememberSaveable { mutableIntStateOf(state.easterEggForcedTimes) }
@@ -157,6 +161,8 @@ private fun CalendarContent(
                             onRainChange = { rain = it },
                             onPartyStart = { party = true },
                             onDiscoChange = { disco = it },
+                            onConfetti = { confetti++ },
+                            onMoodLightChange = { moodLight = it },
                         ),
                         onFound = actions.onEasterEggFound,
                     )
@@ -165,6 +171,8 @@ private fun CalendarContent(
         }
         RainOverlay(rain)
         DiscoOverlay(disco)
+        MoodLightOverlay(moodLight)
+        if (confetti > 0) key(confetti) { CelebrationOverlay(onFinished = { confetti = 0 }) }
         if (party) UiiaiParty(actions.onPlayClip, onFinished = { party = false })
         state.lockedNotice?.let {
             LockedNoticeBanner(

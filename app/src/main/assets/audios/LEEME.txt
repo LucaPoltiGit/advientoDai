@@ -15,5 +15,8 @@ Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
   le_chupa.mp3      -> el carpincho cuando agarra el mate
   oscar.mp3         -> Oscar, la oveja (habla lo que dure el audio)
   pedrope.mp3       -> el equipo de música de Pedro (boliche lo que dure el audio)
+  mono.mp3          -> el mono del señor del té (salta lo que dure el audio)
+  sorbo.mp3         -> el señor del té, cuando la taza llega a la boca
+  onionioni.mp3     -> Onini, el pato (coro de patos lo que dure el audio)
 
 Si falta alguno, la app funciona igual con duraciones por defecto.

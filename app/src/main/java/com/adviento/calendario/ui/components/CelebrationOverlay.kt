@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.day.components
+package com.adviento.calendario.ui.components
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -15,7 +15,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
-import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.theme.AdvientoThemeExtras
 import kotlin.random.Random
 
@@ -34,7 +33,7 @@ private const val PIECES = 90
 private const val MILLIS = 2800
 private const val SEED = 24
 
-/** Lluvia de papelitos dorados, rojos y verdes al revelar el dibujo. Con animaciones reducidas termina enseguida. */
+/** Lluvia de papelitos dorados, rojos y verdes (código correcto y canción del piano). Con animaciones reducidas termina enseguida. */
 @Composable
 fun CelebrationOverlay(onFinished: () -> Unit, modifier: Modifier = Modifier) {
     val reducedMotion = rememberReducedMotion()

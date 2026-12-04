@@ -23,6 +23,9 @@ enum class EggClip(val file: String, val fallbackMillis: Long, val startMillis: 
     LeChupa("le_chupa.mp3", 1_410),
     Oscar("oscar.mp3", 12_120),
     Pedrope("pedrope.mp3", 26_800),
+    Mono("mono.mp3", 10_740),
+    Sorbo("sorbo.mp3", 680),
+    Onini("onionioni.mp3", 26_800),
 }
 
 /** Un audio en curso. */

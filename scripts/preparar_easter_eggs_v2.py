@@ -1,6 +1,6 @@
 """Prepara las imágenes de los easter eggs de la v2 (parte 3) para `app/src/main/assets/eggs/`.
 
-Uso: python scripts/preparar_easter_eggs_v2.py "<carpeta easterg eggs>" app/src/main/assets/eggs
+Uso: python scripts/preparar_easter_eggs_v2.py "<carpeta easter eggs>" app/src/main/assets/eggs [nombres...]
 Separa los cuadros de cada hoja, les saca el fondo y arma tiras horizontales (WebP con transparencia).
 """
 import os
@@ -52,6 +52,46 @@ def drop_specks(fg, min_area):
     areas = ndimage.sum(fg, lab, range(1, n + 1))
     keep = np.isin(lab, [i + 1 for i, s in enumerate(areas) if s >= min_area])
     return keep
+
+
+def matte(a, bg_color, solid=34, clear=10, holes_min=0, band=3, seed_bottom=True, ramp=None, extra_bg=None):
+    """Recorte contra un fondo liso conocido, sin halo claro en el borde.
+
+    Fondo = parecido a [bg_color] y conectado al borde (más los huecos encerrados de al menos
+    [holes_min] px; con seed_bottom=False el borde de abajo no cuenta, para dibujos cortados ahí).
+    [extra_bg] suma zonas que se saben fondo; [ramp] (si se da) estira la transición del borde
+    para que los grises claros del antialias queden semitransparentes. En una franja de [band] px alrededor del fondo el alfa sale de cuánto se
+    aleja cada píxel del fondo, y su color se reemplaza por el del píxel sólido más cercano:
+    así el contorno no arrastra el blanco del papel.
+    Devuelve (rgb, alpha) con alpha de 0 a 1.
+    """
+    d = np.abs(a - np.asarray(bg_color)).max(axis=2)
+    near = d < solid
+    lab, _ = ndimage.label(near)
+    edges = [lab[0], lab[:, 0], lab[:, -1]] + ([lab[-1]] if seed_bottom else [])
+    border = set(np.unique(np.concatenate(edges))) - {0}
+    bg = np.isin(lab, list(border))
+    if holes_min:
+        quiet = d < clear * 2
+        hl, n = ndimage.label(quiet & ~bg)
+        if n:
+            areas = ndimage.sum(quiet, hl, range(1, n + 1))
+            big = [i + 1 for i, s in enumerate(areas) if s >= holes_min]
+            hole = ndimage.binary_dilation(np.isin(hl, big), iterations=2) & near
+            bg |= hole
+    if extra_bg is not None:
+        bg |= extra_bg
+    soft = np.clip((d - clear) / ((ramp or solid) - clear), 0, 1)
+    edge = ndimage.binary_dilation(bg, iterations=band) & ~bg
+    alpha = np.where(bg, 0.0, np.where(edge, soft, 1.0))
+    alpha[bg] = 0.0
+    # Píxeles de borde: color del sólido más cercano (sin mezcla con el fondo).
+    solid_px = alpha >= 0.999
+    _, (iy, ix) = ndimage.distance_transform_edt(~solid_px, return_indices=True)
+    rgb = np.where((alpha < 0.999)[..., None], a[iy, ix], a)
+    # Un pelo de suavizado en el alfa para que el borde no quede serruchado.
+    alpha = np.minimum(alpha, ndimage.gaussian_filter(alpha, 0.5) * 1.15)
+    return rgb, np.clip(alpha, 0, 1)
 
 
 def rgba(a, alpha):
@@ -158,15 +198,20 @@ def headphones():
     strip(trim_common(cells(a, alpha, boxes)), 'auris', 220)
 
 
-# --- Girasol: 3 cuadros bailando y 3 marchitándose (grilla 3x2). ---
+# --- Girasol: 3 cuadros bailando y 3 marchitándose (grilla 3x2). Fondo crema, sin la sombra de la maceta. ---
 def sunflower():
     a = load('planta/flor_animacion.png')
-    fg = drop_specks(~background(a, 222, 22), 40)
-    alpha = soft_alpha(fg)
     cols = [(0, 355), (358, 712), (716, 1060)]
     rows = [(0, 493), (497, 992)]
-    boxes = [(x0 + 4, y0 + 4, x1 - 4, y1 - 4) for y0, y1 in rows for x0, x1 in cols]
-    strip(trim_common(cells(a, alpha, boxes)), 'girasol', 260)
+    frames = []
+    for y0, y1 in rows:
+        for x0, x1 in cols:
+            part = a[y0 + 4:y1 - 4, x0 + 4:x1 - 4]
+            bg = np.median(np.concatenate([part[:6].reshape(-1, 3), part[-6:].reshape(-1, 3)]), axis=0)
+            rgb, alpha = matte(part, bg, solid=40, clear=12)
+            alpha = alpha * drop_specks(alpha > 0.5, 60)
+            frames.append(rgba(rgb, alpha))
+    strip(trim_common(frames), 'girasol', 260)
 
 
 # --- Regadera: quieta, goteando y regando (fila del medio). ---
@@ -194,12 +239,17 @@ def raccoon():
 
 # --- Carpincho: 2 descansando (pestañea) y 3 tomando mate, a la misma escala. ---
 def capybara():
-    rest_a = load('le chupa/descansando.png')
-    rest_fg = drop_specks(~background(rest_a, 236, 14), 2000)
-    rest = sprites_by_column(rest_a, rest_fg, soft_alpha(rest_fg))
-    drink_a = load('le chupa/tomando.png')
-    drink_fg = drop_specks(~background(drink_a, 236, 14), 2000)
-    drink = sprites_by_column(drink_a, drink_fg, soft_alpha(drink_fg))
+    def load_cut(rel):
+        a = load(rel)
+        # Huecos blancos encerrados (entre la bombilla y el pecho) también son fondo.
+        rgb, alpha = matte(a, (255, 255, 255), solid=30, clear=8, holes_min=60)
+        fg = drop_specks(alpha > 0.5, 2000)
+        alpha = alpha * ndimage.binary_dilation(fg, iterations=3)
+        return rgb, fg, alpha
+    rest_a, rest_fg, rest_alpha = load_cut('le chupa/descansando.png')
+    rest = sprites_by_column(rest_a, rest_fg, rest_alpha)
+    drink_a, drink_fg, drink_alpha = load_cut('le chupa/tomando.png')
+    drink = sprites_by_column(drink_a, drink_fg, drink_alpha)
     # Escala por la altura de la parte de atrás (sin el mate, que está adelante).
     def back_height(fg, item):
         _, x0, y0, x1, y1 = item
@@ -212,15 +262,136 @@ def capybara():
     strip(frames, 'carpincho', 200)
 
 
-# --- Oveja (Oscar): camina (3), se agacha (2) y come pasto (3), alineada por la cola. ---
-def sheep():
+def gap_under_cup(part):
+    """Hueco blanco encerrado entre la mano, la taza y el cuello cuando toma (siempre en el mismo lugar).
+
+    La camisa (más abajo, entre las solapas) y el interior de la taza (más arriba) también son blancos
+    encerrados: por eso se elige por posición y tamaño, no solo por tamaño.
+    """
+    d = np.abs(part - 255).max(axis=2)
+    lab, n = ndimage.label(d < 30)
+    out = np.zeros(d.shape, bool)
+    for i in range(1, n + 1):
+        m = lab == i
+        area = m.sum()
+        if area < 300:
+            continue
+        yy, xx = np.nonzero(m)
+        if 140 <= xx.mean() <= 190 and 108 <= yy.mean() <= 140 and yy.min() > 0 and xx.min() > 0:
+            out |= m
+    return ndimage.binary_dilation(out, iterations=1) & (d < 30)
+
+
+# --- El señor del té (un mono): 6 cuadros tomando té, cortado abajo (no tiene piernas). ---
+def gentleman():
+    a = load('unmono/senor.jpg')
+    xs = [(79, 465), (501, 875), (912, 1292)]
+    ys = [(69, 363), (414, 709)]
+    frames = []
+    for y0, y1 in ys:
+        for x0, x1 in xs:
+            part = a[y0 + 2:y1, x0 + 3:x1 - 3]
+            rgb, alpha = matte(
+                part, (255, 255, 255), solid=30, clear=8, seed_bottom=False,
+                ramp=110, band=2, extra_bg=gap_under_cup(part),
+            )
+            fg = drop_specks(alpha > 0.5, 300)
+            alpha = alpha * ndimage.binary_dilation(fg, iterations=3)
+            frames.append((rgba(rgb, alpha), fg))
+    # Alineados por el corte de abajo: el centro del cuerpo en la última fila queda en el mismo lugar.
+    centers = []
+    for _, fg in frames:
+        cols = np.where(fg[-1])[0]
+        centers.append((cols[0] + cols[-1]) / 2)
+    left = max(centers)
+    width = max(im.size[0] - c for (im, _), c in zip(frames, centers)) + left
+    height = max(im.size[1] for im, _ in frames)
+    out = []
+    for (im, _), c in zip(frames, centers):
+        canvas = Image.new('RGBA', (int(width) + 2, height), (0, 0, 0, 0))
+        canvas.paste(im, (int(round(left - c)), height - im.size[1]), im)
+        out.append(canvas)
+    strip(trim_common(out), 'senor', 240)
+
+
+# --- El mono: 8 cuadros saltando loco (grilla 4x2 con líneas negras). ---
+def monkey():
+    a = load('unmono/mono.jpg')
+    xs = [(4, 350), (355, 701), (707, 1053), (1058, 1404)]
+    ys = [(3, 381), (387, 765)]
+    frames = []
+    for y0, y1 in ys:
+        for x0, x1 in xs:
+            part = a[y0 + 5:y0 + 373, x0 + 5:x0 + 341]
+            rgb, alpha = matte(part, (255, 255, 255), solid=30, clear=8, holes_min=400)
+            fg = drop_specks(alpha > 0.5, 60)
+            alpha = alpha * ndimage.binary_dilation(fg, iterations=3)
+            frames.append(rgba(rgb, alpha))
+    strip(trim_common(frames), 'mono', 220)
+
+
+# --- Onini, el pato: 9 cuadros comiendo (pantalla verde, grilla 3x3), alineados por las patas. ---
+def duck_idle():
+    a = load('onini/pato_quieto.jpg')
+    h, w = a.shape[:2]
+    green = np.median(np.concatenate([a[:8, :8].reshape(-1, 3), a[-8:, -8:].reshape(-1, 3)]), axis=0)
     items = []
-    for rel in ['oscar/caminado.png', 'oscar/agachandose.png', 'oscar/masticando.png']:
-        a = load(rel)
-        fg = drop_specks(~background(a, 238, 12), 30)
-        items += [i[0] for i in sprites_by_column(a, fg, soft_alpha(fg))]
-    print('oveja', [i.size for i in items])
-    strip(place(items, 'bottom-right'), 'oscar', 200)
+    for row in range(3):
+        for col in range(3):
+            x0, x1 = col * w // 3, (col + 1) * w // 3
+            y0, y1 = row * h // 3, (row + 1) * h // 3
+            part = a[y0:y1, x0:x1]
+            rgb, alpha = matte(part, green, solid=90, clear=40, holes_min=10)
+            # Sin las semillas (se dibujan en la app): queda solo el pato.
+            fg = drop_specks(alpha > 0.5, 2000)
+            alpha = alpha * ndimage.binary_dilation(fg, iterations=3)
+            r, g, b = part[..., 0], part[..., 1], part[..., 2]
+            feet = fg & (r > 200) & (g > 80) & (g < 190) & (b < 90)
+            fy, fx = np.nonzero(feet)
+            items.append((rgba(rgb, alpha), fx.mean(), fy.max()))
+    left = max(fx for _, fx, _ in items)
+    right = max(im.size[0] - fx for im, fx, _ in items)
+    top = max(fy for _, _, fy in items)
+    bottom = max(im.size[1] - fy for im, _, fy in items)
+    out = []
+    for im, fx, fy in items:
+        canvas = Image.new('RGBA', (int(left + right) + 2, int(top + bottom) + 2), (0, 0, 0, 0))
+        canvas.paste(im, (int(round(left - fx)), int(round(top - fy))), im)
+        out.append(canvas)
+    strip(trim_common(out), 'pato', 200)
+
+
+# --- Onini bailando: el GIF sin el fondo blanco y con la sombra semitransparente. ---
+def duck_gif(size=200):
+    gif = Image.open(os.path.join(SRC, 'onini/pato.gif'))
+    frames, durations = [], []
+    for i in range(gif.n_frames):
+        gif.seek(i)
+        a = np.asarray(gif.convert('RGB')).astype(int)
+        rgb, alpha = matte(a, (252, 254, 252), solid=40, clear=10)
+        lum = a.mean(axis=2)
+        chroma = a.max(axis=2) - a.min(axis=2)
+        # Sombra: gris medio (el contorno es casi negro), en la parte de abajo.
+        gray = (lum > 30) & (lum < 85) & (chroma < 25)
+        lab, n = ndimage.label(gray)
+        shadow = np.zeros(gray.shape, bool)
+        for k in range(1, n + 1):
+            m = lab == k
+            if m.sum() > 400 and np.nonzero(m)[0].mean() > a.shape[0] * 0.75:
+                shadow |= m
+        shadow = ndimage.binary_closing(shadow, iterations=1)
+        rgb = np.where(shadow[..., None], 0, rgb)
+        alpha = np.where(shadow, np.minimum(alpha, 0.35), alpha)
+        frames.append(rgba(rgb, alpha))
+        durations.append(gif.info.get('duration', 50))
+    boxes = [f.getbbox() for f in frames]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    frames = [f.crop(box) for f in frames]
+    w, h = frames[0].size
+    frames = [f.resize((round(w * size / h), size), Image.LANCZOS) for f in frames]
+    path = os.path.join(ANIM, 'pato_baile.webp')
+    frames[0].save(path, 'WEBP', save_all=True, append_images=frames[1:], duration=durations, loop=0, quality=80, method=4)
+    print('pato_baile', len(frames), 'cuadros', frames[0].size, os.path.getsize(path) // 1024, 'KB')
 
 
 # --- El GIF de Pedro: solo el círculo (afuera transparente) y más liviano. ---
@@ -251,13 +422,21 @@ def raccoon_gif(size=220):
     print('pedro_baile', len(frames), 'cuadros', os.path.getsize(path) // 1024, 'KB')
 
 
-headphones()
-sunflower()
-watering_can()
-raccoon()
-capybara()
-sheep()
-raccoon_gif()
-single('le chupa/mate.png', 'mate', 220)
-single('pedrope/equipo_music.jpg', 'equipo_musica', 260, enclosed=True)
-single('gatosbaile/gato.jpg', 'gato_blanco', 260, light=246, chroma=8)
+JOBS = {
+    'auris': headphones,
+    'girasol': sunflower,
+    'regadera': watering_can,
+    'pedro': raccoon,
+    'carpincho': capybara,
+    'pedro_baile': raccoon_gif,
+    'senor': gentleman,
+    'mono': monkey,
+    'pato': duck_idle,
+    'pato_baile': duck_gif,
+    'mate': lambda: single('le chupa/mate.png', 'mate', 220),
+    'equipo_musica': lambda: single('pedrope/equipo_music.jpg', 'equipo_musica', 260, enclosed=True),
+    'gato_blanco': lambda: single('gatosbaile/gato.jpg', 'gato_blanco', 260, light=246, chroma=8),
+}
+# Sin más argumentos arma todo; si no, solo los nombrados (p. ej. `girasol carpincho`).
+for name in sys.argv[3:] or JOBS:
+    JOBS[name]()

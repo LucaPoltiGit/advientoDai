@@ -30,7 +30,9 @@ class GeneratedSoundEffects(
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                        // Mismo canal que los audios de los easter eggs: suena con el volumen multimedia
+                        // aunque el celular esté en vibrar (los "sonidos del sistema" ahí se callan).
+                        .setUsage(AudioAttributes.USAGE_GAME)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build(),
                 )

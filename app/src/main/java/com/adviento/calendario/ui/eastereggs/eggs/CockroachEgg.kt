@@ -143,9 +143,8 @@ fun CockroachEgg(onFound: () -> Unit, modifier: Modifier = Modifier) {
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.surfaceContainerLowest,
                     shadowElevation = 2.dp,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .offset { IntOffset((almendraX + catWidth * 0.2f).roundToInt(), 0) },
+                    // Arriba y al centro del escenario: pegado al gato se salía de la pantalla.
+                    modifier = Modifier.align(Alignment.TopCenter),
                 ) {
                     Text(
                         stringResource(R.string.egg_cockroach_ok),

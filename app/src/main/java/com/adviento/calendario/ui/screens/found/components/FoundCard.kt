@@ -26,6 +26,8 @@ import com.adviento.calendario.ui.components.DoorStatus
 import com.adviento.calendario.ui.eastereggs.EggSprite
 import com.adviento.calendario.ui.eastereggs.EggSpriteImage
 import com.adviento.calendario.ui.eastereggs.anim.EggAnimations
+import com.adviento.calendario.ui.eastereggs.art.SheepPose
+import com.adviento.calendario.ui.eastereggs.eggs.OscarDrawing
 import com.adviento.calendario.ui.eastereggs.anim.SpriteFrame
 import com.adviento.calendario.ui.eastereggs.texts
 import com.adviento.calendario.ui.screens.found.FoundItem
@@ -105,14 +107,16 @@ private fun EggPicture(id: EasterEggId) {
     val sheet = when (id) {
         EasterEggId.Headphones -> EggAnimations.Headphones
         EasterEggId.Capybara -> EggAnimations.Capybara
-        EasterEggId.Sheep -> EggAnimations.Sheep
         EasterEggId.Raccoon -> EggAnimations.Raccoon
         EasterEggId.Sunflower -> EggAnimations.Sunflower
+        EasterEggId.Monkey -> EggAnimations.Gentleman
+        EasterEggId.Duck -> EggAnimations.Duck
         else -> null
     }
     val pictureSize = Modifier.size(width = 120.dp, height = 90.dp)
     when {
         sprite != null -> EggSpriteImage(sprite, pictureSize)
+        id == EasterEggId.Sheep -> OscarDrawing(SheepPose(), pictureSize)
         sheet != null -> SpriteFrame(sheet, frame = if (id == EasterEggId.Raccoon) 3 else 0, modifier = pictureSize)
         id == EasterEggId.Coffee -> Text(stringResource(R.string.emoji_coffee), fontSize = 56.sp)
         id == EasterEggId.Burger -> Text(stringResource(R.string.emoji_burger), fontSize = 56.sp)

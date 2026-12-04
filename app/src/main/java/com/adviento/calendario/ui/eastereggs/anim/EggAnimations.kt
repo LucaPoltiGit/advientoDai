@@ -31,14 +31,23 @@ object EggAnimations {
     /** Carpincho: 0 descansando, 1 ojos cerrados (pestañeo), 2 a 4 tomando mate. */
     val Capybara = SpriteSheet("$FOLDER/carpincho.webp", frames = 5, frameWidth = 304, frameHeight = 200, fps = 3, facesRight = true, smooth = true)
 
-    /** Oscar, la oveja: 0 a 2 camina, 3 y 4 se agacha, 5 come pasto y 6 y 7 mastica. Alineada por la cola. */
-    val Sheep = SpriteSheet("$FOLDER/oscar.webp", frames = 8, frameWidth = 248, frameHeight = 200, fps = 6, facesRight = false, smooth = true)
+    /** Señor de galera tomando té (cortado abajo): 0 taza abajo, 1 a 3 toma, 4 y 5 baja la taza. */
+    val Gentleman = SpriteSheet("$FOLDER/senor.webp", frames = 6, frameWidth = 174, frameHeight = 240, fps = 4, facesRight = true, smooth = true)
+
+    /** El mono saltando loco: 8 cuadros. */
+    val Monkey = SpriteSheet("$FOLDER/mono.webp", frames = 8, frameWidth = 204, frameHeight = 220, fps = 13, facesRight = true, smooth = true)
+
+    /** Onini, el pato: 0 parado, 1 a 3 picotea, 4 sube, 5 y 6 parado, 7 y 8 mastica. Alineado por las patas. */
+    val Duck = SpriteSheet("$FOLDER/pato.webp", frames = 9, frameWidth = 197, frameHeight = 200, fps = 6, facesRight = true, smooth = true)
+
+    /** Onini bailando (WebP animado sacado de `pato.gif`, sin el fondo blanco y con sombra suave). */
+    const val DUCK_DANCE = "$FOLDER/pato_baile.webp"
 
     /** Pedro, el mapache: 0 a 2 camina y 3 y 4 sentado. */
     val Raccoon = SpriteSheet("$FOLDER/pedro.webp", frames = 5, frameWidth = 220, frameHeight = 220, fps = 6, facesRight = true, smooth = true)
 
     /** Girasol: 0 a 2 bailando y 3 a 5 marchitándose. */
-    val Sunflower = SpriteSheet("$FOLDER/girasol.webp", frames = 6, frameWidth = 175, frameHeight = 260, fps = 4, facesRight = true, smooth = true)
+    val Sunflower = SpriteSheet("$FOLDER/girasol.webp", frames = 6, frameWidth = 171, frameHeight = 260, fps = 4, facesRight = true, smooth = true)
 
     /** Regadera: quieta, goteando y regando (el pico a la izquierda). */
     val WateringCan = SpriteSheet("$FOLDER/regadera.webp", frames = 3, frameWidth = 225, frameHeight = 200, fps = 4, facesRight = true, smooth = true)

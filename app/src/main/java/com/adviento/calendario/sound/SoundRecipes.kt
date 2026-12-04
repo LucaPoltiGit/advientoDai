@@ -65,7 +65,7 @@ internal object SoundRecipes {
         // Un poquito desafinada contra sí misma, como dos cuerdas de la misma tecla.
         add(0.0, tone(listOf(0.5, 0.2)) { f * 1.0018 }.shaped { t -> envelope(t, 0.004, 3.2) })
         add(0.0, noise(semitone + 11, 1_500.0, 5_000.0).shaped { t -> 0.12 * envelope(t, 0.0005, 90.0) })
-    }.toPcm(0.5)
+    }.toPcm(0.55)
 
     private fun bells(notes: List<Pair<Double, Double>>, seconds: Double, decay: Double = 5.0, volume: Double = 0.5) =
         SoundBuffer(seconds).apply { notes.forEach { (f, start) -> add(start, bell(f, decay)) } }.toPcm(volume)

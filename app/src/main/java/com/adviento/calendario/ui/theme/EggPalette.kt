@@ -140,5 +140,30 @@ object EggPalette {
     val pianoBlack = Color(0xFF1A1718)
     val pianoBlackPressed = Color(0xFF4A4245)
     val pianoGap = Color(0xFF8B8178)
+    val pianoNext = Color(0xFF6CCB5F)
+    val pianoNextPressed = Color(0xFF3F9A3A)
+    val pianoNextInk = Color(0xFF1E4A1B)
     val note = Color(0xFFE85A8A)
+
+    val sheepWool = Color(0xFFFFFAEE)
+    val sheepWoolShade = Color(0xFFE9DEC9)
+    val sheepCurl = Color(0xFFD6C7AC)
+    val sheepFace = Color(0xFFF4E4D2)
+    val sheepMuzzle = Color(0xFFEDCDBE)
+    val sheepLeg = Color(0xFFE8D6C0)
+    val sheepLegShade = Color(0xFFCDB89F)
+    val beret = Color(0xFF3E66B3)
+    val beretShade = Color(0xFF2A4B8C)
+    val beretShine = Color(0xFF7598D6)
+    val scarfPink = Color(0xFFF4A7BF)
+    val scarfCheck = Color(0x9E1C1A1F)
+    val grass = Color(0xFF6DB34A)
+    val grassDark = Color(0xFF3F8131)
+
+    val seed = Color(0xFFF2DC8C)
+    val seedShade = Color(0xFFC9A94F)
+
+    /** Luz melancólica de Onini: celestes y azules que se van mezclando. */
+    val moodLight = listOf(Color(0xFF9ED8FF), Color(0xFF5FA8F0), Color(0xFF3566C9), Color(0xFF7FC4F5))
+    val moodTint = Color(0x1C2A5BB8)
 }

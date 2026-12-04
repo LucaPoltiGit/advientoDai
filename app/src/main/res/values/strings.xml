@@ -308,6 +308,7 @@
     <string name="egg_raccoon_hint">Un mapache que pasea cerca de un equipo de música.</string>
     <string name="egg_piano_name">Piano</string>
     <string name="egg_piano_key">Tecla %1$s</string>
+    <string name="egg_piano_next">Próxima nota de la canción</string>
     <string name="egg_piano_found">Un pianito de una octava para tocar lo que quieras.</string>
     <string name="egg_piano_hint">Ocho teclas blancas y cinco negras.</string>
     <string-array name="egg_piano_notes">
@@ -325,6 +326,28 @@
         <item>si</item>
         <item>do agudo</item>
     </string-array>
+    <!-- Lo que se ve escrito en las teclas blancas, de izquierda a derecha. -->
+    <string-array name="egg_piano_white_captions">
+        <item>Do</item>
+        <item>Re</item>
+        <item>Mi</item>
+        <item>Fa</item>
+        <item>Sol</item>
+        <item>La</item>
+        <item>Si</item>
+        <item>Do</item>
+    </string-array>
+    <string name="egg_monkey_name">Un mono</string>
+    <string name="egg_monkey_found">Un señor muy elegante tenía un chiste de monos.</string>
+    <string name="egg_monkey_hint">Un señor de galera toma el té tranquilo.</string>
+    <string name="egg_monkey_gentleman">Señor de galera tomando té</string>
+    <string name="egg_monkey_monkey">Mono saltando como loco</string>
+    <string name="egg_monkey_joke">¿Sabés qué le dijo un mono a otro mono?</string>
+    <string name="egg_monkey_what">¿Qué?</string>
+    <string name="egg_duck_name">Onini</string>
+    <string name="egg_duck_found">Un pato que comía semillas armó un coro de patos.</string>
+    <string name="egg_duck_hint">Un pato come semillas tranquilo en una esquina.</string>
+    <string name="egg_duck_dancing">Pato bailando</string>
     <string name="egg_sunflower_name">Planta</string>
     <string name="egg_sunflower_wilted">Girasol marchito</string>
     <string name="egg_sunflower_can">Regadera</string>
