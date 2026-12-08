@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.day.components.puzzle
+package com.adviento.calendario.ui.components.games.puzzle
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size

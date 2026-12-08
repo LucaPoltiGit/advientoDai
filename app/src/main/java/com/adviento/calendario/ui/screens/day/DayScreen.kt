@@ -61,6 +61,7 @@ data class DayActions(
     val onHintSolved: () -> Unit = {},
     val onGameSound: (SoundEffect) -> Unit = {},
     val onPlayVideo: () -> Unit = {},
+    val onReloadVideo: () -> Unit = {},
     val onVideoClosed: () -> Unit = {},
     val onOpenTree: () -> Unit = {},
 )
@@ -153,7 +154,7 @@ private fun DayContent(state: DayUiState.Ready, actions: DayActions) {
                 TreeKitCard(kit, actions.onOpenTree)
             }
             if (state.progress.isRevealed) {
-                RevealedContent(day.drawing, state.video, actions.onPlayVideo, Modifier.bringIntoViewRequester(revealed))
+                RevealedContent(day.drawing, state.video, actions.onPlayVideo, actions.onReloadVideo, Modifier.bringIntoViewRequester(revealed))
             } else {
                 CodeEntryCard(state.codeInput, state.wrongCode, actions.onCodeChanged, actions.onCodeSubmitted)
             }

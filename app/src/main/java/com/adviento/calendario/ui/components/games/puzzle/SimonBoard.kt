@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.day.components.puzzle
+package com.adviento.calendario.ui.components.games.puzzle
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween

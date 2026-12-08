@@ -46,6 +46,7 @@ data class DrawingActions(
     val onPickPhoto: () -> Unit = {},
     val onPhotoRemoved: () -> Unit = {},
     val onPlayVideo: () -> Unit = {},
+    val onReloadVideo: () -> Unit = {},
     val onVideoClosed: () -> Unit = {},
 )
 
@@ -104,7 +105,7 @@ private fun DrawingContent(state: DrawingUiState.Ready, actions: DrawingActions,
                     .aspectRatio(1f)
                     .clip(MaterialTheme.shapes.large),
             ) { DrawingPlaceholder(state.title, stringResource(R.string.drawing_placeholder)) }
-            DayVideoButton(state.video, actions.onPlayVideo)
+            DayVideoButton(state.video, actions.onPlayVideo, actions.onReloadVideo)
             NoteCard(state, actions)
             PhotoCard(state, actions)
             if (state.saveFailed) {

@@ -14,11 +14,11 @@ import com.adviento.calendario.model.PuzzleGame
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.components.titleRes
-import com.adviento.calendario.ui.screens.day.components.hint.HangmanContent
+import com.adviento.calendario.ui.components.games.hangman.HangmanContent
 import com.adviento.calendario.ui.screens.day.components.hint.HiddenPlaceReveal
 import com.adviento.calendario.ui.screens.day.components.hint.RiddleContent
-import com.adviento.calendario.ui.screens.day.components.puzzle.PuzzleHost
-import com.adviento.calendario.ui.screens.day.components.puzzle.bodyRes
+import com.adviento.calendario.ui.components.games.puzzle.PuzzleHost
+import com.adviento.calendario.ui.components.games.puzzle.bodyRes
 import com.adviento.calendario.ui.theme.AdvientoTheme
 
 /**

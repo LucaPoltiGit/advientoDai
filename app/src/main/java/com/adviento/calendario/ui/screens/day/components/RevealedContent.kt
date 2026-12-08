@@ -26,6 +26,7 @@ fun RevealedContent(
     drawing: Drawing,
     video: VideoState?,
     onPlayVideo: () -> Unit,
+    onReloadVideo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     SectionCard(modifier) {
@@ -43,12 +44,12 @@ fun RevealedContent(
                 .aspectRatio(1f)
                 .clip(MaterialTheme.shapes.medium),
         ) { DrawingPlaceholder(drawing.title, stringResource(R.string.drawing_placeholder)) }
-        DayVideoButton(video, onPlayVideo)
+        DayVideoButton(video, onPlayVideo, onReloadVideo)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun RevealedContentPreview() {
-    AdvientoTheme { RevealedContent(Drawing("", "Faro"), null, {}) }
+    AdvientoTheme { RevealedContent(Drawing("", "Faro"), null, {}, {}) }
 }

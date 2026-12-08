@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -97,7 +98,7 @@ private fun ReadyTree(state: TreeUiState.Ready, actions: TreeActions, modifier: 
 
     Column(modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-            val treeHeight = min(maxHeight - HEADER_HEIGHT, maxWidth / TreeGeometry.ASPECT)
+            val treeHeight = min(maxHeight - HEADER_HEIGHT - Spacing.xs, maxWidth / TreeGeometry.ASPECT)
             val floor = with(LocalDensity.current) { (treeHeight * FLOOR_RATIO).toPx() }
             TreeBackdrop(
                 nightAmount = night,
@@ -105,7 +106,6 @@ private fun ReadyTree(state: TreeUiState.Ready, actions: TreeActions, modifier: 
                 glow = glow.takeIf { state.lightsOn },
                 modifier = Modifier.fillMaxSize(),
             )
-            TreeHeader(state, actions, ink, Modifier.align(Alignment.TopCenter))
             TreeCanvas(
                 items = state.items,
                 bitmaps = bitmaps,
@@ -126,8 +126,15 @@ private fun ReadyTree(state: TreeUiState.Ready, actions: TreeActions, modifier: 
                 },
                 onMoveOrnament = actions.onMoveOrnament,
                 onStrokeFinished = actions.onStrokeFinished,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = Spacing.xs),
+                // Tamaño fijo: con solo la proporción, en vertical el lienzo se estiraba hasta arriba
+                // y tapaba los botones del encabezado, que dejaban de responder.
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = Spacing.xs)
+                    .size(width = treeHeight * TreeGeometry.ASPECT, height = treeHeight),
             )
+            // Encima del lienzo, así sus botones siempre reciben los toques.
+            TreeHeader(state, actions, ink, Modifier.align(Alignment.TopCenter))
             if (state.saveFailed) {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,

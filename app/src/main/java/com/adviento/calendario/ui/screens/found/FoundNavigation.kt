@@ -13,7 +13,11 @@ import com.adviento.calendario.AppContainer
 @Composable
 fun FoundNavigation(container: AppContainer) {
     val viewModel: FoundViewModel = viewModel(
-        factory = viewModelFactory { initializer { FoundViewModel(container.easterEggRepository) } },
+        factory = viewModelFactory {
+            initializer {
+                FoundViewModel(container.easterEggRepository, container.contentRepository, container.calendar.progressRepository)
+            }
+        },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()

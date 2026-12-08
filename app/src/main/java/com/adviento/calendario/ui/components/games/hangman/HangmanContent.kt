@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.day.components.hint
+package com.adviento.calendario.ui.components.games.hangman
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

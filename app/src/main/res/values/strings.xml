@@ -190,9 +190,17 @@
     <string name="found_simulator_description">Mini pantalla con %1$s</string>
     <string name="found_simulator_replay">Otra vez</string>
     <string name="found_simulator_close">Cerrar</string>
+    <string name="found_games_title">Juegos</string>
+    <string name="found_games_subtitle">Los ahorcados y puzzles de las puertas que ya abriste. Jugalos las veces que quieras.</string>
+    <string name="found_games_empty">Cuando abras una puerta con ahorcado o puzzle, lo vas a poder volver a jugar acá.</string>
+    <string name="found_game_day">Día %1$d</string>
+    <string name="found_game_won">¡Lo resolviste!</string>
+    <string name="found_game_again">Jugar otra vez</string>
+    <string name="found_game_close">Cerrar juego</string>
     <string name="found_simulator_door_hint">Tocala tres veces seguidas</string>
 
     <string name="video_play">Ver video</string>
+    <string name="video_reload">Recargar video</string>
     <string name="video_downloading">Bajando el video…</string>
     <string name="video_not_yet">El video de este día todavía no está. Probá más tarde.</string>
     <string name="video_offline">No se pudo bajar el video. Revisá la conexión y probá de nuevo.</string>

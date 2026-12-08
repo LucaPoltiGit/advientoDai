@@ -1,13 +1,14 @@
-# Estado y decisiones — 2026-12-04
+# Estado y decisiones — 2026-12-08
 
 ## Estado
 **Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). La versión 1.0.1 ya está instalada en su celular y la está usando (etapa 1).
 **Actualización v2 (3/12/2026, versión 1.1.0):** arbolito, mini pantalla de los easter eggs y 7 easter eggs nuevos (parte 3) hechos; falta subir los videos que faltan el 5/12 e instalar la actualización antes del 8/12. Resumen de la sesión: `docs/resumen-sesion-v2.md`. Especificación: `docs/listo/especificaci_n_actualizaci_n_v2_arbolito_visor_easter_eggs.md`.
 **Versión 1.2.0 (4/12/2026, `versionCode` 4):** easter eggs nuevos (Un mono, Onini), Oscar dibujado en vectores, tutorial del piano y arreglos de recortes y sonido. Misma firma y mismo `applicationId` que la 1.1.0, sin cambios en lo guardado: probado en el emulador instalando la 1.2.0 encima de la 1.1.0 sin perder una puerta abierta.
+**Versión 1.3.0 (8/12/2026, `versionCode` 5):** arreglo de los botones del arbolito en vertical, barra inferior en una línea, "Recargar video" y sección Juegos en Encontrados (ver "Actualización 1.3.0").
 - Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
-- APK final (30/11/2026): `./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk`, versión 1.2.0 (`versionCode` 4; la 1.1.0 era el 3 y la 1.0.1 el 2), sin Tester. Se firma con `adviento.jks` en `../adviento-firma/` (fuera de Git, con su `LEEME.txt`); los datos van en `local.properties` (`release.storeFile` relativo a la raíz, sin `E:` porque lint lo marca). Sin la clave se arma sin firmar. **La clave hay que conservarla**: un APK nuevo solo se instala encima (sin perder el progreso) si tiene la misma firma; para cada actualización, subir `versionCode`.
+- APK final (30/11/2026): `./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk`, versión 1.3.0 (`versionCode` 5; la 1.2.0 era el 4, la 1.1.0 el 3 y la 1.0.1 el 2), sin Tester. Se firma con `adviento.jks` en `../adviento-firma/` (fuera de Git, con su `LEEME.txt`); los datos van en `local.properties` (`release.storeFile` relativo a la raíz, sin `E:` porque lint lo marca). Sin la clave se arma sin firmar. **La clave hay que conservarla**: un APK nuevo solo se instala encima (sin perder el progreso) si tiene la misma firma; para cada actualización, subir `versionCode`.
 - La de prueba se instala aparte (`com.adviento.calendario.prueba`, "Adviento (prueba)", nombre en `src/debug/res/values/strings.xml`): conviven en el mismo celular con progreso separado. Desde el 4/12 la de prueba va siempre en tema oscuro (fondo verde pino, como su celular, que está en modo oscuro) para revisar el contraste (`AdvientoRoot` y `MainActivity`, con `BuildConfig.DEBUG`); la final sigue el modo del sistema.
 - Verificar con `./gradlew assembleDebug testDebugUnitTest lintDebug` (JAVA_HOME = JBR 21). Lint solo avisa de versiones nuevas: se actualizan en bloque cuando convenga.
 - Contexto: `paso_a_paso_y_prompts_para_claude_code.md` e `ideas_y_prompt_de_easter_eggs.md` en `docs/listo/` (etapa 1, ya hecha)
@@ -25,6 +26,12 @@
 - **Luces y cuarto:** botón para prender/apagar las luces y otro para apagar la luz del cuarto. A oscuras, el pino y los adornos se oscurecen, las luces brillan más, tiñen la pared con su color y la estrella brilla.
 - **Paquete nuevo:** al entrar con paquetes sin ver, un cartel muestra sus bolitas y los colores que estrena (`TreeState.seenKits`).
 - Diseño: pino vectorial propio de 5 pisos inspirado en `Arbol 1.jpg` (`components/PineTree.kt`), living con pared a rayas y piso de madera; colores en `ui/theme/TreeColors.kt`.
+
+## Actualización 1.3.0 (8/12/2026)
+- **Botones del arbolito:** en vertical no respondían luces, noche ni deshacer. El lienzo solo tenía la proporción (`aspectRatio`) y se estiraba hasta arriba, tapando el encabezado. Ahora tiene tamaño fijo (`treeHeight`) y el encabezado se dibuja encima.
+- **Barra inferior:** con el arbolito son 5 pestañas y "Calendario" y "Encontrados" se partían en dos líneas. Las etiquetas van en una línea y, si no entran, achican la letra (`BarLabel`, hasta 9 sp).
+- **Recargar video:** debajo de "Ver video" (día y Álbum). Lo vuelve a bajar aunque ya esté guardado, pidiendo sin caché (`?v=<hora>` y `Cache-Control: no-cache`), y lo reproduce. El viejo se borra recién cuando el nuevo bajó entero: si falla, queda el anterior (`DayVideoRepository.load(day, refresh)`, `DayVideoPlayback.reload`).
+- **Juegos en Encontrados:** al final, los ahorcados y puzzles de las puertas ya abiertas (las adivinanzas no), con la cajita de su día. Se juegan en una pantalla aparte (`GameReplayDialog`) que no guarda nada ni muestra el escondite: al ganar dice "¡Lo resolviste!" con "Jugar otra vez". Los juegos pasaron a `ui/components/games/` (`hangman/` y `puzzle/`) porque los usan el detalle del día y Encontrados.
 
 ## Actualización v2 — Vales especiales (3/12/2026)
 - **Día 8:** la caja no gira la ruleta. Dice "¡Es momento de armar el arbolito!", guarda un vale de cada uno de los 7 tipos y a los 3,5 s (o con "Ir al arbolito") lleva a la pestaña del arbolito; al volver al día se ven los 7 vales.

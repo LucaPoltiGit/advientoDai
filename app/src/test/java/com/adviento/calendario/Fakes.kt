@@ -77,8 +77,12 @@ class FakeEasterEggRepository : EasterEggRepository {
 /** Videos de prueba: cada día devuelve lo que diga [states] (por defecto, que todavía no está). */
 class FakeDayVideoRepository(var states: Map<Int, List<VideoState>> = emptyMap()) : DayVideoRepository {
     var cleared = 0
+    val refreshed = mutableListOf<Int>()
 
-    override fun load(day: Int): Flow<VideoState> = flowOf(*(states[day] ?: listOf(VideoState.NotYet)).toTypedArray())
+    override fun load(day: Int, refresh: Boolean): Flow<VideoState> {
+        if (refresh) refreshed += day
+        return flowOf(*(states[day] ?: listOf(VideoState.NotYet)).toTypedArray())
+    }
 
     override suspend fun clearDownloads() {
         cleared++

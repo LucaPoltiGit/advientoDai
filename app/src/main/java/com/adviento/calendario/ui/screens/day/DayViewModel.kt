@@ -152,6 +152,8 @@ class DayViewModel(
 
     fun onPlayVideo() = video.play()
 
+    fun onReloadVideo() = video.reload()
+
     fun onVideoClosed() = video.close()
 
     private suspend fun handleCode(adventDay: AdventDay, code: String) {

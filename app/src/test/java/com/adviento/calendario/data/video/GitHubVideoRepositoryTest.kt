@@ -45,7 +45,7 @@ class GitHubVideoRepositoryTest {
                     }
                     synchronized(requests) { requests += path to authorization }
                     val out = client.getOutputStream()
-                    if (path.endsWith("dia_03.mp4")) {
+                    if (path.substringBefore("?").endsWith("dia_03.mp4")) {
                         out.write(headers("200 OK", video.size))
                         out.write(video)
                     } else {
@@ -120,5 +120,23 @@ class GitHubVideoRepositoryTest {
         repository().clearDownloads()
         repository().load(3).toList()
         assertEquals(2, requests.size)
+    }
+
+    @Test
+    fun `recargar lo vuelve a pedir sin cache aunque ya este guardado`() = runTest {
+        repository(token = "").load(3).toList()
+        val states = repository(token = "").load(3, refresh = true).toList()
+        assertTrue(states.last() is VideoState.Ready)
+        assertEquals(2, requests.size)
+        assertTrue(requests.last().first.startsWith("/raw/alguien/videos/main/dia_03.mp4?v="))
+        assertEquals(listOf("dia_03.mp4"), folder.list()?.toList())
+    }
+
+    @Test
+    fun `si recargar falla queda el video que ya estaba`() = runTest {
+        val ready = repository().load(3).toList().last() as VideoState.Ready
+        server.close()
+        assertEquals(VideoState.Offline, repository().load(3, refresh = true).toList().last())
+        assertArrayEquals(video, File(ready.path).readBytes())
     }
 }

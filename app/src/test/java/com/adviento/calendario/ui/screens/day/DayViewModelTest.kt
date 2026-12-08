@@ -194,4 +194,13 @@ class DayViewModelTest {
         viewModel.onPlayVideo()
         assertEquals(VideoState.NotYet, viewModel.ready.video)
     }
+
+    @Test
+    fun `recargar el video lo vuelve a bajar y lo muestra`() = test {
+        videos.states = mapOf(5 to listOf(VideoState.Downloading(null), VideoState.Ready("/videos/dia_05.mp4")))
+        val viewModel = viewModel(5)
+        viewModel.onReloadVideo()
+        assertEquals(listOf(5), videos.refreshed)
+        assertEquals(VideoState.Ready("/videos/dia_05.mp4"), viewModel.ready.video)
+    }
 }

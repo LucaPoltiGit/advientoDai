@@ -42,6 +42,7 @@ fun DayNavigation(container: AppContainer, day: Int, onBack: () -> Unit, onOpenT
             onHintSolved = viewModel::onHintSolved,
             onGameSound = viewModel::onGameSound,
             onPlayVideo = viewModel::onPlayVideo,
+            onReloadVideo = viewModel::onReloadVideo,
             onVideoClosed = viewModel::onVideoClosed,
             onOpenTree = onOpenTree,
         ),

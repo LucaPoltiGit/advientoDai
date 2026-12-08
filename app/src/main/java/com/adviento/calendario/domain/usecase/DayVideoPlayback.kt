@@ -22,10 +22,15 @@ class DayVideoPlayback(
     val state: StateFlow<VideoState?> = current.asStateFlow()
     private var job: Job? = null
 
-    fun play() {
+    fun play() = start(refresh = false)
+
+    /** Lo vuelve a bajar aunque ya esté guardado (por si se reemplazó) y lo reproduce. */
+    fun reload() = start(refresh = true)
+
+    private fun start(refresh: Boolean) {
         if (current.value is VideoState.Downloading) return
         job?.cancel()
-        job = scope.launch { repository.load(day).collect { current.value = it } }
+        job = scope.launch { repository.load(day, refresh).collect { current.value = it } }
     }
 
     fun close() {

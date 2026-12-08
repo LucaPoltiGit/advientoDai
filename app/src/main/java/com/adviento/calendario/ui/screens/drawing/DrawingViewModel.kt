@@ -82,6 +82,8 @@ class DrawingViewModel(
 
     fun onPlayVideo() = video.play()
 
+    fun onReloadVideo() = video.reload()
+
     fun onVideoClosed() = video.close()
 
     private fun launchWrite(block: suspend () -> Unit) {

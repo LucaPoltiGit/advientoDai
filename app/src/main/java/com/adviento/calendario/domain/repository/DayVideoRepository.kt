@@ -22,7 +22,11 @@ sealed interface VideoState {
 
 /** Videos de los días: se bajan una vez y después se reproducen sin conexión. */
 interface DayVideoRepository {
-    fun load(day: Int): Flow<VideoState>
+    /**
+     * El video del día: el guardado, o lo baja si no está. Con [refresh] lo vuelve a bajar aunque
+     * ya esté (por si se reemplazó en el repo); si no se puede, el guardado queda como estaba.
+     */
+    fun load(day: Int, refresh: Boolean = false): Flow<VideoState>
 
     /** Borra los videos ya bajados, para volver a buscarlos (por si se reemplazó alguno). */
     suspend fun clearDownloads()

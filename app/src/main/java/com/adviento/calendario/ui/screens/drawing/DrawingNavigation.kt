@@ -55,6 +55,7 @@ fun DrawingNavigation(container: AppContainer, day: Int, onBack: () -> Unit) {
             },
             onPhotoRemoved = viewModel::onPhotoRemoved,
             onPlayVideo = viewModel::onPlayVideo,
+            onReloadVideo = viewModel::onReloadVideo,
             onVideoClosed = viewModel::onVideoClosed,
         ),
     )

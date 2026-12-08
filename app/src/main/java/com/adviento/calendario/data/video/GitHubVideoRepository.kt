@@ -28,26 +28,35 @@ class GitHubVideoRepository(
     private val rawBase: String = "https://raw.githubusercontent.com",
 ) : DayVideoRepository {
 
-    override fun load(day: Int): Flow<VideoState> = flow {
+    override fun load(day: Int, refresh: Boolean): Flow<VideoState> = flow {
         val target = File(folder, fileName(day))
         when {
-            target.isFile && target.length() > 0 -> emit(VideoState.Ready(target.path))
+            !refresh && target.isFile && target.length() > 0 -> emit(VideoState.Ready(target.path))
             repo.isBlank() -> emit(VideoState.NotConfigured)
-            else -> emit(download(day, target))
+            else -> emit(download(day, target, refresh))
         }
     }.flowOn(io)
 
-    private suspend fun FlowCollector<VideoState>.download(day: Int, target: File): VideoState {
+    /**
+     * Con [fresh] pide que no le den una copia vieja: GitHub guarda los archivos unos minutos en su
+     * caché, y sin esto un video recién reemplazado podía volver a bajar el anterior.
+     */
+    private suspend fun FlowCollector<VideoState>.download(day: Int, target: File, fresh: Boolean): VideoState {
         emit(VideoState.Downloading(null))
         val connection = try {
-            val url = if (token.isBlank()) {
+            val base = if (token.isBlank()) {
                 "$rawBase/$repo/$BRANCH/${fileName(day)}"
             } else {
                 "$apiBase/repos/$repo/contents/${fileName(day)}"
             }
+            val url = if (fresh) "$base?v=${System.currentTimeMillis()}" else base
             (URL(url).openConnection() as HttpURLConnection).apply {
                 connectTimeout = TIMEOUT_MILLIS
                 readTimeout = TIMEOUT_MILLIS
+                if (fresh) {
+                    useCaches = false
+                    setRequestProperty("Cache-Control", "no-cache")
+                }
                 if (token.isNotBlank()) {
                     setRequestProperty("Accept", "application/vnd.github.raw")
                     setRequestProperty("Authorization", "Bearer $token")
@@ -97,6 +106,8 @@ class GitHubVideoRepository(
                 }
             }
         }
+        // Al recargar, el viejo se borra recién ahora que el nuevo bajó entero.
+        if (target.exists()) target.delete()
         if (!partial.renameTo(target)) throw IOException("No se pudo guardar ${target.name}")
         return VideoState.Ready(target.path)
     }
