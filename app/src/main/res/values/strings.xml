@@ -209,6 +209,38 @@
     <string name="tester_videos_title">Videos</string>
     <string name="tester_videos_body">Cada video se baja una vez y queda guardado. Si reemplazaste alguno en el repo, borralos para que se vuelvan a bajar.</string>
     <string name="tester_videos_clear">Borrar videos descargados</string>
+    <string name="tester_platformer_title">Juego del 16</string>
+    <string name="tester_platformer_body">Versión de prueba del juego: elegir nivel (del 16 al 24, o el de prueba) y personaje, y jugar. Las monedas todavía son un dibujo provisorio.</string>
+    <string name="tester_platformer_open">Probar juego del 16</string>
+
+    <string name="platformer_pick_title">¿Con quién jugás?</string>
+    <string name="platformer_character_dai">Dai</string>
+    <string name="platformer_character_luca">Luca</string>
+    <string name="platformer_character_pistacho">Pistacho</string>
+    <string name="platformer_character_almendra">Almendra</string>
+    <string name="platformer_left">Izquierda</string>
+    <string name="platformer_right">Derecha</string>
+    <string name="platformer_jump">Saltar</string>
+    <string name="platformer_attack">Golpear</string>
+    <string name="platformer_restart">Reiniciar</string>
+    <string name="platformer_change_character">Personaje</string>
+    <string name="platformer_exit">Salir</string>
+    <string name="platformer_won_title">¡Conseguiste la caja!</string>
+    <string name="platformer_level">Nivel</string>
+    <string name="platformer_level_test">Prueba</string>
+    <plurals name="platformer_won_coins">
+        <item quantity="one">Juntaste %1$d moneda de %2$d. Cada moneda es un mueble nuevo para la casita.</item>
+        <item quantity="other">Juntaste %1$d monedas de %2$d. Cada moneda es un mueble nuevo para la casita.</item>
+    </plurals>
+    <plurals name="platformer_coins">
+        <item quantity="one">%1$d moneda de %2$d</item>
+        <item quantity="other">%1$d monedas de %2$d</item>
+    </plurals>
+    <string name="platformer_play_again">Jugar otra vez</string>
+    <plurals name="platformer_hearts">
+        <item quantity="one">Queda %d corazón</item>
+        <item quantity="other">Quedan %d corazones</item>
+    </plurals>
     <string name="egg_touch">Tocar</string>
     <string name="egg_heart">♥</string>
     <string name="egg_black_cat_name">Pistacho</string>

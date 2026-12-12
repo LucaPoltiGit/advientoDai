@@ -1,0 +1,966 @@
+{
+ "characters": {
+  "dai": {
+   "idle": {
+    "asset": "game16/characters/dai_idle.webp",
+    "frames": 8,
+    "frameWidth": 84,
+    "frameHeight": 213,
+    "centerX": 44.6,
+    "bottomPad": 2.2
+   },
+   "walk": {
+    "asset": "game16/characters/dai_walk.webp",
+    "frames": 8,
+    "frameWidth": 123,
+    "frameHeight": 212,
+    "centerX": 59.8,
+    "bottomPad": 2.2
+   },
+   "jump": {
+    "asset": "game16/characters/dai_jump.webp",
+    "frames": 8,
+    "frameWidth": 134,
+    "frameHeight": 213,
+    "centerX": 64.4,
+    "bottomPad": 2.2
+   },
+   "attack": {
+    "asset": "game16/characters/dai_attack.webp",
+    "frames": 8,
+    "frameWidth": 150,
+    "frameHeight": 212,
+    "centerX": 70.1,
+    "bottomPad": 2.2
+   },
+   "hurt": {
+    "asset": "game16/characters/dai_hurt.webp",
+    "frames": 8,
+    "frameWidth": 141,
+    "frameHeight": 213,
+    "centerX": 67.3,
+    "bottomPad": 2.2
+   },
+   "win": {
+    "asset": "game16/characters/dai_win.webp",
+    "frames": 8,
+    "frameWidth": 120,
+    "frameHeight": 210,
+    "centerX": 55.9,
+    "bottomPad": 2.2
+   },
+   "push": {
+    "asset": "game16/characters/dai_push.webp",
+    "frames": 8,
+    "frameWidth": 131,
+    "frameHeight": 212,
+    "centerX": 65.1,
+    "bottomPad": 2.2
+   },
+   "wait": {
+    "asset": "game16/characters/dai_wait.webp",
+    "frames": 8,
+    "frameWidth": 150,
+    "frameHeight": 212,
+    "centerX": 72.1,
+    "bottomPad": 2.2
+   }
+  },
+  "luca": {
+   "idle": {
+    "asset": "game16/characters/luca_idle.webp",
+    "frames": 8,
+    "frameWidth": 74,
+    "frameHeight": 195,
+    "centerX": 34.8,
+    "bottomPad": 2.2
+   },
+   "walk": {
+    "asset": "game16/characters/luca_walk.webp",
+    "frames": 8,
+    "frameWidth": 127,
+    "frameHeight": 193,
+    "centerX": 65.5,
+    "bottomPad": 2.2
+   },
+   "jump": {
+    "asset": "game16/characters/luca_jump.webp",
+    "frames": 8,
+    "frameWidth": 132,
+    "frameHeight": 191,
+    "centerX": 65.5,
+    "bottomPad": 2.2
+   },
+   "attack": {
+    "asset": "game16/characters/luca_attack.webp",
+    "frames": 8,
+    "frameWidth": 157,
+    "frameHeight": 191,
+    "centerX": 72.0,
+    "bottomPad": 2.2
+   },
+   "hurt": {
+    "asset": "game16/characters/luca_hurt.webp",
+    "frames": 8,
+    "frameWidth": 136,
+    "frameHeight": 194,
+    "centerX": 67.2,
+    "bottomPad": 2.2
+   },
+   "win": {
+    "asset": "game16/characters/luca_win.webp",
+    "frames": 8,
+    "frameWidth": 120,
+    "frameHeight": 190,
+    "centerX": 56.8,
+    "bottomPad": 2.2
+   },
+   "push": {
+    "asset": "game16/characters/luca_push.webp",
+    "frames": 8,
+    "frameWidth": 130,
+    "frameHeight": 191,
+    "centerX": 68.9,
+    "bottomPad": 2.2
+   },
+   "wait": {
+    "asset": "game16/characters/luca_wait.webp",
+    "frames": 8,
+    "frameWidth": 125,
+    "frameHeight": 196,
+    "centerX": 61.9,
+    "bottomPad": 2.2
+   }
+  },
+  "pistacho": {
+   "idle": {
+    "asset": "game16/characters/pistacho_idle.webp",
+    "frames": 8,
+    "frameWidth": 145,
+    "frameHeight": 88,
+    "centerX": 79.7,
+    "bottomPad": 2.2
+   },
+   "walk": {
+    "asset": "game16/characters/pistacho_walk.webp",
+    "frames": 8,
+    "frameWidth": 155,
+    "frameHeight": 84,
+    "centerX": 86.1,
+    "bottomPad": 2.2
+   },
+   "jump": {
+    "asset": "game16/characters/pistacho_jump.webp",
+    "frames": 8,
+    "frameWidth": 153,
+    "frameHeight": 92,
+    "centerX": 86.3,
+    "bottomPad": 2.2
+   },
+   "attack": {
+    "asset": "game16/characters/pistacho_attack.webp",
+    "frames": 8,
+    "frameWidth": 160,
+    "frameHeight": 87,
+    "centerX": 82.5,
+    "bottomPad": 2.2
+   },
+   "hurt": {
+    "asset": "game16/characters/pistacho_hurt.webp",
+    "frames": 8,
+    "frameWidth": 150,
+    "frameHeight": 99,
+    "centerX": 82.3,
+    "bottomPad": 2.2
+   },
+   "win": {
+    "asset": "game16/characters/pistacho_win.webp",
+    "frames": 8,
+    "frameWidth": 150,
+    "frameHeight": 127,
+    "centerX": 82.5,
+    "bottomPad": 2.2
+   },
+   "push": {
+    "asset": "game16/characters/pistacho_push.webp",
+    "frames": 8,
+    "frameWidth": 152,
+    "frameHeight": 79,
+    "centerX": 85.0,
+    "bottomPad": 2.2
+   },
+   "wait": {
+    "asset": "game16/characters/pistacho_wait.webp",
+    "frames": 8,
+    "frameWidth": 129,
+    "frameHeight": 101,
+    "centerX": 65.5,
+    "bottomPad": 2.2
+   }
+  },
+  "almendra": {
+   "idle": {
+    "asset": "game16/characters/almendra_idle.webp",
+    "frames": 8,
+    "frameWidth": 142,
+    "frameHeight": 116,
+    "centerX": 74.9,
+    "bottomPad": 2.2
+   },
+   "walk": {
+    "asset": "game16/characters/almendra_walk.webp",
+    "frames": 8,
+    "frameWidth": 152,
+    "frameHeight": 116,
+    "centerX": 80.7,
+    "bottomPad": 2.2
+   },
+   "jump": {
+    "asset": "game16/characters/almendra_jump.webp",
+    "frames": 8,
+    "frameWidth": 155,
+    "frameHeight": 116,
+    "centerX": 86.4,
+    "bottomPad": 2.2
+   },
+   "attack": {
+    "asset": "game16/characters/almendra_attack.webp",
+    "frames": 8,
+    "frameWidth": 151,
+    "frameHeight": 110,
+    "centerX": 72.6,
+    "bottomPad": 2.2
+   },
+   "hurt": {
+    "asset": "game16/characters/almendra_hurt.webp",
+    "frames": 8,
+    "frameWidth": 150,
+    "frameHeight": 114,
+    "centerX": 82.6,
+    "bottomPad": 2.2
+   },
+   "win": {
+    "asset": "game16/characters/almendra_win.webp",
+    "frames": 8,
+    "frameWidth": 141,
+    "frameHeight": 120,
+    "centerX": 76.3,
+    "bottomPad": 2.2
+   },
+   "push": {
+    "asset": "game16/characters/almendra_push.webp",
+    "frames": 8,
+    "frameWidth": 148,
+    "frameHeight": 111,
+    "centerX": 78.0,
+    "bottomPad": 2.2
+   },
+   "wait": {
+    "asset": "game16/characters/almendra_wait.webp",
+    "frames": 8,
+    "frameWidth": 105,
+    "frameHeight": 121,
+    "centerX": 51.9,
+    "bottomPad": 1.8
+   }
+  }
+ },
+ "scenes": {
+  "yard": {
+   "tilePx": 247,
+   "walkY": 144,
+   "fillTopY": 308,
+   "platY": 662,
+   "edgeOut": 25,
+   "tiles": {
+    "surface_1": {
+     "asset": "game16/scene_a/surface_1.webp",
+     "x0": 42,
+     "y0": 129,
+     "x1": 289,
+     "y1": 281
+    },
+    "surface_2": {
+     "asset": "game16/scene_a/surface_2.webp",
+     "x0": 316,
+     "y0": 103,
+     "x1": 562,
+     "y1": 281
+    },
+    "surface_left": {
+     "asset": "game16/scene_a/surface_left.webp",
+     "x0": 628,
+     "y0": 131,
+     "x1": 836,
+     "y1": 281
+    },
+    "surface_right": {
+     "asset": "game16/scene_a/surface_right.webp",
+     "x0": 863,
+     "y0": 131,
+     "x1": 1070,
+     "y1": 281
+    },
+    "fill_1": {
+     "asset": "game16/scene_a/fill_1.webp",
+     "x0": 42,
+     "y0": 308,
+     "x1": 289,
+     "y1": 554
+    },
+    "fill_2": {
+     "asset": "game16/scene_a/fill_2.webp",
+     "x0": 316,
+     "y0": 308,
+     "x1": 562,
+     "y1": 554
+    },
+    "fill_left": {
+     "asset": "game16/scene_a/fill_left.webp",
+     "x0": 694,
+     "y0": 308,
+     "x1": 836,
+     "y1": 554
+    },
+    "fill_right": {
+     "asset": "game16/scene_a/fill_right.webp",
+     "x0": 863,
+     "y0": 308,
+     "x1": 1003,
+     "y1": 554
+    },
+    "platform_left": {
+     "asset": "game16/scene_a/platform_left.webp",
+     "x0": 114,
+     "y0": 662,
+     "x1": 289,
+     "y1": 751
+    },
+    "platform_mid": {
+     "asset": "game16/scene_a/platform_mid.webp",
+     "x0": 316,
+     "y0": 664,
+     "x1": 563,
+     "y1": 751
+    },
+    "platform_right": {
+     "asset": "game16/scene_a/platform_right.webp",
+     "x0": 589,
+     "y0": 662,
+     "x1": 765,
+     "y1": 751
+    },
+    "brick": {
+     "asset": "game16/scene_a/brick.webp",
+     "x0": 858,
+     "y0": 583,
+     "x1": 1114,
+     "y1": 828
+    }
+   },
+   "decor": {
+    "snowman": {
+     "asset": "game16/scene_a/decor/snowman.webp",
+     "width": 169,
+     "height": 195
+    },
+    "bush": {
+     "asset": "game16/scene_a/decor/bush.webp",
+     "width": 185,
+     "height": 132
+    },
+    "lamp": {
+     "asset": "game16/scene_a/decor/lamp.webp",
+     "width": 60,
+     "height": 238
+    },
+    "mailbox": {
+     "asset": "game16/scene_a/decor/mailbox.webp",
+     "width": 114,
+     "height": 178
+    },
+    "sled": {
+     "asset": "game16/scene_a/decor/sled.webp",
+     "width": 215,
+     "height": 89
+    },
+    "gift": {
+     "asset": "game16/scene_a/decor/gift.webp",
+     "width": 106,
+     "height": 113
+    },
+    "fence": {
+     "asset": "game16/scene_a/decor/fence.webp",
+     "width": 213,
+     "height": 129
+    },
+    "pine": {
+     "asset": "game16/scene_a/decor/pine.webp",
+     "width": 164,
+     "height": 218
+    },
+    "logs": {
+     "asset": "game16/scene_a/decor/logs.webp",
+     "width": 174,
+     "height": 122
+    },
+    "footprints": {
+     "asset": "game16/scene_a/decor/footprints.webp",
+     "width": 236,
+     "height": 53
+    },
+    "lights": {
+     "asset": "game16/scene_a/decor/lights.webp",
+     "width": 244,
+     "height": 78
+    },
+    "sign": {
+     "asset": "game16/scene_a/decor/sign.webp",
+     "width": 156,
+     "height": 193
+    }
+   },
+   "far": "game16/scene_a/far.webp",
+   "mid": "game16/scene_a/mid.webp"
+  },
+  "warehouse": {
+   "tilePx": 283,
+   "walkY": 166,
+   "fillTopY": 171,
+   "platY": 663,
+   "edgeOut": 8,
+   "tiles": {
+    "surface_1": {
+     "asset": "game16/scene_b/surface_1.webp",
+     "x0": 2,
+     "y0": 111,
+     "x1": 285,
+     "y1": 285
+    },
+    "surface_2": {
+     "asset": "game16/scene_b/surface_2.webp",
+     "x0": 290,
+     "y0": 111,
+     "x1": 573,
+     "y1": 285
+    },
+    "surface_left": {
+     "asset": "game16/scene_b/surface_left.webp",
+     "x0": 647,
+     "y0": 111,
+     "x1": 861,
+     "y1": 285
+    },
+    "surface_right": {
+     "asset": "game16/scene_b/surface_right.webp",
+     "x0": 866,
+     "y0": 111,
+     "x1": 1081,
+     "y1": 285
+    },
+    "fill_1": {
+     "asset": "game16/scene_b/fill_1.webp",
+     "x0": 2,
+     "y0": 290,
+     "x1": 285,
+     "y1": 573
+    },
+    "fill_2": {
+     "asset": "game16/scene_b/fill_2.webp",
+     "x0": 290,
+     "y0": 290,
+     "x1": 573,
+     "y1": 573
+    },
+    "fill_left": {
+     "asset": "game16/scene_b/fill_left.webp",
+     "x0": 647,
+     "y0": 290,
+     "x1": 861,
+     "y1": 573
+    },
+    "fill_right": {
+     "asset": "game16/scene_b/fill_right.webp",
+     "x0": 866,
+     "y0": 290,
+     "x1": 1080,
+     "y1": 573
+    },
+    "platform_left": {
+     "asset": "game16/scene_b/platform_left.webp",
+     "x0": 49,
+     "y0": 643,
+     "x1": 285,
+     "y1": 812
+    },
+    "platform_mid": {
+     "asset": "game16/scene_b/platform_mid.webp",
+     "x0": 290,
+     "y0": 651,
+     "x1": 573,
+     "y1": 795
+    },
+    "platform_right": {
+     "asset": "game16/scene_b/platform_right.webp",
+     "x0": 578,
+     "y0": 643,
+     "x1": 814,
+     "y1": 812
+    },
+    "brick": {
+     "asset": "game16/scene_b/brick.webp",
+     "x0": 898,
+     "y0": 628,
+     "x1": 1118,
+     "y1": 822
+    }
+   },
+   "decor": {
+    "boxes": {
+     "asset": "game16/scene_b/decor/boxes.webp",
+     "width": 164,
+     "height": 211
+    },
+    "tape": {
+     "asset": "game16/scene_b/decor/tape.webp",
+     "width": 91,
+     "height": 56
+    },
+    "dolly": {
+     "asset": "game16/scene_b/decor/dolly.webp",
+     "width": 163,
+     "height": 214
+    },
+    "mattress": {
+     "asset": "game16/scene_b/decor/mattress.webp",
+     "width": 184,
+     "height": 224
+    },
+    "hanging_lamp": {
+     "asset": "game16/scene_b/decor/hanging_lamp.webp",
+     "width": 114,
+     "height": 159
+    },
+    "trash_bag": {
+     "asset": "game16/scene_b/decor/trash_bag.webp",
+     "width": 139,
+     "height": 160
+    },
+    "covered_chair": {
+     "asset": "game16/scene_b/decor/covered_chair.webp",
+     "width": 166,
+     "height": 197
+    },
+    "cone": {
+     "asset": "game16/scene_b/decor/cone.webp",
+     "width": 112,
+     "height": 141
+    },
+    "broom": {
+     "asset": "game16/scene_b/decor/broom.webp",
+     "width": 147,
+     "height": 237
+    },
+    "open_box": {
+     "asset": "game16/scene_b/decor/open_box.webp",
+     "width": 199,
+     "height": 158
+    },
+    "plant": {
+     "asset": "game16/scene_b/decor/plant.webp",
+     "width": 165,
+     "height": 207
+    },
+    "sign": {
+     "asset": "game16/scene_b/decor/sign.webp",
+     "width": 186,
+     "height": 177
+    }
+   },
+   "far": "game16/scene_b/far.webp",
+   "farAnchor": "bottom"
+  },
+  "rooftops": {
+   "tilePx": 242,
+   "walkY": 97,
+   "fillTopY": 309,
+   "platY": 685,
+   "edgeOut": 20,
+   "tiles": {
+    "surface_1": {
+     "asset": "game16/scene_c/surface_1.webp",
+     "x0": 32,
+     "y0": 75,
+     "x1": 274,
+     "y1": 274
+    },
+    "surface_2": {
+     "asset": "game16/scene_c/surface_2.webp",
+     "x0": 311,
+     "y0": 53,
+     "x1": 558,
+     "y1": 274
+    },
+    "surface_left": {
+     "asset": "game16/scene_c/surface_left.webp",
+     "x0": 613,
+     "y0": 74,
+     "x1": 841,
+     "y1": 274
+    },
+    "surface_right": {
+     "asset": "game16/scene_c/surface_right.webp",
+     "x0": 878,
+     "y0": 75,
+     "x1": 1105,
+     "y1": 274
+    },
+    "fill_1": {
+     "asset": "game16/scene_c/fill_1.webp",
+     "x0": 32,
+     "y0": 309,
+     "x1": 274,
+     "y1": 555
+    },
+    "fill_2": {
+     "asset": "game16/scene_c/fill_2.webp",
+     "x0": 311,
+     "y0": 309,
+     "x1": 558,
+     "y1": 555
+    },
+    "fill_left": {
+     "asset": "game16/scene_c/fill_left.webp",
+     "x0": 656,
+     "y0": 308,
+     "x1": 841,
+     "y1": 555
+    },
+    "fill_right": {
+     "asset": "game16/scene_c/fill_right.webp",
+     "x0": 878,
+     "y0": 309,
+     "x1": 1061,
+     "y1": 555
+    },
+    "platform_left": {
+     "asset": "game16/scene_c/platform_left.webp",
+     "x0": 79,
+     "y0": 676,
+     "x1": 275,
+     "y1": 810
+    },
+    "platform_mid": {
+     "asset": "game16/scene_c/platform_mid.webp",
+     "x0": 311,
+     "y0": 679,
+     "x1": 559,
+     "y1": 810
+    },
+    "platform_right": {
+     "asset": "game16/scene_c/platform_right.webp",
+     "x0": 594,
+     "y0": 676,
+     "x1": 788,
+     "y1": 811
+    },
+    "brick": {
+     "asset": "game16/scene_c/brick.webp",
+     "x0": 928,
+     "y0": 621,
+     "x1": 1071,
+     "y1": 802
+    }
+   },
+   "decor": {
+    "chimney": {
+     "asset": "game16/scene_c/decor/chimney.webp",
+     "width": 140,
+     "height": 102
+    },
+    "antenna": {
+     "asset": "game16/scene_c/decor/antenna.webp",
+     "width": 183,
+     "height": 194
+    },
+    "water_tank": {
+     "asset": "game16/scene_c/decor/water_tank.webp",
+     "width": 182,
+     "height": 201
+    },
+    "santa": {
+     "asset": "game16/scene_c/decor/santa.webp",
+     "width": 167,
+     "height": 201
+    },
+    "lights": {
+     "asset": "game16/scene_c/decor/lights.webp",
+     "width": 220,
+     "height": 80
+    },
+    "star": {
+     "asset": "game16/scene_c/decor/star.webp",
+     "width": 169,
+     "height": 188
+    },
+    "balcony": {
+     "asset": "game16/scene_c/decor/balcony.webp",
+     "width": 243,
+     "height": 139
+    },
+    "xmas_tree": {
+     "asset": "game16/scene_c/decor/xmas_tree.webp",
+     "width": 132,
+     "height": 218
+    },
+    "street_lamp": {
+     "asset": "game16/scene_c/decor/street_lamp.webp",
+     "width": 97,
+     "height": 210
+    },
+    "dove": {
+     "asset": "game16/scene_c/decor/dove.webp",
+     "width": 184,
+     "height": 140
+    },
+    "gift": {
+     "asset": "game16/scene_c/decor/gift.webp",
+     "width": 152,
+     "height": 166
+    },
+    "sign": {
+     "asset": "game16/scene_c/decor/sign.webp",
+     "width": 163,
+     "height": 176
+    }
+   },
+   "far": "game16/scene_c/far.webp",
+   "mid": "game16/scene_c/mid.webp",
+   "brickStack": {
+    "ledge": 45,
+    "bodyTop": 84,
+    "bodyBottom": 156,
+    "left": 10,
+    "right": 134
+   }
+  }
+ },
+ "objects": {
+  "crate_wood": {
+   "asset": "game16/objects/crate_wood.webp",
+   "frames": 1,
+   "frameWidth": 127,
+   "frameHeight": 134,
+   "box": [
+    0,
+    0,
+    127,
+    134
+   ]
+  },
+  "crate_snow": {
+   "asset": "game16/objects/crate_snow.webp",
+   "frames": 1,
+   "frameWidth": 131,
+   "frameHeight": 138,
+   "box": [
+    0,
+    0,
+    131,
+    138
+   ]
+  },
+  "crate_box": {
+   "asset": "game16/objects/crate_box.webp",
+   "frames": 1,
+   "frameWidth": 126,
+   "frameHeight": 134,
+   "box": [
+    0,
+    0,
+    126,
+    134
+   ]
+  },
+  "fragile": {
+   "asset": "game16/objects/fragile.webp",
+   "frames": 6,
+   "frameWidth": 182,
+   "frameHeight": 162,
+   "box": [
+    18,
+    49,
+    165,
+    155
+   ]
+  },
+  "button_red": {
+   "asset": "game16/objects/button_red.webp",
+   "frames": 2,
+   "frameWidth": 112,
+   "frameHeight": 52,
+   "box": [
+    0,
+    0,
+    112,
+    52
+   ]
+  },
+  "button_blue": {
+   "asset": "game16/objects/button_blue.webp",
+   "frames": 2,
+   "frameWidth": 112,
+   "frameHeight": 52,
+   "box": [
+    0,
+    0,
+    112,
+    52
+   ]
+  },
+  "button_yellow": {
+   "asset": "game16/objects/button_yellow.webp",
+   "frames": 2,
+   "frameWidth": 112,
+   "frameHeight": 52,
+   "box": [
+    0,
+    0,
+    112,
+    52
+   ]
+  },
+  "door": {
+   "asset": "game16/objects/door.webp",
+   "frames": 6,
+   "frameWidth": 121,
+   "frameHeight": 218,
+   "box": [
+    0,
+    0,
+    120,
+    218
+   ]
+  },
+  "goal": {
+   "asset": "game16/objects/goal.webp",
+   "frames": 8,
+   "frameWidth": 166,
+   "frameHeight": 160,
+   "box": [
+    25,
+    46,
+    158,
+    160
+   ]
+  },
+  "checkpoint": {
+   "asset": "game16/objects/checkpoint.webp",
+   "frames": 5,
+   "frameWidth": 85,
+   "frameHeight": 236,
+   "box": [
+    1,
+    0,
+    84,
+    236
+   ]
+  },
+  "heart": {
+   "asset": "game16/objects/heart.webp",
+   "frames": 5,
+   "frameWidth": 84,
+   "frameHeight": 75,
+   "box": [
+    4,
+    9,
+    80,
+    74
+   ]
+  },
+  "pelusa_walk": {
+   "asset": "game16/objects/pelusa_walk.webp",
+   "frames": 8,
+   "frameWidth": 115,
+   "frameHeight": 124,
+   "box": [
+    3,
+    14,
+    108,
+    124
+   ]
+  },
+  "pelusa_stunned": {
+   "asset": "game16/objects/pelusa_stunned.webp",
+   "frames": 4,
+   "frameWidth": 136,
+   "frameHeight": 139,
+   "box": [
+    0,
+    0,
+    135,
+    139
+   ]
+  },
+  "pelusa_vanish": {
+   "asset": "game16/objects/pelusa_vanish.webp",
+   "frames": 6,
+   "frameWidth": 168,
+   "frameHeight": 159,
+   "box": [
+    16,
+    26,
+    146,
+    159
+   ]
+  },
+  "fx_jump": {
+   "asset": "game16/objects/fx_jump.webp",
+   "frames": 4,
+   "frameWidth": 77,
+   "frameHeight": 36,
+   "box": [
+    14,
+    20,
+    64,
+    35
+   ]
+  },
+  "fx_hit": {
+   "asset": "game16/objects/fx_hit.webp",
+   "frames": 4,
+   "frameWidth": 67,
+   "frameHeight": 64,
+   "box": [
+    14,
+    14,
+    53,
+    51
+   ]
+  },
+  "fx_land": {
+   "asset": "game16/objects/fx_land.webp",
+   "frames": 4,
+   "frameWidth": 58,
+   "frameHeight": 25,
+   "box": [
+    3,
+    2,
+    36,
+    25
+   ]
+  },
+  "fx_sparkle": {
+   "asset": "game16/objects/fx_sparkle.webp",
+   "frames": 4,
+   "frameWidth": 54,
+   "frameHeight": 59,
+   "box": [
+    16,
+    18,
+    38,
+    42
+   ]
+  }
+ }
+}

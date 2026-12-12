@@ -30,6 +30,7 @@ import com.adviento.calendario.ui.screens.tester.components.TesterDayPanel
 import com.adviento.calendario.ui.screens.tester.components.TesterDoorGrid
 import com.adviento.calendario.ui.screens.tester.components.TestNotificationCard
 import com.adviento.calendario.ui.screens.tester.components.VideoTesterCard
+import com.adviento.calendario.ui.screens.tester.components.PlatformerTesterCard
 import com.adviento.calendario.ui.screens.tester.components.EasterEggTesterCard
 import com.adviento.calendario.model.EasterEggId
 import com.adviento.calendario.ui.screens.tester.components.UseInAppControl
@@ -51,6 +52,7 @@ data class TesterActions(
     val onShowEasterEgg: (EasterEggId) -> Unit = {},
     val onResetEasterEggs: () -> Unit = {},
     val onClearVideos: () -> Unit = {},
+    val onOpenPlatformer: () -> Unit = {},
 )
 
 @Composable
@@ -111,6 +113,7 @@ private fun TesterContent(
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
         EasterEggTesterCard(currentEasterEgg, actions.onShowEasterEgg, actions.onResetEasterEggs)
         VideoTesterCard(actions.onClearVideos)
+        PlatformerTesterCard(actions.onOpenPlatformer)
         ResetButton(actions.onReset)
     }
 }

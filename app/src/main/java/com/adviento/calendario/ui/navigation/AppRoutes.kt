@@ -28,3 +28,7 @@ data object SettingsRoute
 
 @Serializable
 data object TesterRoute
+
+/** Juego del 16 (por ahora solo en la de prueba, desde el Tester). */
+@Serializable
+data object PlatformerRoute

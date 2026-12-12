@@ -15,6 +15,7 @@ import com.adviento.calendario.ui.screens.day.DayNavigation
 import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
 import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.found.FoundNavigation
+import com.adviento.calendario.ui.screens.platformer.PlatformerNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
 import com.adviento.calendario.ui.screens.tree.TreeNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
@@ -58,7 +59,14 @@ fun AppNavHost(
         composable<FoundRoute> { FoundNavigation(container) }
         composable<TreeRoute> { TreeNavigation(container) }
         if (BuildConfig.DEBUG) {
-            composable<TesterRoute> { TesterNavigation(container, onBack = { navController.popBackStack() }) }
+            composable<TesterRoute> {
+                TesterNavigation(
+                    container,
+                    onBack = { navController.popBackStack() },
+                    onOpenPlatformer = { navController.navigate(PlatformerRoute) },
+                )
+            }
+            composable<PlatformerRoute> { PlatformerNavigation(onBack = back) }
         }
     }
 }

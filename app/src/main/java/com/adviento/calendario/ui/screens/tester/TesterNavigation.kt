@@ -11,7 +11,7 @@ import com.adviento.calendario.AppContainer
 import kotlinx.coroutines.launch
 
 @Composable
-fun TesterNavigation(container: AppContainer, onBack: () -> Unit) {
+fun TesterNavigation(container: AppContainer, onBack: () -> Unit, onOpenPlatformer: () -> Unit) {
     val viewModel: TesterViewModel = viewModel(factory = testerViewModelFactory(container))
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -37,6 +37,7 @@ fun TesterNavigation(container: AppContainer, onBack: () -> Unit) {
             },
             onResetEasterEggs = { scope.launch { container.resetEasterEggs() } },
             onClearVideos = { scope.launch { container.dayVideos.clearDownloads() } },
+            onOpenPlatformer = onOpenPlatformer,
         ),
     )
 }
