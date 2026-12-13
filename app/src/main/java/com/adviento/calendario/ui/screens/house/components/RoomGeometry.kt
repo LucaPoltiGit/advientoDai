@@ -8,6 +8,7 @@ import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.min
 
 /** Alto de la pared del fondo, en celdas. */
@@ -22,17 +23,29 @@ private const val FRAME_CELLS = 0.35f
 /** El dibujo ocupa casi todo el ancho de sus celdas. */
 private const val FILL = 0.94f
 
+/** Filas con las que se calcula el tamaño de la celda: así es igual en todos los ambientes. */
+private const val REFERENCE_ROWS = 4
+
+/** Celdas que se ven a lo ancho como mínimo (en pantallas muy anchas y bajas). */
+private const val MIN_VISIBLE_COLUMNS = 6
+
 /**
  * Dónde cae cada celda del ambiente en pantalla. La pared ocupa arriba, el piso abajo; un mueble se
  * apoya sobre el borde de adelante de sus celdas y se escala para llenar su ancho.
+ *
+ * La celda sale del alto (igual en todos los ambientes): si el ambiente no entra a lo ancho, se corre
+ * [scroll] px hacia la izquierda (de 0 a [maxScroll]).
  */
-class RoomGeometry(size: Size, val room: RoomId) {
+class RoomGeometry(val size: Size, val room: RoomId, scroll: Float = 0f) {
     val cell: Float = min(
-        size.width / (room.columns + FRAME_CELLS * 2),
-        size.height / (WALL_CELLS + room.rows * DEPTH + FRAME_CELLS * 2),
+        size.width / (MIN_VISIBLE_COLUMNS + FRAME_CELLS * 2),
+        size.height / (WALL_CELLS + max(room.rows, REFERENCE_ROWS) * DEPTH + FRAME_CELLS * 2),
     )
     val rowHeight = cell * DEPTH
-    val left = (size.width - room.columns * cell) / 2
+    private val contentWidth = (room.columns + FRAME_CELLS * 2) * cell
+    val maxScroll: Float = max(0f, contentWidth - size.width)
+    val scroll: Float = scroll.coerceIn(0f, maxScroll)
+    val left = if (maxScroll == 0f) (size.width - room.columns * cell) / 2 else FRAME_CELLS * cell - this.scroll
     val right = left + room.columns * cell
     val wallTop = (size.height - (WALL_CELLS + room.rows * DEPTH) * cell) / 2
     val floorTop = wallTop + WALL_CELLS * cell
@@ -70,6 +83,15 @@ class RoomGeometry(size: Size, val room: RoomId) {
         val bottom = if (item.kind.onWall) spot.bottom else spot.bottom - rowHeight * 0.12f
         return Rect(spot.center.x - width / 2, bottom - height, spot.center.x + width / 2, bottom)
     }
+
+    /** Qué parte del ambiente se ve, de 0 a 1 (para la barrita de abajo). */
+    val visibleFraction: Float get() = min(1f, size.width / contentWidth)
+
+    /** La columna que queda en el medio de la pantalla. */
+    fun centerColumn(): Int = floor((size.width / 2 - left) / cell).toInt().coerceIn(0, room.columns - 1)
+
+    /** Centro de una celda en pantalla (para caminar). Acepta medias celdas. */
+    fun cellCenter(x: Float, y: Float) = Offset(left + (x + 0.5f) * cell, floorTop + (y + 0.5f) * rowHeight)
 
     /** La celda bajo [point] (puede quedar afuera de la cuadrícula: lo decide quien la usa). */
     fun cellAt(point: Offset): Pair<Int, Int> =

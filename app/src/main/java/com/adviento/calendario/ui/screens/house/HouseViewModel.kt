@@ -57,9 +57,10 @@ class HouseViewModel(
 
     fun onNoticeShown() = local.update { it.copy(notice = null) }
 
-    fun onAddFurniture(kind: FurnitureKind) {
+    /** [nearColumn]: la columna que se ve en el medio; el mueble va lo más cerca posible de ella. */
+    fun onAddFurniture(kind: FurnitureKind, nearColumn: Int?) {
         val room = local.value.room
-        edit(R.string.house_no_room, { HouseRules.placeAnywhere(it, room, kind) }) { house ->
+        edit(R.string.house_no_room, { HouseRules.placeAnywhere(it, room, kind, nearColumn) }) { house ->
             val placed = house.placements.lastOrNull { it.kind == kind }
             local.update { it.copy(selectedId = placed?.id) }
         }

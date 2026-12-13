@@ -4,14 +4,15 @@ import kotlinx.serialization.Serializable
 
 /**
  * Los ambientes de la casa, con su cuadrícula de piso ([columns] de ancho por [rows] de fondo) y el
- * piso con el que arrancan. Los nombres se guardan: no renombrar.
+ * piso con el que arrancan. Son más anchos que la pantalla: se recorren de costado. Agrandar es seguro
+ * (lo guardado sigue entrando); achicar no. Los nombres se guardan: no renombrar.
  */
 enum class RoomId(val columns: Int, val rows: Int, val defaultFloor: FloorStyle, val outdoor: Boolean = false) {
-    Bedroom(7, 4, FloorStyle.WoodLight),
-    Living(9, 4, FloorStyle.WoodDark),
-    Study(7, 4, FloorStyle.WoodLight),
-    Bathroom(5, 3, FloorStyle.TileWhite),
-    Yard(9, 4, FloorStyle.Grass, outdoor = true),
+    Bedroom(11, 4, FloorStyle.WoodLight),
+    Living(14, 4, FloorStyle.WoodDark),
+    Study(11, 4, FloorStyle.WoodLight),
+    Bathroom(8, 3, FloorStyle.TileWhite),
+    Yard(14, 4, FloorStyle.Grass, outdoor = true),
 }
 
 /**

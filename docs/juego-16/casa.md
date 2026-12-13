@@ -3,7 +3,9 @@
 Versión de prueba del 12/12/2026. Se abre desde el Tester → "Decorar la casa" (solo en la de prueba), en horizontal.
 
 ## Cómo es
-- **Cinco ambientes:** Dormitorio (7×4 celdas), Living y cocina (9×4), Estudio (7×4), Baño (5×3) y Patio (9×4). Se cambia de uno a otro con las pestañas de arriba.
+- **Cinco ambientes:** Dormitorio (11×4 celdas), Living y cocina (14×4), Estudio (11×4), Baño (8×3) y Patio (14×4). Se cambia de uno a otro con las pestañas de arriba. (Eran 7, 9, 7, 5 y 9 de ancho: se agrandaron el 13/12; agrandar no rompe lo guardado, achicar sí.)
+- **Más anchos que la pantalla (13/12):** la celda sale del alto (igual en todos los ambientes, así no se achica) y el ambiente se corre de costado arrastrando el piso o la pared. Un mueble arrastrado contra un borde también lo corre. Abajo, una barrita muestra qué parte se ve. Un mueble nuevo de la caja va lo más cerca posible de la columna del medio de lo que se ve (`HouseRules.placeAnywhere(nearColumn)`).
+- **Panel que se oculta:** "Ocultar" achica el panel de la derecha y deja más lugar para el ambiente; "Muebles y piso" lo vuelve a abrir.
 - **Vista:** casita de muñecas cortada. Arriba, la pared del fondo (distinta en cada ambiente; en el patio, cielo y cerca); abajo, el piso en cuadrícula, visto apenas desde arriba: cada fila se dibuja más baja que ancha.
 - **Muebles:** cada uno ocupa un rectángulo de celdas (tabla abajo). Se apoya sobre el borde de adelante de sus celdas y lo de adelante tapa a lo de atrás. La sombra la dibuja la app (la de las hojas se saca al recortar).
 - **Caja de muebles** (panel de la derecha): tocar un mueble lo pone en el primer lugar libre del ambiente que se ve (de atrás hacia adelante). Si no entra, avisa.

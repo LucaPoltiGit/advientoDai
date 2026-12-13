@@ -223,6 +223,8 @@
     <string name="house_room_yard">Patio</string>
     <string name="house_panel_furniture">Muebles</string>
     <string name="house_panel_floor">Piso</string>
+    <string name="house_panel_hide">Ocultar</string>
+    <string name="house_panel_show">Muebles y piso</string>
     <string name="house_box_hint">Tocá un mueble para ponerlo en este ambiente. Después se arrastra para moverlo.</string>
     <string name="house_box_empty">Ya pusiste todos los muebles. Para guardar uno, tocalo y elegí "Guardar".</string>
     <string name="house_floor_hint">Piso de este ambiente</string>

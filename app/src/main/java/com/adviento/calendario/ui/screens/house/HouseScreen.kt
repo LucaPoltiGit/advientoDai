@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.FilterChip
@@ -16,7 +17,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -31,6 +40,7 @@ import com.adviento.calendario.ui.screens.house.components.FloorPicker
 import com.adviento.calendario.ui.screens.house.components.FurnitureBox
 import com.adviento.calendario.ui.screens.house.components.FurnitureView
 import com.adviento.calendario.ui.screens.house.components.RoomCanvas
+import com.adviento.calendario.ui.screens.house.components.RoomGeometry
 import com.adviento.calendario.ui.screens.house.components.RoomTabs
 import com.adviento.calendario.ui.screens.house.components.SelectionBar
 import com.adviento.calendario.ui.screens.house.components.label
@@ -46,7 +56,8 @@ data class HouseActions(
     val onBack: () -> Unit = {},
     val onRoomSelected: (RoomId) -> Unit = {},
     val onPanelSelected: (HousePanel) -> Unit = {},
-    val onAddFurniture: (FurnitureKind) -> Unit = {},
+    /** El mueble y la columna que se ve en el medio (se pone lo más cerca posible de ella). */
+    val onAddFurniture: (FurnitureKind, Int?) -> Unit = { _, _ -> },
     val onSelect: (Long?) -> Unit = {},
     val onMove: (Long, Int, Int) -> Unit = { _, _, _ -> },
     val onRotate: () -> Unit = {},
@@ -64,16 +75,26 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
         (placements.map { FurnitureView(it.kind, it.facing) } + uiState.box.map { FurnitureView(it, Facing.Front) }).toSet()
     }
     val art = rememberHouseArt(views)
+    // Cuánto está corrido cada ambiente y el tamaño del lienzo: con eso se sabe qué columna se ve.
+    val scrolls = remember { mutableStateMapOf<RoomId, Float>() }
+    var canvasSize by remember { mutableStateOf(Size.Zero) }
+    var panelOpen by rememberSaveable { mutableStateOf(true) }
+    val centerColumn = {
+        if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, uiState.room, scrolls[uiState.room] ?: 0f).centerColumn()
+    }
 
     Row(modifier.fillMaxSize().background(HouseColors.backdrop)) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Row(
-                Modifier.padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+                Modifier.fillMaxWidth().padding(horizontal = Spacing.sm, vertical = Spacing.xs),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
                 TextButton(onClick = actions.onBack) { Text(stringResource(R.string.house_back)) }
-                RoomTabs(uiState.room, actions.onRoomSelected)
+                RoomTabs(uiState.room, actions.onRoomSelected, Modifier.weight(1f))
+                if (!panelOpen) {
+                    TextButton(onClick = { panelOpen = true }) { Text(stringResource(R.string.house_panel_show)) }
+                }
             }
             Box(Modifier.weight(1f)) {
                 if (!uiState.loading) {
@@ -83,11 +104,16 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
                         placements = placements,
                         selectedId = uiState.selectedId,
                         art = art,
+                        scroll = scrolls[uiState.room] ?: 0f,
                         fits = uiState::fits,
                         onSelect = actions.onSelect,
                         onMove = actions.onMove,
+                        onScroll = { scrolls[uiState.room] = it },
                         contentDescription = stringResource(uiState.room.label),
-                        modifier = Modifier.fillMaxSize().padding(Spacing.sm),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(vertical = Spacing.sm)
+                            .onSizeChanged { canvasSize = it.toSize() },
                     )
                 }
                 uiState.selected?.let { item ->
@@ -119,19 +145,22 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
                 }
             }
         }
-        Surface(Modifier.width(PANEL_WIDTH).fillMaxHeight(), color = MaterialTheme.colorScheme.surface) {
-            Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                    PanelChip(HousePanel.Furniture, R.string.house_panel_furniture, uiState.panel, actions.onPanelSelected)
-                    PanelChip(HousePanel.Floor, R.string.house_panel_floor, uiState.panel, actions.onPanelSelected)
-                }
-                when (uiState.panel) {
-                    HousePanel.Furniture -> FurnitureBox(
-                        box = uiState.box,
-                        image = { art.furniture(it, Facing.Front) },
-                        onAdd = actions.onAddFurniture,
-                    )
-                    HousePanel.Floor -> FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
+        if (panelOpen) {
+            Surface(Modifier.width(PANEL_WIDTH).fillMaxHeight(), color = MaterialTheme.colorScheme.surface) {
+                Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+                        PanelChip(HousePanel.Furniture, R.string.house_panel_furniture, uiState.panel, actions.onPanelSelected)
+                        PanelChip(HousePanel.Floor, R.string.house_panel_floor, uiState.panel, actions.onPanelSelected)
+                        TextButton(onClick = { panelOpen = false }) { Text(stringResource(R.string.house_panel_hide)) }
+                    }
+                    when (uiState.panel) {
+                        HousePanel.Furniture -> FurnitureBox(
+                            box = uiState.box,
+                            image = { art.furniture(it, Facing.Front) },
+                            onAdd = { actions.onAddFurniture(it, centerColumn()) },
+                        )
+                        HousePanel.Floor -> FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
+                    }
                 }
             }
         }

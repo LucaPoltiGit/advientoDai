@@ -46,4 +46,6 @@ object HouseColors {
     val fits = Color(0x6658C46B)
     val blocked = Color(0x77E0525A)
     val selection = Color(0xFFFFF4D6)
+    val scrollTrack = Color(0x33000000)
+    val scrollThumb = Color(0xCCFFF4D6)
 }

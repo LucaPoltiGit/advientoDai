@@ -6,6 +6,7 @@ import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
+import kotlin.math.abs
 
 /** Celdas que ocupa un mueble: [width] de ancho y [depth] de fondo. */
 data class Footprint(val width: Int, val depth: Int)
@@ -53,11 +54,19 @@ object HouseRules {
     private fun overlaps(x: Int, y: Int, a: Footprint, ox: Int, oy: Int, b: Footprint) =
         x < ox + b.width && ox < x + a.width && y < oy + b.depth && oy < y + a.depth
 
-    /** Pone [kind] en el primer lugar libre de [room], de atrás hacia adelante y de izquierda a derecha. */
-    fun placeAnywhere(state: HouseState, room: RoomId, kind: FurnitureKind): HouseState? {
+    /**
+     * Pone [kind] en el primer lugar libre de [room], de atrás hacia adelante. En cada fila prueba de
+     * izquierda a derecha o, con [nearColumn] (la que se ve en el medio de la pantalla), de lo más cerca
+     * de esa columna a lo más lejos.
+     */
+    fun placeAnywhere(state: HouseState, room: RoomId, kind: FurnitureKind, nearColumn: Int? = null): HouseState? {
         if (state.placements.any { it.kind == kind }) return null
         val facing = kind.facings.first()
-        for (y in 0 until room.rows) for (x in 0 until room.columns) {
+        val width = footprint(kind, facing).width
+        val columns = (0 until room.columns).let { all ->
+            if (nearColumn == null) all.toList() else all.sortedBy { x -> abs(x * 2 + width - 1 - nearColumn * 2) }
+        }
+        for (y in 0 until room.rows) for (x in columns) {
             if (fits(state, room, kind, x, y, facing)) {
                 val item = PlacedFurniture(state.nextId, kind, room, x, y, facing)
                 return state.copy(placements = state.placements + item, nextId = state.nextId + 1)

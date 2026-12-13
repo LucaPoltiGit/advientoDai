@@ -63,13 +63,24 @@ class HouseRulesTest {
 
     @Test
     fun `si no entra en el ambiente no se pone`() {
-        // La pileta (3 x 3) no entra en un baño lleno de mesas de noche.
+        // La pileta (3 x 3) no entra en un baño con una cosa chica cada 3 columnas en la fila del medio.
         var state = HouseState()
         val small = listOf(FurnitureKind.Nightstand, FurnitureKind.Sink, FurnitureKind.Fridge, FurnitureKind.Stove, FurnitureKind.Washer)
-        for ((i, kind) in small.withIndex()) {
-            state = state.copy(placements = state.placements + item(i + 1L, kind, i, 1, room = RoomId.Bathroom), nextId = i + 2L)
+        for ((i, x) in (2 until RoomId.Bathroom.columns step 3).withIndex()) {
+            state = state.copy(placements = state.placements + item(i + 1L, small[i], x, 1, room = RoomId.Bathroom), nextId = i + 2L)
         }
         assertNull(HouseRules.placeAnywhere(state, RoomId.Bathroom, FurnitureKind.Pool))
+    }
+
+    @Test
+    fun `poner cerca de una columna elige el lugar libre más cercano a ella`() {
+        val placed = checkNotNull(HouseRules.placeAnywhere(HouseState(), RoomId.Living, FurnitureKind.Nightstand, nearColumn = 8))
+            .placements.single()
+        assertEquals(8 to 0, placed.x to placed.y)
+        // Uno de 2 de ancho queda centrado en esa columna (de 7 a 8 o de 8 a 9).
+        val bed = checkNotNull(HouseRules.placeAnywhere(HouseState(), RoomId.Living, FurnitureKind.Bed, nearColumn = 8))
+            .placements.single()
+        assertTrue(bed.x in 7..8)
     }
 
     @Test

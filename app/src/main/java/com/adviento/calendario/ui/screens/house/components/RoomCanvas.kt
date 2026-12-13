@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -35,6 +36,8 @@ private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: In
 /**
  * Un ambiente de la casa con sus muebles. Tocar un mueble lo elige (tocar el piso lo suelta);
  * arrastrarlo lo mueve por la cuadrícula: el lugar se pinta de verde si entra y de rojo si no.
+ * Arrastrar el piso (o la pared) corre el ambiente de costado ([scroll], en px); un mueble arrastrado
+ * contra un borde también lo corre.
  */
 @Composable
 fun RoomCanvas(
@@ -43,54 +46,84 @@ fun RoomCanvas(
     placements: List<PlacedFurniture>,
     selectedId: Long?,
     art: HouseArt,
+    scroll: Float,
     fits: (PlacedFurniture, Int, Int) -> Boolean,
     onSelect: (Long?) -> Unit,
     onMove: (Long, Int, Int) -> Unit,
+    onScroll: (Float) -> Unit,
     contentDescription: String,
     modifier: Modifier = Modifier,
 ) {
     var drag by remember { mutableStateOf<Drag?>(null) }
+    var panning by remember { mutableStateOf(false) }
     val items by rememberUpdatedState(placements)
     val currentFits by rememberUpdatedState(fits)
+    val currentScroll by rememberUpdatedState(scroll)
 
     Canvas(
         modifier
+            .clipToBounds()
             .semantics { this.contentDescription = contentDescription }
             .pointerInput(room) {
                 detectTapGestures { point ->
-                    val geometry = RoomGeometry(size.toSize(), room)
+                    val geometry = RoomGeometry(size.toSize(), room, currentScroll)
                     onSelect(hit(geometry, items, art, point)?.id)
                 }
             }
             .pointerInput(room) {
                 detectDragGestures(
                     onDragStart = { point ->
-                        val geometry = RoomGeometry(size.toSize(), room)
-                        val item = hit(geometry, items, art, point) ?: return@detectDragGestures
+                        val geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                        val item = hit(geometry, items, art, point)
+                        if (item == null) {
+                            panning = true
+                            return@detectDragGestures
+                        }
                         onSelect(item.id)
                         val (cx, cy) = geometry.cellAt(point)
                         drag = Drag(item, cx - item.x, cy - item.y, point, item.x, item.y, fits = true)
                     },
                     onDrag = { change, amount ->
+                        if (panning) {
+                            change.consume()
+                            val geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                            onScroll((currentScroll - amount.x).coerceIn(0f, geometry.maxScroll))
+                            return@detectDragGestures
+                        }
                         val current = drag ?: return@detectDragGestures
                         change.consume()
-                        val geometry = RoomGeometry(size.toSize(), room)
+                        var geometry = RoomGeometry(size.toSize(), room, currentScroll)
                         val point = current.point + amount
+                        val edge = size.width * EDGE_FRACTION
+                        val push = when {
+                            point.x < edge -> -geometry.cell * EDGE_SPEED
+                            point.x > size.width - edge -> geometry.cell * EDGE_SPEED
+                            else -> 0f
+                        }
+                        if (push != 0f) {
+                            val next = (currentScroll + push).coerceIn(0f, geometry.maxScroll)
+                            onScroll(next)
+                            geometry = RoomGeometry(size.toSize(), room, next)
+                        }
                         val (x, y) = snap(geometry, current, point)
                         drag = current.copy(point = point, x = x, y = y, fits = currentFits(current.item, x, y))
                     },
                     onDragEnd = {
+                        panning = false
                         val current = drag
                         drag = null
                         if (current != null && current.fits && (current.x != current.item.x || current.y != current.item.y)) {
                             onMove(current.item.id, current.x, current.y)
                         }
                     },
-                    onDragCancel = { drag = null },
+                    onDragCancel = {
+                        panning = false
+                        drag = null
+                    },
                 )
             },
     ) {
-        val geometry = RoomGeometry(size, room)
+        val geometry = RoomGeometry(size, room, scroll)
         drawRoomBackdrop(geometry)
         drawFloor(geometry, floor, art.floor(floor))
         val moving = drag
@@ -122,8 +155,26 @@ fun RoomCanvas(
                 style = Stroke(geometry.cell * 0.04f),
             )
         }
+        drawScrollBar(geometry)
     }
 }
+
+/** Barrita abajo que muestra qué parte del ambiente se ve, si no entra entero. */
+private fun DrawScope.drawScrollBar(geometry: RoomGeometry) {
+    if (geometry.maxScroll <= 0f) return
+    val track = size.width * 0.3f
+    val height = geometry.cell * 0.07f
+    val top = size.height - height * 2.2f
+    val left = (size.width - track) / 2
+    drawRoundRect(HouseColors.scrollTrack, Offset(left, top), Size(track, height), CornerRadius(height / 2))
+    val thumb = track * geometry.visibleFraction
+    val thumbLeft = left + (track - thumb) * (geometry.scroll / geometry.maxScroll)
+    drawRoundRect(HouseColors.scrollThumb, Offset(thumbLeft, top), Size(thumb, height), CornerRadius(height / 2))
+}
+
+/** Franja de cada costado donde un mueble arrastrado corre el ambiente, y cuánto por movimiento (en celdas). */
+private const val EDGE_FRACTION = 0.08f
+private const val EDGE_SPEED = 0.12f
 
 /** El mueble de más adelante que está bajo el dedo. */
 private fun hit(geometry: RoomGeometry, items: List<PlacedFurniture>, art: HouseArt, point: Offset): PlacedFurniture? =
