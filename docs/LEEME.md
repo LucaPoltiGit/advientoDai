@@ -8,6 +8,7 @@
 | `juego-16/lista-de-imagenes.md` | Juego del 16: todo lo que hay que dibujar (personajes, escenarios, casa y muebles) con prompts de ejemplo. |
 | `juego-16/prompts-escenario.md` | Juego del 16: prompts listos para pegar de fondos, bloques, decoraciones, objetos y efectos. |
 | `juego-16/prompts-muebles.md` | Juego del 16: los 27 muebles (3 por nivel, uno por moneda) y el prompt de las vistas de cada uno. |
+| `juego-16/casa.md` | Juego del 16: la casa para decorar (ambientes, muebles y sus celdas, texturas de piso y código). |
 | `juego-16/niveles.md` | Juego del 16: los 9 niveles, qué enseña cada uno y dónde están las monedas (dibujos en `juego-16/niveles/`). |
 | `listo/` | Especificaciones y prompts de etapas ya terminadas. Quedan de referencia; no hace falta tocarlas. |
 

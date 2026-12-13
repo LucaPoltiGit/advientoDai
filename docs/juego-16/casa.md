@@ -1,0 +1,68 @@
+# Juego del 16 — La casa para decorar
+
+Versión de prueba del 12/12/2026. Se abre desde el Tester → "Decorar la casa" (solo en la de prueba), en horizontal.
+
+## Cómo es
+- **Cinco ambientes:** Dormitorio (7×4 celdas), Living y cocina (9×4), Estudio (7×4), Baño (5×3) y Patio (9×4). Se cambia de uno a otro con las pestañas de arriba.
+- **Vista:** casita de muñecas cortada. Arriba, la pared del fondo (distinta en cada ambiente; en el patio, cielo y cerca); abajo, el piso en cuadrícula, visto apenas desde arriba: cada fila se dibuja más baja que ancha.
+- **Muebles:** cada uno ocupa un rectángulo de celdas (tabla abajo). Se apoya sobre el borde de adelante de sus celdas y lo de adelante tapa a lo de atrás. La sombra la dibuja la app (la de las hojas se saca al recortar).
+- **Caja de muebles** (panel de la derecha): tocar un mueble lo pone en el primer lugar libre del ambiente que se ve (de atrás hacia adelante). Si no entra, avisa.
+- **Mover:** arrastrar el mueble; el lugar se pinta de verde si entra y de rojo si no. Al soltar en rojo vuelve a donde estaba.
+- **Elegido** (tocarlo): aparece arriba "Girar", "Guardar" (vuelve a la caja) y "Listo". Girar va de a un cuarto de vuelta: frente, costado, espalda, el otro costado. De costado ocupa las celdas al revés; si contra una pared no entra, se corre lo justo.
+- **La tele** va colgada en la pared del fondo: solo en la primera fila y puede quedar arriba de un mueble.
+- **Piso:** pestaña "Piso" del panel, uno por ambiente. Siete pisos: madera clara, madera oscura, cerámica blanca, ajedrez, alfombra rosa, piedra y pasto.
+- Todo se guarda solo, en `tester_house.json` (aparte del progreso). Por ahora están **todos los muebles**; cuando se ganen con las monedas, la caja va a mostrar solo los ganados (`HouseViewModel.owned`).
+
+## Muebles
+
+| Día | Mueble | Celdas (ancho × fondo) | Notas |
+|---|---|---|---|
+| 16 | Cama | 2×2 | |
+| 16 | Mesita de luz | 1×1 | |
+| 16 | Cama de gato | 1×1 | |
+| 17 | Heladera | 1×1 | |
+| 17 | Cocina | 1×1 | |
+| 17 | Platos de los gatos | 2×1 | |
+| 18 | Lavarropas | 1×1 | |
+| 18 | Inodoro | 1×2 | |
+| 18 | Lavamanos | 1×1 | |
+| 19 | Ducha | 2×2 | |
+| 19 | Mesa con sillas | 3×3 | |
+| 19 | Sillón de dos | 2×1 | |
+| 20 | Sillón | 1×1 | |
+| 20 | Tele | 2 de ancho | En la pared, solo de frente |
+| 20 | Biblioteca | 2×1 | |
+| 21 | Escritorio | 2×2 | |
+| 21 | Mesa de encuadernar | 2×2 | |
+| 21 | Placar | 2×1 | |
+| 22 | Espejo | 1×1 | |
+| 22 | Tocador | 2×2 | |
+| 22 | Silla huevito | 2×2 | |
+| 23 | Torre de los gatos | 1×1 | Solo frente y espalda (la hoja es la vieja, con los costados en diagonal) |
+| 23 | Palto | 2×2 | Una sola vista; el dibujo es más grande que su lugar |
+| 23 | Pileta | 3×3 | |
+| 24 | Reposera | 1×2 | |
+| 24 | Mesada | 1×1 | |
+| 24 | Arbolito | — | Falta: es el pino de la pestaña Arbolito |
+
+Todas las vistas de un mueble se dibujan a la **misma escala**, la del frente (llena el ancho del mueble de frente): así, al girarlo, no se agranda ni se achica. Un costado puede salirse un poco de sus celdas. El fondo de cada mueble sale de la proporción de su dibujo de costado, así no cambia de tamaño al girarlo. Por eso algunos difieren de la propuesta de `prompts-muebles.md` (cama 2×2 en vez de 2×3; mesa y pileta 3×3 en vez de 3×2). Cualquier medida se cambia en `FurnitureKind.kt`.
+
+## Imágenes
+- `python scripts/preparar_casa.py "cosas son terminar/juego del 16/Decoracion de habitacion" app/src/debug/assets/house` (tarda ~2 min) separa las 4 vistas de cada hoja por su silueta, saca el fondo blanco y la sombra gris, y escribe `house/furniture/<mueble>_<vista>.webp` y `manifest.json`. Qué hoja es cada mueble: `SHEETS` en el script. Se usan las hojas nuevas; la única "(-)" es la de la estación de gatos, porque no hay otra (el script falla si se cuela otra). Con nombres al final (`egg_chair pool`) recorta solo esos.
+- Huecos blancos encerrados (entre barrotes, mimbre, ramas, la manija de la heladera): se sacan a partir del tamaño de `HOLES`, por mueble. En los muebles con partes blancas (inodoro, lavamanos, lavarropas, placar, mesada, ducha) no se sacan, porque se borraría el mueble.
+- Sombra del piso que viene en las hojas (`drop_shadow`): gris claro casi sin color en la franja de abajo de cada vista, la que toca el fondo y la que queda encerrada (el disco de la silla huevito, entre las patas de la mesa). En la mesa se busca en todo el alto (se veía entre los barrotes de las sillas). En los muebles de `WHITE_BASE` (blancos o con partes gris claro abajo: torre y cama de gato, vidrio del espejo) solo se saca la que toca el fondo.
+- **Texturas de piso:** dejar `app/src/debug/assets/house/floors/<nombre>.webp` y la app la usa sola en vez del piso dibujado. Una imagen **cuadrada** por celda (256×256 o 512×512 px), que se pueda repetir sin que se note la unión, vista desde arriba. La app la achica de alto como el resto del piso. Nombres: `wood_light`, `wood_dark`, `tile_white`, `tile_checker`, `carpet_pink`, `stone`, `grass`. Para sumar un piso nuevo: agregarlo a `FloorStyle` (en `HouseState.kt`), su nombre en `strings.xml` y en `HouseTexts.kt`.
+
+## Código
+- Reglas (Kotlin puro, con tests): `domain/house/HouseRules.kt` (entra o no, poner, mover, girar, guardar, piso y orden de dibujo).
+- Modelo: `model/house/` (`FurnitureKind`, `Facing`, `RoomId`, `FloorStyle`, `HouseState`). Los nombres se guardan: no renombrar.
+- Guardado: `HouseRepository` → `data/house/DataStoreHouseRepository.kt`.
+- Pantalla: `ui/screens/house/` (`HouseNavigation`, `HouseScreen`, `HouseViewModel`, `HouseUiState`) y sus piezas en `components/`: `RoomCanvas` (dibujo y gestos), `RoomGeometry` (dónde cae cada celda), `RoomBackdrop` (marco y paredes), `FloorDrawing` (pisos), `HouseArt` (carga de imágenes a medida que hacen falta), `FurnitureBox`, `FloorPicker`, `RoomTabs`, `SelectionBar` y `HouseTexts`. Colores en `ui/theme/HouseColors.kt`.
+
+## Arreglos (13/12/2026)
+- **Manija de la heladera y patas de la pileta:** las borraba `drop_shadow` como "sombra encerrada" (gris claro en la franja de abajo). Ahora `fridge` y `pool` están en `WHITE_BASE`: de la sombra se saca solo lo que toca el fondo.
+
+## Pendiente
+- Rayita gris abajo del espejo de espaldas y línea punteada abajo de la base de la ducha (restos de la sombra; chicos).
+- Vidrios de la ducha opacos (se ve el blanco de la hoja, no la pared del baño): opcional.
+- Para revisar un mueble solo: `python scripts/preparar_casa.py "cosas son terminar/juego del 16/Decoracion de habitacion" app/src/debug/assets/house pool fridge` y mirarlo sobre fondo oscuro.

@@ -16,6 +16,7 @@ import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
 import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.found.FoundNavigation
 import com.adviento.calendario.ui.screens.platformer.PlatformerNavigation
+import com.adviento.calendario.ui.screens.house.HouseNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
 import com.adviento.calendario.ui.screens.tree.TreeNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
@@ -64,9 +65,11 @@ fun AppNavHost(
                     container,
                     onBack = { navController.popBackStack() },
                     onOpenPlatformer = { navController.navigate(PlatformerRoute) },
+                    onOpenHouse = { navController.navigate(HouseRoute) },
                 )
             }
             composable<PlatformerRoute> { PlatformerNavigation(onBack = back) }
+            composable<HouseRoute> { HouseNavigation(container, onBack = back) }
         }
     }
 }

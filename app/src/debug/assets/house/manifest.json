@@ -1,0 +1,551 @@
+{
+ "furniture": {
+  "bed": {
+   "front": {
+    "asset": "house/furniture/bed_front.webp",
+    "width": 350,
+    "height": 368
+   },
+   "back": {
+    "asset": "house/furniture/bed_back.webp",
+    "width": 327,
+    "height": 337
+   },
+   "left": {
+    "asset": "house/furniture/bed_left.webp",
+    "width": 361,
+    "height": 318
+   },
+   "right": {
+    "asset": "house/furniture/bed_right.webp",
+    "width": 361,
+    "height": 320
+   }
+  },
+  "nightstand": {
+   "front": {
+    "asset": "house/furniture/nightstand_front.webp",
+    "width": 262,
+    "height": 441
+   },
+   "back": {
+    "asset": "house/furniture/nightstand_back.webp",
+    "width": 262,
+    "height": 439
+   },
+   "left": {
+    "asset": "house/furniture/nightstand_left.webp",
+    "width": 231,
+    "height": 431
+   },
+   "right": {
+    "asset": "house/furniture/nightstand_right.webp",
+    "width": 231,
+    "height": 431
+   }
+  },
+  "cat_bed": {
+   "front": {
+    "asset": "house/furniture/cat_bed_front.webp",
+    "width": 345,
+    "height": 252
+   },
+   "back": {
+    "asset": "house/furniture/cat_bed_back.webp",
+    "width": 345,
+    "height": 241
+   },
+   "left": {
+    "asset": "house/furniture/cat_bed_left.webp",
+    "width": 344,
+    "height": 254
+   },
+   "right": {
+    "asset": "house/furniture/cat_bed_right.webp",
+    "width": 344,
+    "height": 254
+   }
+  },
+  "fridge": {
+   "front": {
+    "asset": "house/furniture/fridge_front.webp",
+    "width": 216,
+    "height": 480
+   },
+   "back": {
+    "asset": "house/furniture/fridge_back.webp",
+    "width": 217,
+    "height": 481
+   },
+   "left": {
+    "asset": "house/furniture/fridge_left.webp",
+    "width": 212,
+    "height": 470
+   },
+   "right": {
+    "asset": "house/furniture/fridge_right.webp",
+    "width": 213,
+    "height": 473
+   }
+  },
+  "stove": {
+   "front": {
+    "asset": "house/furniture/stove_front.webp",
+    "width": 318,
+    "height": 442
+   },
+   "back": {
+    "asset": "house/furniture/stove_back.webp",
+    "width": 318,
+    "height": 403
+   },
+   "left": {
+    "asset": "house/furniture/stove_left.webp",
+    "width": 313,
+    "height": 455
+   },
+   "right": {
+    "asset": "house/furniture/stove_right.webp",
+    "width": 313,
+    "height": 455
+   }
+  },
+  "cat_bowls": {
+   "front": {
+    "asset": "house/furniture/cat_bowls_front.webp",
+    "width": 354,
+    "height": 187
+   },
+   "back": {
+    "asset": "house/furniture/cat_bowls_back.webp",
+    "width": 354,
+    "height": 187
+   },
+   "left": {
+    "asset": "house/furniture/cat_bowls_left.webp",
+    "width": 166,
+    "height": 313
+   },
+   "right": {
+    "asset": "house/furniture/cat_bowls_right.webp",
+    "width": 166,
+    "height": 282
+   }
+  },
+  "washer": {
+   "front": {
+    "asset": "house/furniture/washer_front.webp",
+    "width": 192,
+    "height": 485
+   },
+   "back": {
+    "asset": "house/furniture/washer_back.webp",
+    "width": 193,
+    "height": 485
+   },
+   "left": {
+    "asset": "house/furniture/washer_left.webp",
+    "width": 201,
+    "height": 459
+   },
+   "right": {
+    "asset": "house/furniture/washer_right.webp",
+    "width": 199,
+    "height": 459
+   }
+  },
+  "toilet": {
+   "front": {
+    "asset": "house/furniture/toilet_front.webp",
+    "width": 204,
+    "height": 438
+   },
+   "back": {
+    "asset": "house/furniture/toilet_back.webp",
+    "width": 195,
+    "height": 324
+   },
+   "left": {
+    "asset": "house/furniture/toilet_left.webp",
+    "width": 321,
+    "height": 381
+   },
+   "right": {
+    "asset": "house/furniture/toilet_right.webp",
+    "width": 321,
+    "height": 381
+   }
+  },
+  "sink": {
+   "front": {
+    "asset": "house/furniture/sink_front.webp",
+    "width": 252,
+    "height": 383
+   },
+   "back": {
+    "asset": "house/furniture/sink_back.webp",
+    "width": 254,
+    "height": 356
+   },
+   "left": {
+    "asset": "house/furniture/sink_left.webp",
+    "width": 218,
+    "height": 363
+   },
+   "right": {
+    "asset": "house/furniture/sink_right.webp",
+    "width": 218,
+    "height": 363
+   }
+  },
+  "shower": {
+   "front": {
+    "asset": "house/furniture/shower_front.webp",
+    "width": 308,
+    "height": 470
+   },
+   "back": {
+    "asset": "house/furniture/shower_back.webp",
+    "width": 308,
+    "height": 468
+   },
+   "left": {
+    "asset": "house/furniture/shower_left.webp",
+    "width": 287,
+    "height": 465
+   },
+   "right": {
+    "asset": "house/furniture/shower_right.webp",
+    "width": 287,
+    "height": 465
+   }
+  },
+  "dining_table": {
+   "front": {
+    "asset": "house/furniture/dining_table_front.webp",
+    "width": 340,
+    "height": 322
+   },
+   "back": {
+    "asset": "house/furniture/dining_table_back.webp",
+    "width": 340,
+    "height": 322
+   },
+   "left": {
+    "asset": "house/furniture/dining_table_left.webp",
+    "width": 356,
+    "height": 304
+   },
+   "right": {
+    "asset": "house/furniture/dining_table_right.webp",
+    "width": 356,
+    "height": 304
+   }
+  },
+  "sofa": {
+   "front": {
+    "asset": "house/furniture/sofa_front.webp",
+    "width": 359,
+    "height": 250
+   },
+   "back": {
+    "asset": "house/furniture/sofa_back.webp",
+    "width": 357,
+    "height": 214
+   },
+   "left": {
+    "asset": "house/furniture/sofa_left.webp",
+    "width": 232,
+    "height": 333
+   },
+   "right": {
+    "asset": "house/furniture/sofa_right.webp",
+    "width": 232,
+    "height": 333
+   }
+  },
+  "armchair": {
+   "front": {
+    "asset": "house/furniture/armchair_front.webp",
+    "width": 339,
+    "height": 374
+   },
+   "back": {
+    "asset": "house/furniture/armchair_back.webp",
+    "width": 340,
+    "height": 333
+   },
+   "left": {
+    "asset": "house/furniture/armchair_left.webp",
+    "width": 300,
+    "height": 357
+   },
+   "right": {
+    "asset": "house/furniture/armchair_right.webp",
+    "width": 300,
+    "height": 357
+   }
+  },
+  "tv": {
+   "front": {
+    "asset": "house/furniture/tv_front.webp",
+    "width": 342,
+    "height": 215
+   },
+   "back": {
+    "asset": "house/furniture/tv_back.webp",
+    "width": 342,
+    "height": 215
+   },
+   "left": {
+    "asset": "house/furniture/tv_left.webp",
+    "width": 48,
+    "height": 359
+   },
+   "right": {
+    "asset": "house/furniture/tv_right.webp",
+    "width": 48,
+    "height": 359
+   }
+  },
+  "bookcase": {
+   "front": {
+    "asset": "house/furniture/bookcase_front.webp",
+    "width": 298,
+    "height": 477
+   },
+   "back": {
+    "asset": "house/furniture/bookcase_back.webp",
+    "width": 298,
+    "height": 477
+   },
+   "left": {
+    "asset": "house/furniture/bookcase_left.webp",
+    "width": 149,
+    "height": 472
+   },
+   "right": {
+    "asset": "house/furniture/bookcase_right.webp",
+    "width": 137,
+    "height": 472
+   }
+  },
+  "desk": {
+   "front": {
+    "asset": "house/furniture/desk_front.webp",
+    "width": 351,
+    "height": 414
+   },
+   "back": {
+    "asset": "house/furniture/desk_back.webp",
+    "width": 351,
+    "height": 363
+   },
+   "left": {
+    "asset": "house/furniture/desk_left.webp",
+    "width": 327,
+    "height": 404
+   },
+   "right": {
+    "asset": "house/furniture/desk_right.webp",
+    "width": 329,
+    "height": 404
+   }
+  },
+  "bookbinding": {
+   "front": {
+    "asset": "house/furniture/bookbinding_front.webp",
+    "width": 344,
+    "height": 336
+   },
+   "back": {
+    "asset": "house/furniture/bookbinding_back.webp",
+    "width": 344,
+    "height": 256
+   },
+   "left": {
+    "asset": "house/furniture/bookbinding_left.webp",
+    "width": 331,
+    "height": 313
+   },
+   "right": {
+    "asset": "house/furniture/bookbinding_right.webp",
+    "width": 329,
+    "height": 333
+   }
+  },
+  "wardrobe": {
+   "front": {
+    "asset": "house/furniture/wardrobe_front.webp",
+    "width": 285,
+    "height": 456
+   },
+   "back": {
+    "asset": "house/furniture/wardrobe_back.webp",
+    "width": 288,
+    "height": 455
+   },
+   "left": {
+    "asset": "house/furniture/wardrobe_left.webp",
+    "width": 175,
+    "height": 450
+   },
+   "right": {
+    "asset": "house/furniture/wardrobe_right.webp",
+    "width": 175,
+    "height": 450
+   }
+  },
+  "mirror": {
+   "front": {
+    "asset": "house/furniture/mirror_front.webp",
+    "width": 209,
+    "height": 439
+   },
+   "back": {
+    "asset": "house/furniture/mirror_back.webp",
+    "width": 230,
+    "height": 460
+   },
+   "left": {
+    "asset": "house/furniture/mirror_left.webp",
+    "width": 149,
+    "height": 443
+   },
+   "right": {
+    "asset": "house/furniture/mirror_right.webp",
+    "width": 149,
+    "height": 445
+   }
+  },
+  "vanity": {
+   "front": {
+    "asset": "house/furniture/vanity_front.webp",
+    "width": 317,
+    "height": 470
+   },
+   "back": {
+    "asset": "house/furniture/vanity_back.webp",
+    "width": 317,
+    "height": 437
+   },
+   "left": {
+    "asset": "house/furniture/vanity_left.webp",
+    "width": 255,
+    "height": 443
+   },
+   "right": {
+    "asset": "house/furniture/vanity_right.webp",
+    "width": 255,
+    "height": 443
+   }
+  },
+  "egg_chair": {
+   "front": {
+    "asset": "house/furniture/egg_chair_front.webp",
+    "width": 331,
+    "height": 473
+   },
+   "back": {
+    "asset": "house/furniture/egg_chair_back.webp",
+    "width": 334,
+    "height": 473
+   },
+   "left": {
+    "asset": "house/furniture/egg_chair_left.webp",
+    "width": 309,
+    "height": 457
+   },
+   "right": {
+    "asset": "house/furniture/egg_chair_right.webp",
+    "width": 308,
+    "height": 463
+   }
+  },
+  "cat_tower": {
+   "front": {
+    "asset": "house/furniture/cat_tower_front.webp",
+    "width": 276,
+    "height": 475
+   },
+   "back": {
+    "asset": "house/furniture/cat_tower_back.webp",
+    "width": 279,
+    "height": 475
+   }
+  },
+  "avocado_tree": {
+   "front": {
+    "asset": "house/furniture/avocado_tree_front.webp",
+    "width": 420,
+    "height": 508
+   }
+  },
+  "pool": {
+   "front": {
+    "asset": "house/furniture/pool_front.webp",
+    "width": 382,
+    "height": 291
+   },
+   "back": {
+    "asset": "house/furniture/pool_back.webp",
+    "width": 382,
+    "height": 313
+   },
+   "left": {
+    "asset": "house/furniture/pool_left.webp",
+    "width": 373,
+    "height": 314
+   },
+   "right": {
+    "asset": "house/furniture/pool_right.webp",
+    "width": 374,
+    "height": 314
+   }
+  },
+  "lounger": {
+   "front": {
+    "asset": "house/furniture/lounger_front.webp",
+    "width": 237,
+    "height": 370
+   },
+   "back": {
+    "asset": "house/furniture/lounger_back.webp",
+    "width": 234,
+    "height": 323
+   },
+   "left": {
+    "asset": "house/furniture/lounger_left.webp",
+    "width": 371,
+    "height": 253
+   },
+   "right": {
+    "asset": "house/furniture/lounger_right.webp",
+    "width": 372,
+    "height": 252
+   }
+  },
+  "counter": {
+   "front": {
+    "asset": "house/furniture/counter_front.webp",
+    "width": 323,
+    "height": 394
+   },
+   "back": {
+    "asset": "house/furniture/counter_back.webp",
+    "width": 323,
+    "height": 391
+   },
+   "left": {
+    "asset": "house/furniture/counter_left.webp",
+    "width": 195,
+    "height": 426
+   },
+   "right": {
+    "asset": "house/furniture/counter_right.webp",
+    "width": 194,
+    "height": 425
+   }
+  }
+ }
+}

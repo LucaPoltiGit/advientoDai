@@ -2,6 +2,20 @@
 
 Lo que se hizo en cada sesión, de la más nueva a la más vieja. El detalle técnico y las reglas vigentes están en `estado-y-decisiones.md`.
 
+## 12/12/2026 — Casa para decorar (versión de prueba)
+
+Primero se hizo el commit del juego (`2e36a6c`). La casa queda sin commit, para revisarla antes.
+
+**Quedó para la próxima:** arreglar las patas de la pileta y la manija de la heladera, que quedó transparente (causas probables y cómo revisarlas en `docs/juego-16/casa.md`, "Pendiente").
+
+- **Ambientes:** dormitorio, living y cocina, estudio, baño y patio, cada uno con su cuadrícula de piso y su pared (rayas rosas, lunares, boiserie verde, azulejos; el patio con cielo y cerca). Vista de casita de muñecas cortada.
+- **Muebles:** los 26 de las hojas recortados con `scripts/preparar_casa.py` (4 vistas cada uno, sin fondo ni sombra). La torre de los gatos usa solo frente y espalda (la hoja es la vieja); el palto, una sola vista.
+- **Cómo funciona:** tocar un mueble de la caja lo pone; arrastrarlo lo mueve (verde si entra, rojo si no); elegido se puede girar o guardar. La tele va en la pared. Piso a elección en cada ambiente, con lugar para las texturas.
+- Probado en el emulador: poner, mover, girar, guardar, piso y los cinco ambientes. 246 tests sin fallas (13 nuevos de las reglas de la casa); lint solo avisa de versiones.
+- **Después de su revisión:** había fondo blanco entre los barrotes de las sillas, en el mimbre de la silla huevito, entre la manija y la heladera, entre las ramas del palto y en la pileta: ahora se sacan también los huecos chicos en esos muebles. Al girar, algunos muebles cambiaban de tamaño (sillón de dos, inodoro, reposera, placar) porque cada vista se estiraba hasta llenar sus celdas: ahora todas usan la escala del frente. Se confirmó que se usan las hojas nuevas (solo la estación de gatos es la "(-)").
+- **Segunda revisión:** en la base de la cocina, la heladera, el lavarropas, el placar, la mesada, el palto, el escritorio, la silla huevito, la mesa de encuadernar y entre las patas y los barrotes de la mesa quedaba la sombra gris de las hojas. El script ahora la saca (`drop_shadow`), cuidando las partes grises de verdad (base de la torre de gatos, cama de gato, vidrio del espejo).
+- Detalle en `docs/juego-16/casa.md`.
+
 ## 12/12/2026 — Imágenes de los escenarios y objetos en los 9 niveles
 
 La sesión anterior se cortó mientras ponía las imágenes nuevas: ya estaban recortadas (escenarios B y C, cajas, botones, persiana, meta, farol, corazones, Pelusa y efectos) y el código las usaba, pero quedaban 2 tests rotos y faltaba revisar los niveles.

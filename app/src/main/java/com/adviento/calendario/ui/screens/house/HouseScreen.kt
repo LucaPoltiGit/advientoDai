@@ -1,0 +1,152 @@
+package com.adviento.calendario.ui.screens.house
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.adviento.calendario.R
+import com.adviento.calendario.model.house.Facing
+import com.adviento.calendario.model.house.FloorStyle
+import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.house.RoomId
+import com.adviento.calendario.ui.screens.house.components.FloorPicker
+import com.adviento.calendario.ui.screens.house.components.FurnitureBox
+import com.adviento.calendario.ui.screens.house.components.FurnitureView
+import com.adviento.calendario.ui.screens.house.components.RoomCanvas
+import com.adviento.calendario.ui.screens.house.components.RoomTabs
+import com.adviento.calendario.ui.screens.house.components.SelectionBar
+import com.adviento.calendario.ui.screens.house.components.label
+import com.adviento.calendario.ui.screens.house.components.rememberHouseArt
+import com.adviento.calendario.ui.theme.AdvientoTheme
+import com.adviento.calendario.ui.theme.HouseColors
+import com.adviento.calendario.ui.theme.Spacing
+import kotlinx.coroutines.delay
+
+private const val NOTICE_MILLIS = 2_800L
+
+data class HouseActions(
+    val onBack: () -> Unit = {},
+    val onRoomSelected: (RoomId) -> Unit = {},
+    val onPanelSelected: (HousePanel) -> Unit = {},
+    val onAddFurniture: (FurnitureKind) -> Unit = {},
+    val onSelect: (Long?) -> Unit = {},
+    val onMove: (Long, Int, Int) -> Unit = { _, _, _ -> },
+    val onRotate: () -> Unit = {},
+    val onStore: () -> Unit = {},
+    val onFloorSelected: (FloorStyle) -> Unit = {},
+    val onNoticeShown: () -> Unit = {},
+)
+
+/** Decorar la casa: el ambiente a la izquierda y la caja de muebles o los pisos a la derecha. */
+@Composable
+fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier = Modifier) {
+    val placements = uiState.placements
+    // Solo se cargan las vistas que se ven: las de los muebles puestos y el frente de los de la caja.
+    val views = remember(placements, uiState.box) {
+        (placements.map { FurnitureView(it.kind, it.facing) } + uiState.box.map { FurnitureView(it, Facing.Front) }).toSet()
+    }
+    val art = rememberHouseArt(views)
+
+    Row(modifier.fillMaxSize().background(HouseColors.backdrop)) {
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Row(
+                Modifier.padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+                TextButton(onClick = actions.onBack) { Text(stringResource(R.string.house_back)) }
+                RoomTabs(uiState.room, actions.onRoomSelected)
+            }
+            Box(Modifier.weight(1f)) {
+                if (!uiState.loading) {
+                    RoomCanvas(
+                        room = uiState.room,
+                        floor = uiState.floor,
+                        placements = placements,
+                        selectedId = uiState.selectedId,
+                        art = art,
+                        fits = uiState::fits,
+                        onSelect = actions.onSelect,
+                        onMove = actions.onMove,
+                        contentDescription = stringResource(uiState.room.label),
+                        modifier = Modifier.fillMaxSize().padding(Spacing.sm),
+                    )
+                }
+                uiState.selected?.let { item ->
+                    SelectionBar(
+                        kind = item.kind,
+                        onRotate = actions.onRotate,
+                        onStore = actions.onStore,
+                        onDone = { actions.onSelect(null) },
+                        modifier = Modifier.align(Alignment.TopCenter).padding(Spacing.sm),
+                    )
+                }
+                uiState.notice?.let { notice ->
+                    LaunchedEffect(notice) {
+                        delay(NOTICE_MILLIS)
+                        actions.onNoticeShown()
+                    }
+                    Surface(
+                        Modifier.align(Alignment.BottomCenter).padding(Spacing.sm),
+                        shape = MaterialTheme.shapes.small,
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                    ) {
+                        Text(
+                            stringResource(notice),
+                            Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
+                            color = MaterialTheme.colorScheme.inverseOnSurface,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+        }
+        Surface(Modifier.width(PANEL_WIDTH).fillMaxHeight(), color = MaterialTheme.colorScheme.surface) {
+            Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    PanelChip(HousePanel.Furniture, R.string.house_panel_furniture, uiState.panel, actions.onPanelSelected)
+                    PanelChip(HousePanel.Floor, R.string.house_panel_floor, uiState.panel, actions.onPanelSelected)
+                }
+                when (uiState.panel) {
+                    HousePanel.Furniture -> FurnitureBox(
+                        box = uiState.box,
+                        image = { art.furniture(it, Facing.Front) },
+                        onAdd = actions.onAddFurniture,
+                    )
+                    HousePanel.Floor -> FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
+                }
+            }
+        }
+    }
+}
+
+private val PANEL_WIDTH = 280.dp
+
+@Composable
+private fun PanelChip(panel: HousePanel, text: Int, current: HousePanel, onSelect: (HousePanel) -> Unit) {
+    FilterChip(selected = panel == current, onClick = { onSelect(panel) }, label = { Text(stringResource(text)) })
+}
+
+@Preview(widthDp = 800, heightDp = 380)
+@Composable
+private fun HouseScreenPreview() {
+    AdvientoTheme { HouseScreen(HouseUiState(loading = false, box = FurnitureKind.entries), HouseActions()) }
+}

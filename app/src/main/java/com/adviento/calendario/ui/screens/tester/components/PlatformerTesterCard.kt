@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.screens.tester.components
 
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -11,9 +12,9 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.theme.AdvientoTheme
 
-/** Abre la versión de prueba del juego del 16. */
+/** Abre la versión de prueba del juego del 16 y la casa para decorar. */
 @Composable
-fun PlatformerTesterCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+fun PlatformerTesterCard(onOpen: () -> Unit, onOpenHouse: () -> Unit, modifier: Modifier = Modifier) {
     SectionCard(modifier) {
         Text(
             stringResource(R.string.tester_platformer_title),
@@ -26,11 +27,12 @@ fun PlatformerTesterCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Button(onClick = onOpen) { Text(stringResource(R.string.tester_platformer_open)) }
+        OutlinedButton(onClick = onOpenHouse) { Text(stringResource(R.string.tester_house_open)) }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun PlatformerTesterCardPreview() {
-    AdvientoTheme { PlatformerTesterCard({}) }
+    AdvientoTheme { PlatformerTesterCard({}, {}) }
 }

@@ -9,6 +9,10 @@ import com.adviento.calendario.core.constants.TREE_STATE_FILE
 import com.adviento.calendario.data.progress.treeDataStore
 import com.adviento.calendario.data.tree.DataStoreTreeRepository
 import com.adviento.calendario.data.tree.SwitchingTreeRepository
+import com.adviento.calendario.core.constants.TESTER_HOUSE_STATE_FILE
+import com.adviento.calendario.data.house.DataStoreHouseRepository
+import com.adviento.calendario.data.progress.houseDataStore
+import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.domain.repository.TreeRepository
 import com.adviento.calendario.domain.tree.TreeUnlockPolicy
 import com.adviento.calendario.data.content.JsonContentRepository
@@ -83,6 +87,11 @@ class AppContainer(context: Context) {
         DataStoreTreeRepository(treeDataStore(dataFile(TREE_STATE_FILE), ioScope))
     }
     val treeUnlockPolicy = TreeUnlockPolicy(FORCE_UNLOCK_TREE_TAB)
+
+    /** La casa del juego del 16 (por ahora solo en la de prueba). */
+    val houseRepository: HouseRepository by lazy {
+        DataStoreHouseRepository(houseDataStore(dataFile(TESTER_HOUSE_STATE_FILE), ioScope))
+    }
 
     /** La pestaña del arbolito aparece cuando se habilita la puerta del 8 (o la del Tester, si se usa). */
     val treeTabVisible: Flow<Boolean> by lazy {

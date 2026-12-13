@@ -1,0 +1,35 @@
+package com.adviento.calendario.ui.screens.house
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.adviento.calendario.AppContainer
+import com.adviento.calendario.ui.components.LandscapeFullScreen
+
+/** La casa del juego del 16: horizontal y sin barras, como el juego. */
+@Composable
+fun HouseNavigation(container: AppContainer, onBack: () -> Unit) {
+    val viewModel: HouseViewModel = viewModel(
+        factory = viewModelFactory { initializer { HouseViewModel(container.houseRepository) } },
+    )
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LandscapeFullScreen()
+    HouseScreen(
+        uiState = uiState,
+        actions = HouseActions(
+            onBack = onBack,
+            onRoomSelected = viewModel::onRoomSelected,
+            onPanelSelected = viewModel::onPanelSelected,
+            onAddFurniture = viewModel::onAddFurniture,
+            onSelect = viewModel::onSelect,
+            onMove = viewModel::onMove,
+            onRotate = viewModel::onRotate,
+            onStore = viewModel::onStore,
+            onFloorSelected = viewModel::onFloorSelected,
+            onNoticeShown = viewModel::onNoticeShown,
+        ),
+    )
+}

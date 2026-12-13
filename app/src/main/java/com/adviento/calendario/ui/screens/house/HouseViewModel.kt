@@ -1,0 +1,110 @@
+package com.adviento.calendario.ui.screens.house
+
+import androidx.annotation.StringRes
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.adviento.calendario.R
+import com.adviento.calendario.domain.house.HouseRules
+import com.adviento.calendario.domain.repository.HouseRepository
+import com.adviento.calendario.model.house.FloorStyle
+import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.house.HouseState
+import com.adviento.calendario.model.house.RoomId
+import java.io.IOException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+/**
+ * Decorar la casa. Por ahora (versión de prueba) están todos los muebles; cuando se ganen con las
+ * monedas, [owned] va a salir de lo juntado en el juego.
+ */
+class HouseViewModel(
+    private val repository: HouseRepository,
+    private val owned: List<FurnitureKind> = FurnitureKind.entries,
+) : ViewModel() {
+
+    private data class Local(
+        val room: RoomId = RoomId.Bedroom,
+        val selectedId: Long? = null,
+        val panel: HousePanel = HousePanel.Furniture,
+        @StringRes val notice: Int? = null,
+    )
+
+    private val local = MutableStateFlow(Local())
+
+    val uiState: StateFlow<HouseUiState> = combine(repository.state, local) { house, l ->
+        HouseUiState(
+            loading = false,
+            house = house,
+            room = l.room,
+            box = HouseRules.inBox(owned, house),
+            selectedId = l.selectedId?.takeIf { id -> house.placements.any { it.id == id && it.room == l.room } },
+            panel = l.panel,
+            notice = l.notice,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HouseUiState())
+
+    fun onRoomSelected(room: RoomId) = local.update { it.copy(room = room, selectedId = null) }
+
+    fun onPanelSelected(panel: HousePanel) = local.update { it.copy(panel = panel) }
+
+    fun onSelect(id: Long?) = local.update { it.copy(selectedId = id) }
+
+    fun onNoticeShown() = local.update { it.copy(notice = null) }
+
+    fun onAddFurniture(kind: FurnitureKind) {
+        val room = local.value.room
+        edit(R.string.house_no_room, { HouseRules.placeAnywhere(it, room, kind) }) { house ->
+            val placed = house.placements.lastOrNull { it.kind == kind }
+            local.update { it.copy(selectedId = placed?.id) }
+        }
+    }
+
+    fun onMove(id: Long, x: Int, y: Int) = edit(null, { HouseRules.move(it, id, x, y) })
+
+    fun onRotate() {
+        val id = local.value.selectedId ?: return
+        edit(R.string.house_cannot_rotate, { HouseRules.rotate(it, id) })
+    }
+
+    fun onStore() {
+        val id = local.value.selectedId ?: return
+        edit(null, { HouseRules.store(it, id) }) { local.update { it.copy(selectedId = null) } }
+    }
+
+    fun onFloorSelected(floor: FloorStyle) {
+        val room = local.value.room
+        edit(null, { HouseRules.setFloor(it, room, floor) })
+    }
+
+    /**
+     * Aplica [change] sobre lo guardado. Si devuelve `null` no cambia nada y muestra [whenRejected]
+     * (si hay); si se guardó, llama a [onDone] con la casa nueva.
+     */
+    private fun edit(
+        @StringRes whenRejected: Int?,
+        change: (HouseState) -> HouseState?,
+        onDone: (HouseState) -> Unit = {},
+    ) {
+        viewModelScope.launch {
+            var result: HouseState? = null
+            try {
+                repository.update { house -> change(house).also { result = it } ?: house }
+            } catch (e: IOException) {
+                local.update { it.copy(notice = R.string.house_save_failed) }
+                return@launch
+            }
+            val saved = result
+            if (saved == null) {
+                if (whenRejected != null) local.update { it.copy(notice = whenRejected) }
+            } else {
+                onDone(saved)
+            }
+        }
+    }
+}
