@@ -35,10 +35,17 @@ fun FurnitureBox(
     image: (FurnitureKind) -> ImageBitmap?,
     onAdd: (FurnitureKind) -> Unit,
     modifier: Modifier = Modifier,
+    hasFurniture: Boolean = true,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         Text(
-            stringResource(if (box.isEmpty()) R.string.house_box_empty else R.string.house_box_hint),
+            stringResource(
+                when {
+                    !hasFurniture -> R.string.house_box_none
+                    box.isEmpty() -> R.string.house_box_empty
+                    else -> R.string.house_box_hint
+                },
+            ),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

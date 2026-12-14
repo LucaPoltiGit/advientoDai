@@ -203,6 +203,7 @@ fun HouseScreen(
                             box = uiState.box,
                             image = { art.furniture(it, Facing.Front) },
                             onAdd = { actions.onAddFurniture(it, centerColumn()) },
+                            hasFurniture = uiState.hasFurniture,
                         )
                         HousePanel.Floor -> FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
                     }

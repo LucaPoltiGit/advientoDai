@@ -76,6 +76,7 @@ class HouseViewModel(
             house = house,
             room = l.room,
             box = HouseRules.inBox(owned, house),
+            hasFurniture = owned.isNotEmpty() || house.placements.isNotEmpty(),
             selectedId = l.selectedId?.takeIf { id -> house.placements.any { it.id == id && it.room == l.room } },
             panel = l.panel,
             notice = l.notice,

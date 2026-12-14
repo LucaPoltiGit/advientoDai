@@ -24,6 +24,8 @@ data class HouseUiState(
     val room: RoomId = RoomId.Bedroom,
     /** Muebles ganados que no están puestos en ningún ambiente. */
     val box: List<FurnitureKind> = emptyList(),
+    /** Si ya se ganó algún mueble (si no, la caja invita a jugar en vez de decir que están todos puestos). */
+    val hasFurniture: Boolean = true,
     val selectedId: Long? = null,
     val panel: HousePanel = HousePanel.Furniture,
     @StringRes val notice: Int? = null,

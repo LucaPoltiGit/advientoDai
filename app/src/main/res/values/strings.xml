@@ -316,6 +316,7 @@
     <string name="house_use_counter_person">Prepara unos mates 🧉</string>
     <string name="house_use_counter_cat">Se subió a la mesada… ¡bajate! 😼</string>
     <string name="house_box_hint">Tocá un mueble para ponerlo en este ambiente. Después se arrastra para moverlo.</string>
+    <string name="house_box_none">Todavía no hay muebles. Se ganan en la máquina con las monedas de los niveles.</string>
     <string name="house_box_empty">Ya pusiste todos los muebles. Para guardar uno, tocalo y elegí "Guardar".</string>
     <string name="house_floor_hint">Piso de este ambiente</string>
     <string name="house_rotate">Girar</string>
