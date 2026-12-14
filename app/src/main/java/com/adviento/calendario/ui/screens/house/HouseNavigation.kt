@@ -7,17 +7,20 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
+import com.adviento.calendario.domain.game16.GameMusic
 import com.adviento.calendario.ui.components.LandscapeFullScreen
+import com.adviento.calendario.ui.components.game16.GameMusicEffect
 
 /** La casa del juego del 16: horizontal y sin barras, como el juego. */
 @Composable
 fun HouseNavigation(container: AppContainer, onBack: () -> Unit) {
     val viewModel: HouseViewModel = viewModel(
-        factory = viewModelFactory { initializer { HouseViewModel(container.houseRepository) } },
+        factory = viewModelFactory { initializer { HouseViewModel(container.houseRepository, sounds = container.gameSounds) } },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val residents by viewModel.residents.collectAsStateWithLifecycle()
     LandscapeFullScreen()
+    GameMusicEffect(container.gameSounds, GameMusic.House)
     HouseScreen(
         uiState = uiState,
         residents = residents,

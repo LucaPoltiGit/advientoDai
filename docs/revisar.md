@@ -15,3 +15,7 @@ Lista que va armando Claude mientras trabaja solo (sesión del 13/12/2026). Cada
 - [ ] Los textos de los globitos los inventé yo (uno para Dai y otro para los gatos por cada mueble): están en `strings.xml` como `house_use_<mueble>_person` y `_cat`. Cambialos a gusto.
 - [ ] No hay dibujos de "sentada", "acostada" ni "durmiendo": mientras usan algo, Dai queda parada al lado (o cosiendo, en el escritorio y la mesa de encuadernar) y los gatos juegan. Si querés que se acuesten en la cama o se sienten en el sillón, hacen falta hojas nuevas (por ejemplo: Dai sentada de frente, Dai acostada, gato hecho bollito).
 - [ ] Tamaños: Dai al 95 % y los gatos al 75 % de su tamaño en el juego.
+
+## 4. Sonidos del juego
+- [ ] Conseguir los archivos y nombrarlos como dice `docs/juego-16/sonidos.md` (van en `app/src/main/assets/audios/juego16/`). Son 40 efectos y 6 músicas; mientras tanto, 20 tienen un reemplazo sintetizado.
+- [ ] ¿Querés sonidos distintos para Pistacho y Almendra (dos maullidos)? Hoy es uno solo (`miau`).

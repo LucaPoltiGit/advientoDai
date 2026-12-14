@@ -1,7 +1,9 @@
 package com.adviento.calendario.ui.screens.platformer
 
 import androidx.lifecycle.ViewModel
+import com.adviento.calendario.domain.game16.GameSounds
 import com.adviento.calendario.domain.platformer.PlatformerCharacter
+import com.adviento.calendario.domain.platformer.PlatformerSoundCues
 import com.adviento.calendario.domain.platformer.PlatformerInput
 import com.adviento.calendario.domain.platformer.PlatformerWorld
 import com.adviento.calendario.domain.platformer.levels.PlatformerLevels
@@ -10,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Juego del 16 (versión de prueba): elegir nivel y personaje, y jugar. */
-class PlatformerViewModel : ViewModel() {
+class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : ViewModel() {
     private val _uiState = MutableStateFlow<PlatformerUiState>(PlatformerUiState.Picking(PlatformerLevels.FIRST_DAY))
     val uiState: StateFlow<PlatformerUiState> = _uiState.asStateFlow()
 
@@ -44,7 +46,9 @@ class PlatformerViewModel : ViewModel() {
         val current = world ?: return
         val playing = _uiState.value as? PlatformerUiState.Playing ?: return
         current.update(seconds, input)
-        _uiState.value = playing.copy(snapshot = current.snapshot())
+        val next = current.snapshot()
+        PlatformerSoundCues.between(playing.snapshot, next).forEach(sounds::play)
+        _uiState.value = playing.copy(snapshot = next)
     }
 
     fun onLeft(pressed: Boolean) { input = input.copy(left = pressed) }

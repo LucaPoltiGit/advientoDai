@@ -68,7 +68,7 @@ fun AppNavHost(
                     onOpenHouse = { navController.navigate(HouseRoute) },
                 )
             }
-            composable<PlatformerRoute> { PlatformerNavigation(onBack = back) }
+            composable<PlatformerRoute> { PlatformerNavigation(container, onBack = back) }
             composable<HouseRoute> { HouseNavigation(container, onBack = back) }
         }
     }

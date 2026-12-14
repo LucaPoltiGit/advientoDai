@@ -57,6 +57,7 @@ import com.adviento.calendario.sound.EggClip
 import com.adviento.calendario.data.video.GitHubVideoRepository
 import com.adviento.calendario.domain.repository.DayVideoRepository
 import com.adviento.calendario.sound.AppSound
+import com.adviento.calendario.sound.GameSoundPlayer
 import com.adviento.calendario.sound.GeneratedSoundEffects
 import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.sound.SoundEffects
@@ -121,6 +122,17 @@ class AppContainer(context: Context) {
 
     /** Efectos que respetan el silencio de la app. */
     val appSound = AppSound { if (appSettingsRepository.settings.first().soundEnabled) soundEffects.play(it) }
+
+    /** Efectos y música del juego del 16 (`assets/audios/juego16/`); respetan el silencio. */
+    val gameSounds: GameSoundPlayer by lazy {
+        GameSoundPlayer(
+            context = appContext,
+            scope = ioScope,
+            io = Dispatchers.IO,
+            soundEnabled = appSettingsRepository.settings.map { it.soundEnabled },
+            synth = soundEffects,
+        )
+    }
 
     /** Audios de los easter eggs; respetan el silencio y sin archivo usan una duración por defecto. */
     val clipPlayer: ClipPlayer = AssetClipPlayer(

@@ -6,7 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.R
 import com.adviento.calendario.domain.house.Cell
 import com.adviento.calendario.domain.house.HouseResidents
+import com.adviento.calendario.domain.game16.GameSound
+import com.adviento.calendario.domain.game16.GameSounds
 import com.adviento.calendario.domain.house.HouseRules
+import com.adviento.calendario.domain.house.HouseSoundCues
+import com.adviento.calendario.domain.house.ResidentEvent
 import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
@@ -35,6 +39,7 @@ private const val MAX_FRAME_SECONDS = 0.1f
 class HouseViewModel(
     private val repository: HouseRepository,
     private val owned: List<FurnitureKind> = FurnitureKind.entries,
+    private val sounds: GameSounds = GameSounds.Silent,
 ) : ViewModel() {
 
     private data class Local(
@@ -84,7 +89,14 @@ class HouseViewModel(
 
     /** Avanza a los habitantes; la pantalla lo llama en cada cuadro. */
     fun onFrame(seconds: Float) {
-        sim.update(seconds.coerceAtMost(MAX_FRAME_SECONDS))
+        for (event in sim.update(seconds.coerceAtMost(MAX_FRAME_SECONDS))) {
+            sounds.play(
+                when (event) {
+                    is ResidentEvent.Used -> HouseSoundCues.use(event.resident, event.kind)
+                    is ResidentEvent.CantReach -> GameSound.CantReach
+                },
+            )
+        }
         publishResidents()
     }
 
@@ -93,7 +105,10 @@ class HouseViewModel(
         val selected = if (_residents.value.selected == resident) null else resident
         sim.held = selected
         _residents.update { it.copy(selected = selected) }
-        if (selected != null) local.update { it.copy(selectedId = null) }
+        if (selected != null) {
+            local.update { it.copy(selectedId = null) }
+            sounds.play(if (resident.isCat) GameSound.Meow else GameSound.ResidentSelect)
+        }
     }
 
     fun onResidentDone() {
@@ -102,13 +117,13 @@ class HouseViewModel(
 
     fun onResidentWalk(cell: Cell) {
         val resident = _residents.value.selected ?: return
-        sim.walkTo(resident, cell)
+        if (!sim.walkTo(resident, cell)) sounds.play(GameSound.CantReach)
         publishResidents()
     }
 
     fun onResidentUse(itemId: Long) {
         val resident = _residents.value.selected ?: return
-        sim.use(resident, itemId)
+        if (!sim.use(resident, itemId)) sounds.play(GameSound.CantReach)
         publishResidents()
     }
 
@@ -130,21 +145,25 @@ class HouseViewModel(
     fun onAddFurniture(kind: FurnitureKind, nearColumn: Int?) {
         val room = local.value.room
         edit(R.string.house_no_room, { HouseRules.placeAnywhere(it, room, kind, nearColumn) }) { house ->
+            sounds.play(GameSound.FurniturePlace)
             val placed = house.placements.lastOrNull { it.kind == kind }
             local.update { it.copy(selectedId = placed?.id) }
         }
     }
 
-    fun onMove(id: Long, x: Int, y: Int) = edit(null, { HouseRules.move(it, id, x, y) })
+    fun onMove(id: Long, x: Int, y: Int) = edit(null, { HouseRules.move(it, id, x, y) }) { sounds.play(GameSound.FurniturePlace) }
 
     fun onRotate() {
         val id = local.value.selectedId ?: return
-        edit(R.string.house_cannot_rotate, { HouseRules.rotate(it, id) })
+        edit(R.string.house_cannot_rotate, { HouseRules.rotate(it, id) }) { sounds.play(GameSound.FurnitureRotate) }
     }
 
     fun onStore() {
         val id = local.value.selectedId ?: return
-        edit(null, { HouseRules.store(it, id) }) { local.update { it.copy(selectedId = null) } }
+        edit(null, { HouseRules.store(it, id) }) {
+            sounds.play(GameSound.FurnitureStore)
+            local.update { it.copy(selectedId = null) }
+        }
     }
 
     fun onFloorSelected(floor: FloorStyle) {
