@@ -31,3 +31,7 @@ Lista que va armando Claude mientras trabaja solo (sesión del 13/12/2026). Cada
 - [ ] Los casilleros muestran 5 muebles al azar de los que faltan; apuntar con el lanzador sirve para elegir cuál. ¿Bien o preferís que sea pura suerte?
 - [ ] El arbolito (mueble 27) todavía no está como mueble en la casa.
 - [ ] Faltan los archivos de sonido de la máquina (nombres en `docs/juego-16/sonidos.md`).
+
+## 7. Atajo en la barra
+- [ ] "Juego" aparece entre Arbolito y Dibujos desde el 16/12 (6 botones; "Encontrados" se achica un poco). ¿Te gusta el nombre "Juego" y el lugar?
+- [ ] Antes del APK final: subir `versionCode` (6) y `versionName` (1.4.0) y comprobar que `FORCE_UNLOCK_GAME` y `FORCE_UNLOCK_TREE_TAB` estén en `false`. No lo hice: lo armamos cuando decidas lo de arriba.

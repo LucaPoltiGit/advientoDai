@@ -1,6 +1,6 @@
 """Recorta los muebles de la casa del juego del 16.
 
-Uso: python scripts/preparar_casa.py "cosas son terminar/juego del 16/Decoracion de habitacion" app/src/debug/assets/house [mueble ...]
+Uso: python scripts/preparar_casa.py "cosas son terminar/juego del 16/Decoracion de habitacion" app/src/main/assets/house [mueble ...]
 
 Con nombres de muebles al final (p. ej. `egg_chair pool`) recorta solo esos y deja el resto del manifest.
 

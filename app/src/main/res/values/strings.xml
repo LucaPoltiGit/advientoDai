@@ -606,6 +606,7 @@
 
     <!-- Arbolito -->
     <string name="nav_tree">Arbolito</string>
+    <string name="nav_game">Juego</string>
     <string name="tree_title">Arbolito</string>
     <string name="tree_tool_ornaments">Bolitas</string>
     <string name="tree_tool_garland">Guirnalda</string>

@@ -11,6 +11,7 @@ Lo que hay que decidir quedó en `docs/revisar.md`. Los puntos 8, 10 y 11 no se 
 - **4. Sonidos:** lista de nombres de archivo en `docs/juego-16/sonidos.md`; la app usa sonidos generados mientras falten.
 - **5. Menú del juego:** 9 niveles que se habilitan con su puerta, monedas guardadas al ganar (`docs/juego-16/menu.md`).
 - **6. Máquina de monedas:** pachinko que cambia monedas por muebles; la casa muestra solo los ganados (`docs/juego-16/maquina.md`).
+- **7. Atajo en la barra:** "Juego" (control de consola) entre Arbolito y Dibujos, desde el 16/12. Con 6 entra en una línea (las etiquetas se achican solas). Las imágenes del juego y la casa pasaron a `src/main/assets` para que anden en la final.
 
 ## 12/12/2026 — Casa para decorar (versión de prueba)
 

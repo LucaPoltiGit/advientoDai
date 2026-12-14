@@ -24,15 +24,26 @@ fun AdvientoRoot(container: AppContainer) {
         val navController = rememberNavController()
         val entry by navController.currentBackStackEntryAsState()
         val treeVisible by container.treeTabVisible.collectAsStateWithLifecycle(initialValue = false)
-        val destinations = TopLevelDestination.entries.filter { it != TopLevelDestination.Tree || treeVisible }
+        val gameVisible by container.gameTabVisible.collectAsStateWithLifecycle(initialValue = false)
+        val destinations = TopLevelDestination.entries.filter {
+            when (it) {
+                TopLevelDestination.Tree -> treeVisible
+                TopLevelDestination.Game -> gameVisible
+                else -> true
+            }
+        }
         val current = TopLevelDestination.entries.firstOrNull { destination ->
-            entry?.destination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
+            !destination.shortcut && entry?.destination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
         }
         AppScaffold(
             bottomBar = {
                 // Solo en las pantallas principales; el detalle y el Tester ocupan toda la pantalla.
                 if (current != null) {
                     AppBottomBar(current, destinations) { destination ->
+                        if (destination.shortcut) {
+                            navController.navigate(destination.route) { launchSingleTop = true }
+                            return@AppBottomBar
+                        }
                         navController.navigate(destination.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                             launchSingleTop = true

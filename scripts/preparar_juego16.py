@@ -1,6 +1,6 @@
 """Prepara las imágenes del juego del 16 para la app.
 
-Uso: python scripts/preparar_juego16.py "<carpeta juego del 16>" app/src/debug/assets/game16
+Uso: python scripts/preparar_juego16.py "<carpeta juego del 16>" app/src/main/assets/game16
 
 - Personajes: cada hoja de 2 filas x 4 cuadros se recorta (sin el fondo blanco ni la sombrita),
   se alinea por los pies y se guarda como tira horizontal WebP. Arma `characters.json` con las

@@ -1,5 +1,7 @@
 package com.adviento.calendario
 
+import com.adviento.calendario.core.constants.FORCE_UNLOCK_GAME
+import com.adviento.calendario.domain.game16.GameRules
 import android.content.Context
 import com.adviento.calendario.core.constants.CALENDAR_ASSET
 import com.adviento.calendario.core.constants.CALENDAR_YEAR
@@ -117,6 +119,11 @@ class AppContainer(context: Context) {
     /** La pestaña del arbolito aparece cuando se habilita la puerta del 8 (o la del Tester, si se usa). */
     val treeTabVisible: Flow<Boolean> by lazy {
         calendar.doorAccess.unlockedDays.map(treeUnlockPolicy::isTabVisible).distinctUntilChanged()
+    }
+
+    /** El atajo al juego aparece cuando se habilita la puerta del 16 (o la del Tester, si se usa). */
+    val gameTabVisible: Flow<Boolean> by lazy {
+        calendar.doorAccess.unlockedDays.map { GameRules.isGameVisible(it, FORCE_UNLOCK_GAME) }.distinctUntilChanged()
     }
 
     val contentRepository: ContentRepository = JsonContentRepository(
