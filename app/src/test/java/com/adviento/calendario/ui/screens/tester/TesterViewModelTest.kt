@@ -5,6 +5,8 @@ import com.adviento.calendario.FakeContentRepository
 import com.adviento.calendario.FakeProgressRepository
 import com.adviento.calendario.FakeTesterSettingsRepository
 import com.adviento.calendario.FakeTreeRepository
+import com.adviento.calendario.FakeHouseRepository
+import com.adviento.calendario.FakeGameProgressRepository
 import com.adviento.calendario.domain.repository.ContentResult
 import com.adviento.calendario.domain.time.ClockDoorAccess
 import com.adviento.calendario.domain.time.TesterDoorAccess
@@ -59,6 +61,8 @@ class TesterViewModelTest {
             drawVouchers = DrawVouchersUseCase(progress),
             solveHint = SolveHintUseCase(progress, clock),
             treeRepository = FakeTreeRepository(),
+            houseRepository = FakeHouseRepository(),
+            gameRepository = FakeGameProgressRepository(),
         )
         backgroundScope.launch(dispatcher) { viewModel.uiState.collect {} }
         return viewModel

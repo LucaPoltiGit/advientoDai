@@ -13,11 +13,11 @@ import com.adviento.calendario.domain.platformer.PlatformerScene
 import com.adviento.calendario.ui.components.LandscapeFullScreen
 import com.adviento.calendario.ui.components.game16.GameMusicEffect
 
-/** Juego del 16: pantalla horizontal y sin barras del sistema mientras está abierto. */
+/** Juego del 16: pantalla horizontal y sin barras del sistema mientras está abierto. [day] `null` = elegir nivel (Tester). */
 @Composable
-fun PlatformerNavigation(container: AppContainer, onBack: () -> Unit) {
+fun PlatformerNavigation(container: AppContainer, day: Int?, onBack: () -> Unit) {
     val viewModel: PlatformerViewModel = viewModel(
-        factory = viewModelFactory { initializer { PlatformerViewModel(container.gameSounds) } },
+        factory = viewModelFactory { initializer { PlatformerViewModel(container.gameSounds, container.gameProgress, day) } },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LandscapeFullScreen()

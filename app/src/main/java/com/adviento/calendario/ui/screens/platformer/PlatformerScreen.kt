@@ -39,7 +39,7 @@ import com.adviento.calendario.domain.platformer.Pose
 import com.adviento.calendario.ui.screens.platformer.components.CharacterPicker
 import com.adviento.calendario.ui.screens.platformer.components.GameCanvas
 import com.adviento.calendario.ui.screens.platformer.components.GameControls
-import com.adviento.calendario.ui.screens.platformer.components.drawCoinIcon
+import com.adviento.calendario.ui.components.game16.drawCoinIcon
 import com.adviento.calendario.ui.screens.platformer.components.drawHeartArt
 import com.adviento.calendario.ui.screens.platformer.components.keyboardControls
 import com.adviento.calendario.ui.theme.PlatformerColors
@@ -74,6 +74,7 @@ fun PlatformerScreen(uiState: PlatformerUiState, actions: PlatformerActions, mod
             CharacterPicker(
                 art = art,
                 selectedDay = uiState.day,
+                chooseLevel = uiState.chooseLevel,
                 onSelectDay = actions.onSelectLevel,
                 onPick = actions.onPick,
                 onExit = actions.onExit,

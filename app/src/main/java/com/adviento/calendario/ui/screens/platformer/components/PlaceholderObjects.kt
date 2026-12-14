@@ -275,15 +275,3 @@ fun DrawScope.drawCoin(l: Float, t: Float, u: Float, time: Float, collectedAt: F
             Offset(center.x - inner.width * 0.18f, center.y + r * 0.2f), u * 0.05f, alpha = alpha)
     }
 }
-
-/** Moneda del contador: llena si ya se agarró, si no solo el contorno. */
-fun DrawScope.drawCoinIcon(center: Offset, size: Float, full: Boolean) {
-    val r = size / 2
-    if (full) {
-        drawCircle(C.coinDark, r, center)
-        drawCircle(C.coin, r * 0.74f, center)
-    } else {
-        drawCircle(C.coinEmpty, r, center)
-    }
-    drawCircle(C.ink, r, center, style = Stroke(size * 0.08f))
-}

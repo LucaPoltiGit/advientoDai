@@ -1,0 +1,8 @@
+# Juego del 16 — Menú y desbloqueo (13/12/2026)
+
+- **Menú** (`ui/screens/game/`): horizontal, fondo de noche de invierno. Los 9 niveles son cajitas como las del calendario (rojo, verde y papel), en tres tramos: Patio (16-18), Depósito (19-21) y Techos (22-24). Abajo de cada cajita, sus 3 monedas (llenas las juntadas). Cerrada: apagada con "Se abre el N/12". Ganada: cinta dorada. Recién habilitada: borde dorado que late (quieto con animaciones reducidas) y suena `nivel_nuevo`, una sola vez (`GameProgress.seenLevels`).
+- Arriba, las monedas disponibles; abajo, **Casa** (con los muebles ganados) y **Máquina de monedas**.
+- **Desbloqueo:** el nivel N se habilita con la puerta del N (mismo reloj que el calendario: 00:00 del N/12, o el día simulado del Tester si se usan las pruebas en la app). No hace falta abrir la puerta. `FORCE_UNLOCK_GAME` (`core/constants/GameConstants.kt`) abre todos para probar: **tiene que quedar en `false`** para el APK final.
+- **Monedas:** cuentan al llegar a la meta; se suman las de antes sin repetir (volver a jugar un nivel solo da las que faltaban). Reglas en `domain/game16/GameRules.kt` (con tests).
+- **Guardado:** `game16.json` (real) y `tester_game16.json` (Tester). La casa pasó a `house.json` (real) y `tester_house.json` (Tester). En la de prueba, el interruptor "Usar las pruebas en la app" elige cuál se usa, como el arbolito; "Resetear pruebas" borra los del Tester.
+- Desde el menú, el juego va directo a "¿Con quién jugás?" con el nivel elegido. "Probar juego del 16" del Tester sigue abriendo el elegidor con todos los niveles y el de prueba (sin guardar nada para el nivel de prueba).

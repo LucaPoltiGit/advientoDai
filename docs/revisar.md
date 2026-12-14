@@ -19,3 +19,9 @@ Lista que va armando Claude mientras trabaja solo (sesión del 13/12/2026). Cada
 ## 4. Sonidos del juego
 - [ ] Conseguir los archivos y nombrarlos como dice `docs/juego-16/sonidos.md` (van en `app/src/main/assets/audios/juego16/`). Son 40 efectos y 6 músicas; mientras tanto, 20 tienen un reemplazo sintetizado.
 - [ ] ¿Querés sonidos distintos para Pistacho y Almendra (dos maullidos)? Hoy es uno solo (`miau`).
+
+## 5. Menú del juego
+- [ ] El nombre "Juego del 16" queda como título del menú. ¿Le ponemos otro nombre al juego?
+- [ ] Un nivel se habilita a las 00:00 de su día aunque no se haya abierto la puerta. ¿Preferís que pida abrir la puerta primero?
+- [ ] Las monedas cuentan solo al llegar a la meta (si sale a la mitad, se pierden las de esa partida).
+- [ ] Antes de armar el APK final: `FORCE_UNLOCK_GAME` en `false` (ya está así).

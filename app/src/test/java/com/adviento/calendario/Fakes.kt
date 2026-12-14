@@ -1,5 +1,9 @@
 package com.adviento.calendario
 
+import com.adviento.calendario.model.game16.GameProgress
+import com.adviento.calendario.model.house.HouseState
+import com.adviento.calendario.domain.repository.GameProgressRepository
+import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.domain.repository.ContentRepository
 import com.adviento.calendario.domain.repository.ContentResult
@@ -97,5 +101,21 @@ class FakeTreeRepository : TreeRepository {
     override suspend fun update(transform: (TreeState) -> TreeState) {
         if (failWrites) throw IOException("sin espacio")
         state.update(transform)
+    }
+}
+
+class FakeHouseRepository : HouseRepository {
+    override val state = MutableStateFlow(HouseState())
+
+    override suspend fun update(transform: (HouseState) -> HouseState) {
+        state.update(transform)
+    }
+}
+
+class FakeGameProgressRepository : GameProgressRepository {
+    override val progress = MutableStateFlow(GameProgress())
+
+    override suspend fun update(transform: (GameProgress) -> GameProgress) {
+        progress.update(transform)
     }
 }

@@ -15,6 +15,7 @@ import com.adviento.calendario.ui.screens.day.DayNavigation
 import com.adviento.calendario.ui.screens.drawing.DrawingNavigation
 import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.found.FoundNavigation
+import com.adviento.calendario.ui.screens.game.GameMenuNavigation
 import com.adviento.calendario.ui.screens.platformer.PlatformerNavigation
 import com.adviento.calendario.ui.screens.house.HouseNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
@@ -59,17 +60,28 @@ fun AppNavHost(
         composable<VouchersRoute> { VouchersNavigation(container) }
         composable<FoundRoute> { FoundNavigation(container) }
         composable<TreeRoute> { TreeNavigation(container) }
+        composable<GameMenuRoute> {
+            GameMenuNavigation(
+                container = container,
+                onBack = back,
+                onPlay = { navController.navigate(PlatformerRoute(it)) },
+                onOpenHouse = { navController.navigate(HouseRoute) },
+            )
+        }
+        composable<PlatformerRoute> { entry ->
+            PlatformerNavigation(container, entry.toRoute<PlatformerRoute>().day, onBack = back)
+        }
+        composable<HouseRoute> { HouseNavigation(container, onBack = back) }
         if (BuildConfig.DEBUG) {
             composable<TesterRoute> {
                 TesterNavigation(
                     container,
                     onBack = { navController.popBackStack() },
-                    onOpenPlatformer = { navController.navigate(PlatformerRoute) },
+                    onOpenGame = { navController.navigate(GameMenuRoute) },
+                    onOpenPlatformer = { navController.navigate(PlatformerRoute()) },
                     onOpenHouse = { navController.navigate(HouseRoute) },
                 )
             }
-            composable<PlatformerRoute> { PlatformerNavigation(container, onBack = back) }
-            composable<HouseRoute> { HouseNavigation(container, onBack = back) }
         }
     }
 }

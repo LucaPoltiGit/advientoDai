@@ -1,7 +1,5 @@
 package com.adviento.calendario.core.constants
 
-/**
- * La casa del juego del 16 de la versión de prueba. La de verdad va a tener su propio archivo cuando
- * los muebles se ganen con las monedas.
- */
+/** La casa del juego del 16: la real y la del Tester van en archivos aparte. */
+const val HOUSE_STATE_FILE = "house.json"
 const val TESTER_HOUSE_STATE_FILE = "tester_house.json"

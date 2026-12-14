@@ -1,6 +1,13 @@
 package com.adviento.calendario.ui.screens.platformer
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.adviento.calendario.domain.game16.GameRules
+import com.adviento.calendario.domain.platformer.PlatformerSnapshot
+import com.adviento.calendario.domain.repository.GameProgressRepository
+import java.io.IOException
+import kotlinx.coroutines.launch
 import com.adviento.calendario.domain.game16.GameSounds
 import com.adviento.calendario.domain.platformer.PlatformerCharacter
 import com.adviento.calendario.domain.platformer.PlatformerSoundCues
@@ -11,9 +18,23 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Juego del 16 (versión de prueba): elegir nivel y personaje, y jugar. */
-class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : ViewModel() {
-    private val _uiState = MutableStateFlow<PlatformerUiState>(PlatformerUiState.Picking(PlatformerLevels.FIRST_DAY))
+private const val TAG = "PlatformerViewModel"
+
+/**
+ * Juego del 16: elegir personaje (y nivel, desde el Tester) y jugar. Al llegar a la meta de un nivel de
+ * verdad, sus monedas se guardan en [progress].
+ *
+ * [startDay]: el nivel que se eligió en el menú; `null` abre el elegidor de niveles del Tester.
+ */
+class PlatformerViewModel(
+    private val sounds: GameSounds = GameSounds.Silent,
+    private val progress: GameProgressRepository? = null,
+    startDay: Int? = null,
+) : ViewModel() {
+    private val chooseLevel = startDay == null
+    private val _uiState = MutableStateFlow<PlatformerUiState>(
+        PlatformerUiState.Picking(startDay ?: PlatformerLevels.FIRST_DAY, chooseLevel),
+    )
     val uiState: StateFlow<PlatformerUiState> = _uiState.asStateFlow()
 
     private var world: PlatformerWorld? = null
@@ -21,7 +42,7 @@ class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : 
 
     /** [day] `null` es el nivel de prueba. */
     fun onLevelSelected(day: Int?) {
-        if (_uiState.value is PlatformerUiState.Picking) _uiState.value = PlatformerUiState.Picking(day)
+        if (_uiState.value is PlatformerUiState.Picking && chooseLevel) _uiState.value = PlatformerUiState.Picking(day, chooseLevel)
     }
 
     fun onCharacterPicked(character: PlatformerCharacter) {
@@ -38,7 +59,7 @@ class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : 
         val day = (_uiState.value as? PlatformerUiState.Playing)?.day ?: PlatformerLevels.FIRST_DAY
         world = null
         input = PlatformerInput()
-        _uiState.value = PlatformerUiState.Picking(day)
+        _uiState.value = PlatformerUiState.Picking(day, chooseLevel)
     }
 
     /** Avanza el mundo; la pantalla lo llama en cada cuadro. */
@@ -48,6 +69,7 @@ class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : 
         current.update(seconds, input)
         val next = current.snapshot()
         PlatformerSoundCues.between(playing.snapshot, next).forEach(sounds::play)
+        if (playing.snapshot.wonTime == null && next.wonTime != null) saveWin(playing.day, next)
         _uiState.value = playing.copy(snapshot = next)
     }
 
@@ -55,6 +77,19 @@ class PlatformerViewModel(private val sounds: GameSounds = GameSounds.Silent) : 
     fun onRight(pressed: Boolean) { input = input.copy(right = pressed) }
     fun onJump(pressed: Boolean) { input = input.copy(jump = pressed) }
     fun onAttack(pressed: Boolean) { input = input.copy(attack = pressed) }
+
+    private fun saveWin(day: Int?, snapshot: PlatformerSnapshot) {
+        val repository = progress ?: return
+        if (day == null) return
+        val coins = snapshot.coins.withIndex().filter { it.value.collectedAt != null }.mapTo(HashSet()) { it.index }
+        viewModelScope.launch {
+            try {
+                repository.update { GameRules.recordWin(it, day, coins) }
+            } catch (e: IOException) {
+                Log.w(TAG, "No se pudo guardar el nivel $day", e)
+            }
+        }
+    }
 
     private fun start(character: PlatformerCharacter, day: Int?) {
         val level = PlatformerLevels.build(day)

@@ -30,6 +30,10 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.adviento.calendario.domain.repository.GameProgressRepository
+import com.adviento.calendario.domain.repository.HouseRepository
+import com.adviento.calendario.model.game16.GameProgress
+import com.adviento.calendario.model.house.HouseState
 
 class TesterViewModel(
     private val contentRepository: ContentRepository,
@@ -41,6 +45,8 @@ class TesterViewModel(
     private val drawVouchers: DrawVouchersUseCase,
     private val solveHint: SolveHintUseCase,
     private val treeRepository: TreeRepository,
+    private val houseRepository: HouseRepository,
+    private val gameRepository: GameProgressRepository,
 ) : ViewModel() {
 
     private data class Form(
@@ -133,6 +139,8 @@ class TesterViewModel(
     fun onReset() = launchWrite {
         progressRepository.reset()
         treeRepository.update { TreeState() }
+        houseRepository.update { HouseState() }
+        gameRepository.update { GameProgress() }
         settingsRepository.update { TesterSettings() }
         form.value = Form(feedback = TesterFeedback.ResetDone)
     }

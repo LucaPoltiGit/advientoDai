@@ -225,6 +225,28 @@
     <string name="house_panel_floor">Piso</string>
     <string name="house_panel_hide">Ocultar</string>
     <string name="house_panel_show">Muebles y piso</string>
+    <!-- Juego del 16: menú -->
+    <string name="tester_game_open">Abrir el menú del juego</string>
+    <string name="game_menu_title">Juego del 16</string>
+    <string name="game_level_title">Nivel del %1$d</string>
+    <string name="game_scene_yard">Patio</string>
+    <string name="game_scene_warehouse">Depósito</string>
+    <string name="game_scene_rooftops">Techos</string>
+    <string name="game_level_opens">Se abre el %1$d/12</string>
+    <string name="game_level_locked_description">Nivel del %1$d, todavía cerrado</string>
+    <string name="game_level_open_description">Nivel del %1$d, para jugar</string>
+    <string name="game_level_won_description">Nivel del %1$d, ganado con %2$d de %3$d monedas</string>
+    <string name="game_house">Casa</string>
+    <string name="game_machine">Máquina de monedas</string>
+    <string name="game_machine_detail">Cambiá monedas por muebles</string>
+    <plurals name="game_coins_available">
+        <item quantity="one">%1$d moneda</item>
+        <item quantity="other">%1$d monedas</item>
+    </plurals>
+    <plurals name="game_house_detail">
+        <item quantity="one">%1$d mueble ganado</item>
+        <item quantity="other">%1$d muebles ganados</item>
+    </plurals>
     <!-- Casa: habitantes y lo que hacen con cada mueble (globito). -->
     <string name="house_resident_hint">Tocá el piso para que camine o un mueble para que lo use.</string>
     <string name="house_resident_cant_reach">No llego 😕</string>

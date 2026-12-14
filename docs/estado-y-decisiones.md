@@ -6,6 +6,7 @@
 **Versión 1.2.0 (4/12/2026, `versionCode` 4):** easter eggs nuevos (Un mono, Onini), Oscar dibujado en vectores, tutorial del piano y arreglos de recortes y sonido. Misma firma y mismo `applicationId` que la 1.1.0, sin cambios en lo guardado: probado en el emulador instalando la 1.2.0 encima de la 1.1.0 sin perder una puerta abierta.
 **Versión 1.3.0 (8/12/2026, `versionCode` 5):** arreglo de los botones del arbolito en vertical, barra inferior en una línea, "Recargar video" y sección Juegos en Encontrados (ver "Actualización 1.3.0").
 **Juego del 16 (8-12/12/2026, en curso):** versión de prueba jugable desde el Tester con los 9 niveles, las monedas y las imágenes de los 3 escenarios y los objetos, sin commit todavía (ver "Juego del 16").
+- Menú del juego (13/12): `docs/juego-16/menu.md`. Sonidos: `docs/juego-16/sonidos.md`. Lo que falta decidir: `docs/revisar.md`.
 - Índice de `docs/`: `docs/LEEME.md`. Qué se hizo en cada sesión: `docs/historial.md`.
 - Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).

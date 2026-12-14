@@ -52,6 +52,7 @@ data class TesterActions(
     val onShowEasterEgg: (EasterEggId) -> Unit = {},
     val onResetEasterEggs: () -> Unit = {},
     val onClearVideos: () -> Unit = {},
+    val onOpenGame: () -> Unit = {},
     val onOpenPlatformer: () -> Unit = {},
     val onOpenHouse: () -> Unit = {},
 )
@@ -114,7 +115,7 @@ private fun TesterContent(
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
         EasterEggTesterCard(currentEasterEgg, actions.onShowEasterEgg, actions.onResetEasterEggs)
         VideoTesterCard(actions.onClearVideos)
-        PlatformerTesterCard(actions.onOpenPlatformer, actions.onOpenHouse)
+        PlatformerTesterCard(actions.onOpenGame, actions.onOpenPlatformer, actions.onOpenHouse)
         ResetButton(actions.onReset)
     }
 }

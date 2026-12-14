@@ -12,9 +12,9 @@ import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.theme.AdvientoTheme
 
-/** Abre la versión de prueba del juego del 16 y la casa para decorar. */
+/** Abre el menú del juego del 16, cualquier nivel (con el de prueba) y la casa para decorar. */
 @Composable
-fun PlatformerTesterCard(onOpen: () -> Unit, onOpenHouse: () -> Unit, modifier: Modifier = Modifier) {
+fun PlatformerTesterCard(onOpenGame: () -> Unit, onOpen: () -> Unit, onOpenHouse: () -> Unit, modifier: Modifier = Modifier) {
     SectionCard(modifier) {
         Text(
             stringResource(R.string.tester_platformer_title),
@@ -26,7 +26,8 @@ fun PlatformerTesterCard(onOpen: () -> Unit, onOpenHouse: () -> Unit, modifier: 
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Button(onClick = onOpen) { Text(stringResource(R.string.tester_platformer_open)) }
+        Button(onClick = onOpenGame) { Text(stringResource(R.string.tester_game_open)) }
+        OutlinedButton(onClick = onOpen) { Text(stringResource(R.string.tester_platformer_open)) }
         OutlinedButton(onClick = onOpenHouse) { Text(stringResource(R.string.tester_house_open)) }
     }
 }
@@ -34,5 +35,5 @@ fun PlatformerTesterCard(onOpen: () -> Unit, onOpenHouse: () -> Unit, modifier: 
 @Preview(showBackground = true)
 @Composable
 private fun PlatformerTesterCardPreview() {
-    AdvientoTheme { PlatformerTesterCard({}, {}) }
+    AdvientoTheme { PlatformerTesterCard({}, {}, {}) }
 }

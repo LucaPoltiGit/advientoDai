@@ -9,6 +9,7 @@ import com.adviento.calendario.model.AppSettings
 import com.adviento.calendario.model.EasterEggState
 import com.adviento.calendario.model.TesterSettings
 import com.adviento.calendario.model.TreeState
+import com.adviento.calendario.model.game16.GameProgress
 import com.adviento.calendario.model.house.HouseState
 import java.io.File
 import java.io.InputStream
@@ -32,6 +33,9 @@ internal fun easterEggDataStore(file: File, scope: CoroutineScope): DataStore<Ea
 
 internal fun treeDataStore(file: File, scope: CoroutineScope): DataStore<TreeState> =
     jsonDataStore(file, scope, TreeState.serializer(), TreeState())
+
+internal fun gameProgressDataStore(file: File, scope: CoroutineScope): DataStore<GameProgress> =
+    jsonDataStore(file, scope, GameProgress.serializer(), GameProgress())
 
 internal fun houseDataStore(file: File, scope: CoroutineScope): DataStore<HouseState> =
     jsonDataStore(file, scope, HouseState.serializer(), HouseState())

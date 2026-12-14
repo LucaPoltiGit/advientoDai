@@ -29,10 +29,14 @@ data object SettingsRoute
 @Serializable
 data object TesterRoute
 
-/** Juego del 16 (por ahora solo en la de prueba, desde el Tester). */
+/** Menú del juego del 16: niveles, casa y máquina de monedas. */
 @Serializable
-data object PlatformerRoute
+data object GameMenuRoute
 
-/** Casa del juego del 16 (por ahora solo en la de prueba, desde el Tester). */
+/** Un nivel del juego del 16; [day] `null` abre el elegidor de niveles (Tester). */
+@Serializable
+data class PlatformerRoute(val day: Int? = null)
+
+/** Casa del juego del 16. */
 @Serializable
 data object HouseRoute

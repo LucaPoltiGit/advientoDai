@@ -9,9 +9,17 @@ import com.adviento.calendario.core.constants.TREE_STATE_FILE
 import com.adviento.calendario.data.progress.treeDataStore
 import com.adviento.calendario.data.tree.DataStoreTreeRepository
 import com.adviento.calendario.data.tree.SwitchingTreeRepository
+import com.adviento.calendario.core.constants.GAME_PROGRESS_FILE
+import com.adviento.calendario.core.constants.HOUSE_STATE_FILE
+import com.adviento.calendario.core.constants.TESTER_GAME_PROGRESS_FILE
 import com.adviento.calendario.core.constants.TESTER_HOUSE_STATE_FILE
+import com.adviento.calendario.data.game16.DataStoreGameProgressRepository
+import com.adviento.calendario.data.game16.SwitchingGameProgressRepository
 import com.adviento.calendario.data.house.DataStoreHouseRepository
+import com.adviento.calendario.data.house.SwitchingHouseRepository
+import com.adviento.calendario.data.progress.gameProgressDataStore
 import com.adviento.calendario.data.progress.houseDataStore
+import com.adviento.calendario.domain.repository.GameProgressRepository
 import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.domain.repository.TreeRepository
 import com.adviento.calendario.domain.tree.TreeUnlockPolicy
@@ -89,9 +97,21 @@ class AppContainer(context: Context) {
     }
     val treeUnlockPolicy = TreeUnlockPolicy(FORCE_UNLOCK_TREE_TAB)
 
-    /** La casa del juego del 16 (por ahora solo en la de prueba). */
+    private val realHouse: HouseRepository by lazy {
+        DataStoreHouseRepository(houseDataStore(dataFile(HOUSE_STATE_FILE), ioScope))
+    }
+    private val realGame: GameProgressRepository by lazy {
+        DataStoreGameProgressRepository(gameProgressDataStore(dataFile(GAME_PROGRESS_FILE), ioScope))
+    }
+
+    /** La casa del juego del 16: la real, o la del Tester si se usan las pruebas en la app. */
     val houseRepository: HouseRepository by lazy {
-        DataStoreHouseRepository(houseDataStore(dataFile(TESTER_HOUSE_STATE_FILE), ioScope))
+        if (BuildConfig.DEBUG) SwitchingHouseRepository(realHouse, tester.houseRepository, usingTesterData) else realHouse
+    }
+
+    /** Niveles, monedas y muebles ganados del juego del 16 (real o del Tester, como la casa). */
+    val gameProgress: GameProgressRepository by lazy {
+        if (BuildConfig.DEBUG) SwitchingGameProgressRepository(realGame, tester.gameRepository, usingTesterData) else realGame
     }
 
     /** La pestaña del arbolito aparece cuando se habilita la puerta del 8 (o la del Tester, si se usa). */
@@ -207,7 +227,12 @@ class AppContainer(context: Context) {
         val progress = DataStoreProgressRepository(progressDataStore(dataFile("tester_progress.json"), ioScope))
         val tree = DataStoreTreeRepository(treeDataStore(dataFile(TESTER_TREE_STATE_FILE), ioScope))
         val doors = TesterDoorAccess(settings, realDoorAccess, unlockPolicy)
-        TesterContainer(settings, CalendarSession(progress, doors, tree, clock))
+        TesterContainer(
+            settingsRepository = settings,
+            session = CalendarSession(progress, doors, tree, clock),
+            houseRepository = DataStoreHouseRepository(houseDataStore(dataFile(TESTER_HOUSE_STATE_FILE), ioScope)),
+            gameRepository = DataStoreGameProgressRepository(gameProgressDataStore(dataFile(TESTER_GAME_PROGRESS_FILE), ioScope)),
+        )
     }
 
     private companion object {
@@ -235,4 +260,6 @@ class CalendarSession(
 class TesterContainer(
     val settingsRepository: TesterSettingsRepository,
     val session: CalendarSession,
+    val houseRepository: HouseRepository,
+    val gameRepository: GameProgressRepository,
 )

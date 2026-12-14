@@ -50,6 +50,7 @@ import com.adviento.calendario.ui.components.game16.drawCharacter
 fun CharacterPicker(
     art: Map<PlatformerCharacter, CharacterArt>,
     selectedDay: Int?,
+    chooseLevel: Boolean,
     onSelectDay: (Int?) -> Unit,
     onPick: (PlatformerCharacter) -> Unit,
     onExit: () -> Unit,
@@ -75,7 +76,16 @@ fun CharacterPicker(
             style = MaterialTheme.typography.headlineMedium,
             color = PlatformerColors.ink,
         )
-        LevelChooser(selectedDay, onSelectDay, Modifier.padding(top = Spacing.sm))
+        if (chooseLevel) {
+            LevelChooser(selectedDay, onSelectDay, Modifier.padding(top = Spacing.sm))
+        } else if (selectedDay != null) {
+            Text(
+                stringResource(R.string.game_level_title, selectedDay),
+                style = MaterialTheme.typography.titleMedium,
+                color = PlatformerColors.ink,
+                modifier = Modifier.padding(top = Spacing.xs),
+            )
+        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
