@@ -55,6 +55,7 @@ data class TesterActions(
     val onOpenGame: () -> Unit = {},
     val onOpenPlatformer: () -> Unit = {},
     val onOpenHouse: () -> Unit = {},
+    val onGiftCoins: () -> Unit = {},
 )
 
 @Composable
@@ -115,7 +116,7 @@ private fun TesterContent(
         TestNotificationCard({ actions.onTestNotification(state.selected.day.day) })
         EasterEggTesterCard(currentEasterEgg, actions.onShowEasterEgg, actions.onResetEasterEggs)
         VideoTesterCard(actions.onClearVideos)
-        PlatformerTesterCard(actions.onOpenGame, actions.onOpenPlatformer, actions.onOpenHouse)
+        PlatformerTesterCard(actions.onOpenGame, actions.onOpenPlatformer, actions.onOpenHouse, actions.onGiftCoins)
         ResetButton(actions.onReset)
     }
 }

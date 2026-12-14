@@ -36,3 +36,48 @@ class GameRulesTest {
         assertEquals(listOf(17), GameRules.newLevels(GameRules.markSeen(progress, listOf(16)), listOf(16, 17)))
     }
 }
+
+class PachinkoTest {
+
+    @Test
+    fun `la moneda siempre termina en un casillero y caen en todos`() {
+        val board = PachinkoBoard()
+        val landed = HashSet<Int>()
+        for (seed in 0 until 200) {
+            val random = kotlin.random.Random(seed)
+            val drop = PachinkoDrop(board, random.nextFloat() * board.width, random)
+            var time = 0f
+            while (drop.ball.landedSlot == null && time < 20f) {
+                drop.update(1f / 60f)
+                time += 1f / 60f
+            }
+            val slot = drop.ball.landedSlot
+            assertTrue("semilla $seed", slot != null)
+            landed += slot!!.also { assertTrue(it in 0 until board.slots) }
+        }
+        assertEquals((0 until board.slots).toSet(), landed)
+    }
+
+    @Test
+    fun `los premios son de los niveles abiertos y no se repiten los ganados`() {
+        val progress = GameProgress(furniture = listOf(com.adviento.calendario.model.house.FurnitureKind.Bed))
+        val pool = GameRules.prizePool(progress, listOf(16, 17))
+        assertTrue(pool.all { it.day <= 17 })
+        assertFalse(com.adviento.calendario.model.house.FurnitureKind.Bed in pool)
+        assertEquals(5, pool.size)
+        val slots = GameRules.slotPrizes(pool.take(2), 5, kotlin.random.Random(1))
+        assertEquals(5, slots.size)
+        assertEquals(2, slots.toSet().size)
+    }
+
+    @Test
+    fun `cada mueble cuesta una moneda`() {
+        val kind = com.adviento.calendario.model.house.FurnitureKind.Sofa
+        assertEquals(null, GameRules.spendCoin(GameProgress(), kind))
+        val rich = GameRules.giftCoins(GameProgress(), 2)
+        val after = checkNotNull(GameRules.spendCoin(rich, kind))
+        assertEquals(1, after.coinsAvailable)
+        assertEquals(listOf(kind), after.furniture)
+        assertEquals(null, GameRules.spendCoin(after, kind))
+    }
+}

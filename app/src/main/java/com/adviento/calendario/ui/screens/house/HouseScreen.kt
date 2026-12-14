@@ -40,7 +40,6 @@ import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.RoomId
 import com.adviento.calendario.ui.screens.house.components.FloorPicker
 import com.adviento.calendario.ui.screens.house.components.FurnitureBox
-import com.adviento.calendario.ui.screens.house.components.FurnitureView
 import com.adviento.calendario.domain.house.Cell
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.ui.components.game16.rememberCharacterArt
@@ -53,11 +52,12 @@ import com.adviento.calendario.ui.screens.house.components.RoomGeometry
 import com.adviento.calendario.ui.screens.house.components.RoomTabs
 import com.adviento.calendario.ui.screens.house.components.SelectionBar
 import com.adviento.calendario.ui.screens.house.components.label
-import com.adviento.calendario.ui.screens.house.components.rememberHouseArt
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.HouseColors
 import com.adviento.calendario.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import com.adviento.calendario.ui.components.game16.rememberHouseArt
+import com.adviento.calendario.ui.components.game16.FurnitureView
 
 private const val NOTICE_MILLIS = 2_800L
 

@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.house.components
+package com.adviento.calendario.ui.components.game16
 
 import android.content.Context
 import android.graphics.BitmapFactory

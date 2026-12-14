@@ -18,6 +18,7 @@ import com.adviento.calendario.ui.screens.found.FoundNavigation
 import com.adviento.calendario.ui.screens.game.GameMenuNavigation
 import com.adviento.calendario.ui.screens.platformer.PlatformerNavigation
 import com.adviento.calendario.ui.screens.house.HouseNavigation
+import com.adviento.calendario.ui.screens.machine.MachineNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
 import com.adviento.calendario.ui.screens.tree.TreeNavigation
 import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
@@ -65,13 +66,25 @@ fun AppNavHost(
                 container = container,
                 onBack = back,
                 onPlay = { navController.navigate(PlatformerRoute(it)) },
-                onOpenHouse = { navController.navigate(HouseRoute) },
+                onOpenHouse = { navController.navigate(HouseRoute()) },
+                onOpenMachine = { navController.navigate(MachineRoute) },
+            )
+        }
+        composable<MachineRoute> {
+            MachineNavigation(
+                container = container,
+                onBack = back,
+                onOpenHouse = {
+                    navController.navigate(HouseRoute()) { popUpTo<MachineRoute> { inclusive = true } }
+                },
             )
         }
         composable<PlatformerRoute> { entry ->
             PlatformerNavigation(container, entry.toRoute<PlatformerRoute>().day, onBack = back)
         }
-        composable<HouseRoute> { HouseNavigation(container, onBack = back) }
+        composable<HouseRoute> { entry ->
+            HouseNavigation(container, entry.toRoute<HouseRoute>().allFurniture, onBack = back)
+        }
         if (BuildConfig.DEBUG) {
             composable<TesterRoute> {
                 TesterNavigation(
@@ -79,7 +92,7 @@ fun AppNavHost(
                     onBack = { navController.popBackStack() },
                     onOpenGame = { navController.navigate(GameMenuRoute) },
                     onOpenPlatformer = { navController.navigate(PlatformerRoute()) },
-                    onOpenHouse = { navController.navigate(HouseRoute) },
+                    onOpenHouse = { navController.navigate(HouseRoute(allFurniture = true)) },
                 )
             }
         }

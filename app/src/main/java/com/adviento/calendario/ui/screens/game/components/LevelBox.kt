@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -59,7 +60,13 @@ fun LevelBox(level: LevelEntry, onPlay: () -> Unit, modifier: Modifier = Modifie
     val glow = if (level.fresh) freshPulse() else 0f
     val description = when {
         !level.unlocked -> stringResource(R.string.game_level_locked_description, level.day)
-        level.won -> stringResource(R.string.game_level_won_description, level.day, level.coins, PlatformerLevels.COINS_PER_LEVEL)
+        level.won -> pluralStringResource(
+            R.plurals.game_level_won_description,
+            PlatformerLevels.COINS_PER_LEVEL,
+            level.day,
+            level.coins,
+            PlatformerLevels.COINS_PER_LEVEL,
+        )
         else -> stringResource(R.string.game_level_open_description, level.day)
     }
     Box(

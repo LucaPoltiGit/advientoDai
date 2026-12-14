@@ -25,3 +25,9 @@ Lista que va armando Claude mientras trabaja solo (sesión del 13/12/2026). Cada
 - [ ] Un nivel se habilita a las 00:00 de su día aunque no se haya abierto la puerta. ¿Preferís que pida abrir la puerta primero?
 - [ ] Las monedas cuentan solo al llegar a la meta (si sale a la mitad, se pierden las de esa partida).
 - [ ] Antes de armar el APK final: `FORCE_UNLOCK_GAME` en `false` (ya está así).
+
+## 6. Máquina de monedas
+- [ ] Cada moneda da sí o sí un mueble (no hay casilleros vacíos ni "perdiste"). ¿Te gusta así o querés que algún casillero sea "otra vez"?
+- [ ] Los casilleros muestran 5 muebles al azar de los que faltan; apuntar con el lanzador sirve para elegir cuál. ¿Bien o preferís que sea pura suerte?
+- [ ] El arbolito (mueble 27) todavía no está como mueble en la casa.
+- [ ] Faltan los archivos de sonido de la máquina (nombres en `docs/juego-16/sonidos.md`).

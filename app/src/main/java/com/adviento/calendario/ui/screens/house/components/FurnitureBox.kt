@@ -26,6 +26,7 @@ import com.adviento.calendario.R
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
+import com.adviento.calendario.ui.components.game16.label
 
 /** Los muebles que no están puestos: tocar uno lo pone en el ambiente que se ve. */
 @Composable

@@ -40,6 +40,7 @@ import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
 import com.adviento.calendario.ui.theme.HouseColors
 import kotlin.math.roundToInt
+import com.adviento.calendario.ui.components.game16.HouseArt
 
 /** Un mueble que se está arrastrando: dónde quedaría y si entra ahí. */
 private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: Int, val point: Offset, val x: Int, val y: Int, val fits: Boolean)

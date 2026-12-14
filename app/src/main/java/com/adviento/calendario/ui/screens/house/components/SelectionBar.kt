@@ -19,6 +19,7 @@ import com.adviento.calendario.R
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
+import com.adviento.calendario.ui.components.game16.label
 
 /** Lo que se puede hacer con el mueble elegido. */
 @Composable

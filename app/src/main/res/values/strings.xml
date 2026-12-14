@@ -235,8 +235,21 @@
     <string name="game_level_opens">Se abre el %1$d/12</string>
     <string name="game_level_locked_description">Nivel del %1$d, todavía cerrado</string>
     <string name="game_level_open_description">Nivel del %1$d, para jugar</string>
-    <string name="game_level_won_description">Nivel del %1$d, ganado con %2$d de %3$d monedas</string>
+    <plurals name="game_level_won_description">
+        <item quantity="one">Nivel del %1$d, ganado con %2$d de %3$d monedas</item>
+        <item quantity="other">Nivel del %1$d, ganado con %2$d de %3$d monedas</item>
+    </plurals>
     <string name="game_house">Casa</string>
+    <string name="machine_back">Volver</string>
+    <string name="machine_drop">Tirar una moneda</string>
+    <string name="machine_hint">La moneda sale de donde esté el lanzador: tirala cuando pase por el casillero que querés.</string>
+    <string name="machine_no_coins">No te quedan monedas. Se ganan juntándolas en los niveles.</string>
+    <string name="machine_no_prizes">Ya ganaste todos los muebles que hay por ahora. Con cada nivel nuevo aparecen más.</string>
+    <string name="machine_won_title">¡Mueble nuevo!</string>
+    <string name="machine_again">Tirar otra</string>
+    <string name="machine_go_house">Ir a la casa</string>
+    <string name="machine_board_description">Tablero de la máquina con clavitos y cinco casilleros con muebles</string>
+    <string name="tester_game_coins">Regalar 3 monedas</string>
     <string name="game_machine">Máquina de monedas</string>
     <string name="game_machine_detail">Cambiá monedas por muebles</string>
     <plurals name="game_coins_available">

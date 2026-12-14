@@ -18,7 +18,9 @@ import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.model.house.RoomId
 import java.io.IOException
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,12 +35,12 @@ private const val DEFAULT_COLUMN = 4
 private const val MAX_FRAME_SECONDS = 0.1f
 
 /**
- * Decorar la casa. Por ahora (versión de prueba) están todos los muebles; cuando se ganen con las
- * monedas, [owned] va a salir de lo juntado en el juego.
+ * Decorar la casa con los muebles de [owned]: los ganados en la máquina de monedas (o todos, desde el
+ * Tester).
  */
 class HouseViewModel(
     private val repository: HouseRepository,
-    private val owned: List<FurnitureKind> = FurnitureKind.entries,
+    private val owned: Flow<Collection<FurnitureKind>> = flowOf(FurnitureKind.entries),
     private val sounds: GameSounds = GameSounds.Silent,
 ) : ViewModel() {
 
@@ -68,7 +70,7 @@ class HouseViewModel(
         }
     }
 
-    val uiState: StateFlow<HouseUiState> = combine(repository.state, local) { house, l ->
+    val uiState: StateFlow<HouseUiState> = combine(repository.state, local, owned) { house, l, owned ->
         HouseUiState(
             loading = false,
             house = house,

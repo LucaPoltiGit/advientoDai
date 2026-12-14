@@ -2,6 +2,16 @@
 
 Lo que se hizo en cada sesión, de la más nueva a la más vieja. El detalle técnico y las reglas vigentes están en `estado-y-decisiones.md`.
 
+## 13/12/2026 — Lista de pendientes del juego y la casa (trabajo autónomo)
+
+Lo que hay que decidir quedó en `docs/revisar.md`. Los puntos 8, 10 y 11 no se tocaron (dependen de ella).
+- **1. Decoración del cuarto:** manija de la heladera y patas de la pileta arregladas en el recorte.
+- **9. Ambientes más anchos:** se recorren de costado arrastrando el piso; el panel se puede ocultar.
+- **2 y 3. Habitantes:** Dai, Pistacho y Almendra caminan, van adonde se toca, usan los muebles y muestran un globito.
+- **4. Sonidos:** lista de nombres de archivo en `docs/juego-16/sonidos.md`; la app usa sonidos generados mientras falten.
+- **5. Menú del juego:** 9 niveles que se habilitan con su puerta, monedas guardadas al ganar (`docs/juego-16/menu.md`).
+- **6. Máquina de monedas:** pachinko que cambia monedas por muebles; la casa muestra solo los ganados (`docs/juego-16/maquina.md`).
+
 ## 12/12/2026 — Casa para decorar (versión de prueba)
 
 Primero se hizo el commit del juego (`2e36a6c`). La casa queda sin commit, para revisarla antes.

@@ -18,9 +18,11 @@ data class GameProgress(
     val furniture: List<FurnitureKind> = emptyList(),
     /** Niveles que ya se vieron habilitados en el menú (para festejar los nuevos). */
     val seenLevels: Set<Int> = emptySet(),
+    /** Monedas regaladas desde el Tester para probar la máquina. */
+    val bonusCoins: Int = 0,
 ) {
     val coinsEarned: Int get() = levels.values.sumOf { it.coins.size }
-    val coinsAvailable: Int get() = (coinsEarned - coinsSpent).coerceAtLeast(0)
+    val coinsAvailable: Int get() = (coinsEarned + bonusCoins - coinsSpent).coerceAtLeast(0)
 
     fun level(day: Int): LevelRecord = levels[day] ?: LevelRecord()
 }

@@ -1,5 +1,8 @@
 package com.adviento.calendario.ui.screens.house
 
+import com.adviento.calendario.model.house.FurnitureKind
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -13,9 +16,17 @@ import com.adviento.calendario.ui.components.game16.GameMusicEffect
 
 /** La casa del juego del 16: horizontal y sin barras, como el juego. */
 @Composable
-fun HouseNavigation(container: AppContainer, onBack: () -> Unit) {
+fun HouseNavigation(container: AppContainer, allFurniture: Boolean, onBack: () -> Unit) {
     val viewModel: HouseViewModel = viewModel(
-        factory = viewModelFactory { initializer { HouseViewModel(container.houseRepository, sounds = container.gameSounds) } },
+        factory = viewModelFactory {
+            initializer {
+                HouseViewModel(
+                    repository = container.houseRepository,
+                    owned = if (allFurniture) flowOf(FurnitureKind.entries) else container.gameProgress.progress.map { it.furniture },
+                    sounds = container.gameSounds,
+                )
+            }
+        },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val residents by viewModel.residents.collectAsStateWithLifecycle()

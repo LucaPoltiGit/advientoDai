@@ -37,6 +37,10 @@ data object GameMenuRoute
 @Serializable
 data class PlatformerRoute(val day: Int? = null)
 
-/** Casa del juego del 16. */
+/** Casa del juego del 16; [allFurniture] (Tester) muestra todos los muebles y no solo los ganados. */
 @Serializable
-data object HouseRoute
+data class HouseRoute(val allFurniture: Boolean = false)
+
+/** Máquina de monedas del juego del 16. */
+@Serializable
+data object MachineRoute

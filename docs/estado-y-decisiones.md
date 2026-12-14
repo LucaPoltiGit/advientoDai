@@ -6,7 +6,7 @@
 **Versión 1.2.0 (4/12/2026, `versionCode` 4):** easter eggs nuevos (Un mono, Onini), Oscar dibujado en vectores, tutorial del piano y arreglos de recortes y sonido. Misma firma y mismo `applicationId` que la 1.1.0, sin cambios en lo guardado: probado en el emulador instalando la 1.2.0 encima de la 1.1.0 sin perder una puerta abierta.
 **Versión 1.3.0 (8/12/2026, `versionCode` 5):** arreglo de los botones del arbolito en vertical, barra inferior en una línea, "Recargar video" y sección Juegos en Encontrados (ver "Actualización 1.3.0").
 **Juego del 16 (8-12/12/2026, en curso):** versión de prueba jugable desde el Tester con los 9 niveles, las monedas y las imágenes de los 3 escenarios y los objetos, sin commit todavía (ver "Juego del 16").
-- Menú del juego (13/12): `docs/juego-16/menu.md`. Sonidos: `docs/juego-16/sonidos.md`. Lo que falta decidir: `docs/revisar.md`.
+- Menú del juego (13/12): `docs/juego-16/menu.md`. Máquina de monedas: `docs/juego-16/maquina.md`. Sonidos: `docs/juego-16/sonidos.md`. Lo que falta decidir: `docs/revisar.md`.
 - Índice de `docs/`: `docs/LEEME.md`. Qué se hizo en cada sesión: `docs/historial.md`.
 - Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
@@ -54,7 +54,7 @@
 - Cámara (`FollowCamera` en `components/GameCanvas.kt`): se adelanta hacia donde mira el personaje y, al darse vuelta, el adelanto cambia de a poco (~0,6 s; directo con animaciones reducidas). En vertical queda abajo y solo sube si el personaje se acerca al borde de arriba.
 - **Casa para decorar (12/12, versión de prueba, sin commit):** Tester → "Decorar la casa". Dormitorio, living y cocina, estudio, baño y patio, cada uno con su cuadrícula; los muebles se ponen desde la caja, se arrastran, se giran de a 90° y se guardan; el piso se elige por ambiente y se reemplaza solo por una textura cuando esté (`house/floors/<nombre>.webp`). Por ahora con todos los muebles. Detalle en `docs/juego-16/casa.md`. La pantalla horizontal pasó a `ui/components/LandscapeFullScreen.kt` (la usan el juego y la casa).
 - **Casa, a arreglar primero:** las patas de la pileta y la manija de la heladera (quedó transparente). Ver "Pendiente" en `docs/juego-16/casa.md`.
-- Pendiente: probar y ajustar los niveles jugando, la moneda y la máquina, guardar qué monedas se juntaron, que la casa muestre solo los muebles ganados, el arbolito como mueble, sonidos, progreso y desbloqueo por fecha, pasar las imágenes a `src/main/assets` y confirmar la vista y los ambientes de la casa (lista completa en `docs/historial.md`).
+- Pendiente: probar y ajustar los niveles jugando, el arbolito como mueble, los archivos de sonido, pasar las imágenes a `src/main/assets` y confirmar la vista y los ambientes de la casa (lista completa en `docs/historial.md`).
 
 ## Actualización v2 — Vales especiales (3/12/2026)
 - **Día 8:** la caja no gira la ruleta. Dice "¡Es momento de armar el arbolito!", guarda un vale de cada uno de los 7 tipos y a los 3,5 s (o con "Ir al arbolito") lleva a la pestaña del arbolito; al volver al día se ven los 7 vales.

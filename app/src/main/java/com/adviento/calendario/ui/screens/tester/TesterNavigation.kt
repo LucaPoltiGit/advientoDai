@@ -1,5 +1,8 @@
 package com.adviento.calendario.ui.screens.tester
 
+import android.util.Log
+import com.adviento.calendario.domain.game16.GameRules
+import java.io.IOException
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -9,6 +12,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 import kotlinx.coroutines.launch
+
+/** Monedas que regala el botón del Tester para probar la máquina. */
+private const val TESTER_GIFT_COINS = 3
 
 @Composable
 fun TesterNavigation(
@@ -46,6 +52,15 @@ fun TesterNavigation(
             onOpenGame = onOpenGame,
             onOpenPlatformer = onOpenPlatformer,
             onOpenHouse = onOpenHouse,
+            onGiftCoins = {
+                scope.launch {
+                    try {
+                        container.gameProgress.update { GameRules.giftCoins(it, TESTER_GIFT_COINS) }
+                    } catch (e: IOException) {
+                        Log.w("TesterNavigation", "No se pudieron regalar monedas", e)
+                    }
+                }
+            },
         ),
     )
 }
