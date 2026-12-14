@@ -15,6 +15,14 @@ Versión de prueba del 12/12/2026. Se abre desde el Tester → "Decorar la casa"
 - **Piso:** pestaña "Piso" del panel, uno por ambiente. Siete pisos: madera clara, madera oscura, cerámica blanca, ajedrez, alfombra rosa, piedra y pasto.
 - Todo se guarda solo, en `tester_house.json` (aparte del progreso). Por ahora están **todos los muebles**; cuando se ganen con las monedas, la caja va a mostrar solo los ganados (`HouseViewModel.owned`).
 
+## Habitantes (13/12)
+- **Dai, Pistacho y Almendra** caminan por el ambiente que se ve (mismas imágenes del juego: `idle`, `walk` y `wait`). Al cambiar de ambiente aparecen cerca del medio de lo que se ve.
+- **Tocar a uno lo elige** (aro claro en los pies y cartel arriba con "Listo"). Con uno elegido: tocar el piso lo hace caminar hasta ahí; tocar un mueble lo hace ir caminando y usarlo. Tocarlo otra vez o "Listo" lo suelta. Sin nadie elegido, tocar un mueble lo elige para decorar, como antes; arrastrar sigue moviendo muebles.
+- **Caminos:** de celda en celda (también en diagonal, sin cortar esquinas), esquivando los muebles del piso (`domain/house/HouseWalking.kt`). Para usar un mueble se para del lado de su frente (según hacia dónde mira); si no hay lugar, a un costado y si no, atrás. La tele se mira desde dos filas más adelante. Si no hay forma de llegar, globito "No llego 😕".
+- **Usar:** globito arriba de la cabeza con lo que hace (4 s), distinto para Dai y para los gatos (`house_use_<mueble>_person` / `_cat` en `strings.xml`, elegidos en `ResidentTexts.kt`). Mientras usa, los gatos hacen su animación de "esperar" (juegan); Dai, la de coser sentada en el escritorio y en la mesa de encuadernar, y quieta en lo demás.
+- **Solos:** el que no está elegido pasea cada tanto; los gatos a veces van solos a usar sus cosas (camita, platos, torre, sillones, cama, reposera: `HouseResidents.CatFavorites`). Si se pone un mueble encima de alguno, sale a la celda libre más cercana.
+- Tamaño: Dai al 95 % y los gatos al 75 % de su tamaño en el juego (un bloque = una celda). Lógica en `domain/house/HouseResidents.kt` (con tests); dibujo en `components/ResidentDrawing.kt`.
+
 ## Muebles
 
 | Día | Mueble | Celdas (ancho × fondo) | Notas |

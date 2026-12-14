@@ -2,13 +2,21 @@ package com.adviento.calendario.ui.screens.house
 
 import androidx.annotation.StringRes
 import com.adviento.calendario.domain.house.HouseRules
+import com.adviento.calendario.domain.house.ResidentSnapshot
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
+import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.model.house.RoomId
 
 enum class HousePanel { Furniture, Floor }
+
+/** Los habitantes del ambiente que se ve y cuál está elegido. */
+data class ResidentsUiState(
+    val residents: List<ResidentSnapshot> = emptyList(),
+    val selected: Resident? = null,
+)
 
 data class HouseUiState(
     val loading: Boolean = true,

@@ -21,6 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Size
@@ -39,7 +41,14 @@ import com.adviento.calendario.model.house.RoomId
 import com.adviento.calendario.ui.screens.house.components.FloorPicker
 import com.adviento.calendario.ui.screens.house.components.FurnitureBox
 import com.adviento.calendario.ui.screens.house.components.FurnitureView
+import com.adviento.calendario.domain.house.Cell
+import com.adviento.calendario.model.house.Resident
+import com.adviento.calendario.ui.components.game16.rememberCharacterArt
+import com.adviento.calendario.ui.screens.house.components.ResidentBar
 import com.adviento.calendario.ui.screens.house.components.RoomCanvas
+import com.adviento.calendario.ui.screens.house.components.RoomResidents
+import com.adviento.calendario.ui.screens.house.components.character
+import com.adviento.calendario.ui.screens.house.components.residentPoses
 import com.adviento.calendario.ui.screens.house.components.RoomGeometry
 import com.adviento.calendario.ui.screens.house.components.RoomTabs
 import com.adviento.calendario.ui.screens.house.components.SelectionBar
@@ -54,7 +63,8 @@ private const val NOTICE_MILLIS = 2_800L
 
 data class HouseActions(
     val onBack: () -> Unit = {},
-    val onRoomSelected: (RoomId) -> Unit = {},
+    /** El ambiente y la columna que se ve en su medio (ahí aparecen los habitantes). */
+    val onRoomSelected: (RoomId, Int?) -> Unit = { _, _ -> },
     val onPanelSelected: (HousePanel) -> Unit = {},
     /** El mueble y la columna que se ve en el medio (se pone lo más cerca posible de ella). */
     val onAddFurniture: (FurnitureKind, Int?) -> Unit = { _, _ -> },
@@ -64,11 +74,21 @@ data class HouseActions(
     val onStore: () -> Unit = {},
     val onFloorSelected: (FloorStyle) -> Unit = {},
     val onNoticeShown: () -> Unit = {},
+    val onFrame: (Float) -> Unit = {},
+    val onResidentTap: (Resident) -> Unit = {},
+    val onResidentDone: () -> Unit = {},
+    val onResidentWalk: (Cell) -> Unit = {},
+    val onResidentUse: (Long) -> Unit = {},
 )
 
 /** Decorar la casa: el ambiente a la izquierda y la caja de muebles o los pisos a la derecha. */
 @Composable
-fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier = Modifier) {
+fun HouseScreen(
+    uiState: HouseUiState,
+    actions: HouseActions,
+    modifier: Modifier = Modifier,
+    residents: ResidentsUiState = ResidentsUiState(),
+) {
     val placements = uiState.placements
     // Solo se cargan las vistas que se ven: las de los muebles puestos y el frente de los de la caja.
     val views = remember(placements, uiState.box) {
@@ -79,8 +99,18 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
     val scrolls = remember { mutableStateMapOf<RoomId, Float>() }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     var panelOpen by rememberSaveable { mutableStateOf(true) }
-    val centerColumn = {
-        if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, uiState.room, scrolls[uiState.room] ?: 0f).centerColumn()
+    fun centerColumn(room: RoomId = uiState.room) =
+        if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, room, scrolls[room] ?: 0f).centerColumn()
+    val characterArt = rememberCharacterArt(Resident.entries.map { it.character }, residentPoses)
+    val onFrame by rememberUpdatedState(actions.onFrame)
+    LaunchedEffect(Unit) {
+        var last = withFrameNanos { it }
+        while (true) {
+            withFrameNanos { now ->
+                onFrame((now - last) / 1_000_000_000f)
+                last = now
+            }
+        }
     }
 
     Row(modifier.fillMaxSize().background(HouseColors.backdrop)) {
@@ -91,7 +121,7 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
                 horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             ) {
                 TextButton(onClick = actions.onBack) { Text(stringResource(R.string.house_back)) }
-                RoomTabs(uiState.room, actions.onRoomSelected, Modifier.weight(1f))
+                RoomTabs(uiState.room, { actions.onRoomSelected(it, centerColumn(it)) }, Modifier.weight(1f))
                 if (!panelOpen) {
                     TextButton(onClick = { panelOpen = true }) { Text(stringResource(R.string.house_panel_show)) }
                 }
@@ -110,10 +140,25 @@ fun HouseScreen(uiState: HouseUiState, actions: HouseActions, modifier: Modifier
                         onMove = actions.onMove,
                         onScroll = { scrolls[uiState.room] = it },
                         contentDescription = stringResource(uiState.room.label),
+                        residents = RoomResidents(
+                            residents = residents.residents,
+                            selected = residents.selected,
+                            art = characterArt,
+                            onTap = actions.onResidentTap,
+                            onWalk = actions.onResidentWalk,
+                            onUse = actions.onResidentUse,
+                        ),
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(vertical = Spacing.sm)
                             .onSizeChanged { canvasSize = it.toSize() },
+                    )
+                }
+                residents.selected?.let { resident ->
+                    ResidentBar(
+                        resident = resident,
+                        onDone = actions.onResidentDone,
+                        modifier = Modifier.align(Alignment.TopCenter).padding(Spacing.sm),
                     )
                 }
                 uiState.selected?.let { item ->

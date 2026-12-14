@@ -17,6 +17,7 @@ import com.adviento.calendario.domain.platformer.SwitchColor
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import com.adviento.calendario.ui.components.game16.StripArt
 
 // Objetos del juego con sus imágenes (tiras de game16/objects). Si falta una, se usa el dibujo vectorial.
 // Todo en px: [u] es un bloque.

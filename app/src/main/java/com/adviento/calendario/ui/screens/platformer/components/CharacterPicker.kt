@@ -39,6 +39,8 @@ import com.adviento.calendario.domain.platformer.levels.PlatformerLevels
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.theme.PlatformerColors
 import com.adviento.calendario.ui.theme.Spacing
+import com.adviento.calendario.ui.components.game16.CharacterArt
+import com.adviento.calendario.ui.components.game16.drawCharacter
 
 /**
  * "¿Con quién jugás?": arriba, el nivel (en la de prueba se puede elegir cualquiera); abajo, los 4

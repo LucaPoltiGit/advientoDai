@@ -16,9 +16,11 @@ fun HouseNavigation(container: AppContainer, onBack: () -> Unit) {
         factory = viewModelFactory { initializer { HouseViewModel(container.houseRepository) } },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val residents by viewModel.residents.collectAsStateWithLifecycle()
     LandscapeFullScreen()
     HouseScreen(
         uiState = uiState,
+        residents = residents,
         actions = HouseActions(
             onBack = onBack,
             onRoomSelected = viewModel::onRoomSelected,
@@ -30,6 +32,11 @@ fun HouseNavigation(container: AppContainer, onBack: () -> Unit) {
             onStore = viewModel::onStore,
             onFloorSelected = viewModel::onFloorSelected,
             onNoticeShown = viewModel::onNoticeShown,
+            onFrame = viewModel::onFrame,
+            onResidentTap = viewModel::onResidentTap,
+            onResidentDone = viewModel::onResidentDone,
+            onResidentWalk = viewModel::onResidentWalk,
+            onResidentUse = viewModel::onResidentUse,
         ),
     )
 }

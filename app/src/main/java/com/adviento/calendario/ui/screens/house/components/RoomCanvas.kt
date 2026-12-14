@@ -9,7 +9,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import com.adviento.calendario.domain.house.Cell
+import com.adviento.calendario.domain.house.HouseResidents
+import com.adviento.calendario.domain.house.ResidentBubble
+import com.adviento.calendario.domain.house.ResidentSnapshot
+import com.adviento.calendario.domain.platformer.PlatformerCharacter
+import com.adviento.calendario.model.house.Resident
+import com.adviento.calendario.ui.components.game16.CharacterArt
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -53,8 +64,14 @@ fun RoomCanvas(
     onScroll: (Float) -> Unit,
     contentDescription: String,
     modifier: Modifier = Modifier,
+    residents: RoomResidents = RoomResidents(),
 ) {
     var drag by remember { mutableStateOf<Drag?>(null) }
+    val currentResidents by rememberUpdatedState(residents)
+    val measurer = rememberTextMeasurer()
+    val bubbleStyle = MaterialTheme.typography.bodyMedium.copy(color = HouseColors.bubbleText)
+    // El texto de cada globito que se ve, ya resuelto.
+    val bubbleTexts = residents.residents.mapNotNull { r -> r.bubble?.let { r.resident to stringResource(it.text(r.resident)) } }.toMap()
     var panning by remember { mutableStateOf(false) }
     val items by rememberUpdatedState(placements)
     val currentFits by rememberUpdatedState(fits)
@@ -67,7 +84,21 @@ fun RoomCanvas(
             .pointerInput(room) {
                 detectTapGestures { point ->
                     val geometry = RoomGeometry(size.toSize(), room, currentScroll)
-                    onSelect(hit(geometry, items, art, point)?.id)
+                    val layer = currentResidents
+                    val resident = layer.residents.sortedByDescending { it.y }.firstOrNull { geometry.residentBounds(it).contains(point) }
+                    when {
+                        resident != null -> layer.onTap(resident.resident)
+                        layer.selected != null -> {
+                            val item = hit(geometry, items, art, point)
+                            if (item != null) {
+                                layer.onUse(item.id)
+                            } else {
+                                val (x, y) = geometry.cellAt(point)
+                                layer.onWalk(Cell(x, y))
+                            }
+                        }
+                        else -> onSelect(hit(geometry, items, art, point)?.id)
+                    }
                 }
             }
             .pointerInput(room) {
@@ -138,13 +169,25 @@ fun RoomCanvas(
             val spot = geometry.footprintRect(moving.item, moving.x, moving.y)
             drawRect(if (moving.fits) HouseColors.fits else HouseColors.blocked, spot.topLeft, spot.size)
         }
+        for (r in residents.residents) drawResidentShadow(geometry, r)
+        // Muebles y habitantes de atrás hacia adelante: un habitante va delante de lo que termina en su fila.
+        val people = residents.residents.sortedBy { it.y }
+        var next = 0
+        fun drawPeopleUpTo(depth: Float) {
+            while (next < people.size && people[next].y + 0.5f <= depth) {
+                val r = people[next++]
+                drawResident(geometry, r, residents.art[r.resident.character], r.resident == residents.selected)
+            }
+        }
         for (item in shown) {
+            if (!item.kind.onWall) drawPeopleUpTo(item.y + HouseRules.footprint(item).depth - 0.01f)
             if (item.id == selectedId && moving == null) {
                 val spot = geometry.footprintRect(item)
                 drawRect(HouseColors.fits, spot.topLeft, spot.size)
             }
             drawFurniture(geometry, item, art)
         }
+        drawPeopleUpTo(Float.MAX_VALUE)
         val selected = shown.find { it.id == selectedId }
         if (selected != null) {
             drawRoundRect(
@@ -155,9 +198,26 @@ fun RoomCanvas(
                 style = Stroke(geometry.cell * 0.04f),
             )
         }
+        for (r in residents.residents) {
+            val text = bubbleTexts[r.resident] ?: continue
+            val layout = measurer.measure(text, bubbleStyle, constraints = Constraints(maxWidth = (geometry.cell * 4).toInt().coerceAtLeast(1)))
+            val limit = if (r.bubble is ResidentBubble.CantReach) HouseResidents.CANT_REACH_SECONDS else HouseResidents.USE_SECONDS
+            drawBubble(geometry, r, layout, limit)
+        }
         drawScrollBar(geometry)
     }
 }
+
+/** Los habitantes que se ven en el ambiente y qué hacer cuando se los toca. */
+class RoomResidents(
+    val residents: List<ResidentSnapshot> = emptyList(),
+    /** El elegido: con él, tocar el piso lo hace caminar y tocar un mueble, usarlo. */
+    val selected: Resident? = null,
+    val art: Map<PlatformerCharacter, CharacterArt> = emptyMap(),
+    val onTap: (Resident) -> Unit = {},
+    val onWalk: (Cell) -> Unit = {},
+    val onUse: (Long) -> Unit = {},
+)
 
 /** Barrita abajo que muestra qué parte del ambiente se ve, si no entra entero. */
 private fun DrawScope.drawScrollBar(geometry: RoomGeometry) {

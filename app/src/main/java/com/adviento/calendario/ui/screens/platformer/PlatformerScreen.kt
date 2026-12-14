@@ -40,14 +40,14 @@ import com.adviento.calendario.ui.screens.platformer.components.CharacterPicker
 import com.adviento.calendario.ui.screens.platformer.components.GameCanvas
 import com.adviento.calendario.ui.screens.platformer.components.GameControls
 import com.adviento.calendario.ui.screens.platformer.components.drawCoinIcon
-import com.adviento.calendario.ui.screens.platformer.components.StripArt
 import com.adviento.calendario.ui.screens.platformer.components.drawHeartArt
 import com.adviento.calendario.ui.screens.platformer.components.keyboardControls
-import com.adviento.calendario.ui.screens.platformer.components.rememberObjectArt
-import com.adviento.calendario.ui.screens.platformer.components.rememberCharacterArt
-import com.adviento.calendario.ui.screens.platformer.components.rememberSceneArt
 import com.adviento.calendario.ui.theme.PlatformerColors
 import com.adviento.calendario.ui.theme.Spacing
+import com.adviento.calendario.ui.components.game16.StripArt
+import com.adviento.calendario.ui.components.game16.rememberSceneArt
+import com.adviento.calendario.ui.components.game16.rememberObjectArt
+import com.adviento.calendario.ui.components.game16.rememberCharacterArt
 
 data class PlatformerActions(
     val onPick: (PlatformerCharacter) -> Unit = {},

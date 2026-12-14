@@ -13,6 +13,10 @@ import com.adviento.calendario.domain.platformer.PlatformerSnapshot
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.theme.PlatformerColors
 import kotlin.math.exp
+import com.adviento.calendario.ui.components.game16.CharacterArt
+import com.adviento.calendario.ui.components.game16.SceneArt
+import com.adviento.calendario.ui.components.game16.StripArt
+import com.adviento.calendario.ui.components.game16.drawCharacter
 
 /** Cuántos bloques de alto se ven en pantalla. */
 private const val VIEW_ROWS = 8.5f

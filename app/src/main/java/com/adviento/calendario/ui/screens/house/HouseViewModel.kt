@@ -4,20 +4,29 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.R
+import com.adviento.calendario.domain.house.Cell
+import com.adviento.calendario.domain.house.HouseResidents
 import com.adviento.calendario.domain.house.HouseRules
 import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.HouseState
+import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.model.house.RoomId
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+
+private const val DEFAULT_COLUMN = 4
+
+/** Un cuadro muy largo (la app estuvo en pausa) no hace que salten de golpe. */
+private const val MAX_FRAME_SECONDS = 0.1f
 
 /**
  * Decorar la casa. Por ahora (versión de prueba) están todos los muebles; cuando se ganen con las
@@ -37,6 +46,23 @@ class HouseViewModel(
 
     private val local = MutableStateFlow(Local())
 
+    private val sim = HouseResidents()
+    private var house: HouseState? = null
+    private val _residents = MutableStateFlow(ResidentsUiState())
+
+    /** Dai, Pistacho y Almendra: cambia en cada cuadro, por eso va aparte del resto. */
+    val residents: StateFlow<ResidentsUiState> = _residents.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            repository.state.collect { state ->
+                if (house == null) sim.enter(state, local.value.room, DEFAULT_COLUMN) else sim.sync(state)
+                house = state
+                publishResidents()
+            }
+        }
+    }
+
     val uiState: StateFlow<HouseUiState> = combine(repository.state, local) { house, l ->
         HouseUiState(
             loading = false,
@@ -49,11 +75,54 @@ class HouseViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HouseUiState())
 
-    fun onRoomSelected(room: RoomId) = local.update { it.copy(room = room, selectedId = null) }
+    /** [nearColumn]: la columna que se ve en el medio del ambiente nuevo (ahí aparecen los habitantes). */
+    fun onRoomSelected(room: RoomId, nearColumn: Int?) {
+        local.update { it.copy(room = room, selectedId = null) }
+        house?.let { sim.enter(it, room, nearColumn ?: DEFAULT_COLUMN) }
+        publishResidents()
+    }
+
+    /** Avanza a los habitantes; la pantalla lo llama en cada cuadro. */
+    fun onFrame(seconds: Float) {
+        sim.update(seconds.coerceAtMost(MAX_FRAME_SECONDS))
+        publishResidents()
+    }
+
+    /** Tocar a un habitante lo elige; tocarlo otra vez lo suelta. */
+    fun onResidentTap(resident: Resident) {
+        val selected = if (_residents.value.selected == resident) null else resident
+        sim.held = selected
+        _residents.update { it.copy(selected = selected) }
+        if (selected != null) local.update { it.copy(selectedId = null) }
+    }
+
+    fun onResidentDone() {
+        _residents.value.selected?.let(::onResidentTap)
+    }
+
+    fun onResidentWalk(cell: Cell) {
+        val resident = _residents.value.selected ?: return
+        sim.walkTo(resident, cell)
+        publishResidents()
+    }
+
+    fun onResidentUse(itemId: Long) {
+        val resident = _residents.value.selected ?: return
+        sim.use(resident, itemId)
+        publishResidents()
+    }
+
+    private fun publishResidents() = _residents.update { it.copy(residents = sim.snapshot()) }
 
     fun onPanelSelected(panel: HousePanel) = local.update { it.copy(panel = panel) }
 
-    fun onSelect(id: Long?) = local.update { it.copy(selectedId = id) }
+    fun onSelect(id: Long?) {
+        local.update { it.copy(selectedId = id) }
+        if (id != null && _residents.value.selected != null) {
+            sim.held = null
+            _residents.update { it.copy(selected = null) }
+        }
+    }
 
     fun onNoticeShown() = local.update { it.copy(notice = null) }
 

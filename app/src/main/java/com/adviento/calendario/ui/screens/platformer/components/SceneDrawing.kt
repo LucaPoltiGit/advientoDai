@@ -16,6 +16,8 @@ import com.adviento.calendario.domain.platformer.PlatformerLevel
 import com.adviento.calendario.domain.platformer.TileType
 import kotlin.math.ceil
 import kotlin.math.floor
+import com.adviento.calendario.ui.components.game16.SceneArt
+import com.adviento.calendario.ui.components.game16.SceneGeometry
 
 /** Qué parte del nivel se ve: esquina de arriba a la izquierda en bloques y tamaño del bloque en px. */
 data class Camera(val x: Float, val y: Float, val unit: Float) {

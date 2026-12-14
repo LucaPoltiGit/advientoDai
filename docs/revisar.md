@@ -9,3 +9,9 @@ Lista que va armando Claude mientras trabaja solo (sesión del 13/12/2026). Cada
 
 ## 9. Ambientes más anchos
 - [ ] ¿El tamaño de los ambientes está bien? Ahora: dormitorio 11, living 14, estudio 11, baño 8 y patio 14 celdas de ancho (`RoomId` en `HouseState.kt`). Se pueden agrandar más sin perder lo guardado.
+
+## 2 y 3. Personajes en la casa y globitos
+- [ ] Están Dai, Pistacho y Almendra (como pediste). ¿Sumo a Luca? Las imágenes ya están (las del juego).
+- [ ] Los textos de los globitos los inventé yo (uno para Dai y otro para los gatos por cada mueble): están en `strings.xml` como `house_use_<mueble>_person` y `_cat`. Cambialos a gusto.
+- [ ] No hay dibujos de "sentada", "acostada" ni "durmiendo": mientras usan algo, Dai queda parada al lado (o cosiendo, en el escritorio y la mesa de encuadernar) y los gatos juegan. Si querés que se acuesten en la cama o se sienten en el sillón, hacen falta hojas nuevas (por ejemplo: Dai sentada de frente, Dai acostada, gato hecho bollito).
+- [ ] Tamaños: Dai al 95 % y los gatos al 75 % de su tamaño en el juego.

@@ -1,4 +1,4 @@
-package com.adviento.calendario.ui.screens.platformer.components
+package com.adviento.calendario.ui.components.game16
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
