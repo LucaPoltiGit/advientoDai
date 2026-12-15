@@ -25,6 +25,7 @@ fun SettingsNavigation(container: AppContainer, onBack: () -> Unit) {
         permissionGranted = permission.granted,
         actions = SettingsActions(
             onBack = onBack,
+            onThemeSelected = viewModel::onThemeSelected,
             onNotificationsEnabledChanged = viewModel::onNotificationsEnabledChanged,
             onReminderTimeChanged = viewModel::onReminderTimeChanged,
             onRequestPermission = permission.request,

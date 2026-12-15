@@ -10,6 +10,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import com.adviento.calendario.model.house.RoomSize
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 class HouseRulesTest {
@@ -31,8 +33,8 @@ class HouseRulesTest {
         val state = house(item(1, FurnitureKind.Bed, 0, 0))
         assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Nightstand, 1, 1, Facing.Front))
         assertTrue(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Nightstand, 2, 0, Facing.Front))
-        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Bed, RoomId.Bedroom.columns - 1, 0, Facing.Front))
-        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Bed, 0, RoomId.Bedroom.rows - 1, Facing.Front))
+        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Bed, RoomId.Bedroom.defaultSize.columns - 1, 0, Facing.Front))
+        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Bed, 0, RoomId.Bedroom.defaultSize.rows - 1, Facing.Front))
         // El mismo mueble, al moverse, no choca consigo.
         assertTrue(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Bed, 1, 0, Facing.Front, ignoreId = 1))
     }
@@ -66,7 +68,7 @@ class HouseRulesTest {
         // La pileta (3 x 3) no entra en un baño con una cosa chica cada 3 columnas en la fila del medio.
         var state = HouseState()
         val small = listOf(FurnitureKind.Nightstand, FurnitureKind.Sink, FurnitureKind.Fridge, FurnitureKind.Stove, FurnitureKind.Washer)
-        for ((i, x) in (2 until RoomId.Bathroom.columns step 3).withIndex()) {
+        for ((i, x) in (2 until RoomId.Bathroom.defaultSize.columns step 3).withIndex()) {
             state = state.copy(placements = state.placements + item(i + 1L, small[i], x, 1, room = RoomId.Bathroom), nextId = i + 2L)
         }
         assertNull(HouseRules.placeAnywhere(state, RoomId.Bathroom, FurnitureKind.Pool))
@@ -93,10 +95,10 @@ class HouseRulesTest {
     @Test
     fun `girar contra la pared de la derecha lo corre para que entre`() {
         // Inodoro de frente en la última columna: de costado ocupa 2 de ancho y se corre una a la izquierda.
-        val state = house(item(1, FurnitureKind.Toilet, RoomId.Bedroom.columns - 1, 0))
+        val state = house(item(1, FurnitureKind.Toilet, RoomId.Bedroom.defaultSize.columns - 1, 0))
         val turned = checkNotNull(HouseRules.rotate(state, 1)).placements.single()
         assertEquals(Facing.Left, turned.facing)
-        assertEquals(RoomId.Bedroom.columns - 2, turned.x)
+        assertEquals(RoomId.Bedroom.defaultSize.columns - 2, turned.x)
     }
 
     @Test
@@ -134,5 +136,23 @@ class HouseRulesTest {
         for (kind in FurnitureKind.entries) {
             assertTrue(kind.name, RoomId.entries.any { HouseRules.placeAnywhere(HouseState(), it, kind) != null })
         }
+    }
+
+    @Test
+    fun `un ambiente se agranda y se achica entre el minimo y el maximo`() {
+        val big = HouseRules.resize(HouseState(), RoomId.Bedroom, RoomSize(99, 99))!!
+        assertEquals(RoomSize(RoomSize.MAX_COLUMNS, RoomSize.MAX_ROWS), big.sizeOf(RoomId.Bedroom))
+        assertEquals(RoomId.Living.defaultSize, big.sizeOf(RoomId.Living))
+        val small = HouseRules.resize(big, RoomId.Bedroom, RoomSize(1, 1))!!
+        assertEquals(RoomSize(RoomSize.MIN_COLUMNS, RoomSize.MIN_ROWS), small.sizeOf(RoomId.Bedroom))
+        assertNull(HouseRules.resize(small, RoomId.Bedroom, RoomSize(1, 1)))
+    }
+
+    @Test
+    fun `no se achica si un mueble quedaria afuera`() {
+        val size = RoomId.Bedroom.defaultSize
+        val state = house(item(1, FurnitureKind.Nightstand, size.columns - 1, 0))
+        assertNull(HouseRules.resize(state, RoomId.Bedroom, size.copy(columns = size.columns - 1)))
+        assertNotNull(HouseRules.resize(state, RoomId.Bedroom, size.copy(rows = size.rows - 1)))
     }
 }

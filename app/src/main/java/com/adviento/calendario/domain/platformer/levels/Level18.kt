@@ -28,13 +28,11 @@ object Level18 {
     private val decorations = listOf(
         Decoration("snowman", x = 1.5f, y = 10f, height = 1.5f),
         Decoration("fence", x = 16.5f, y = 10f, height = 1.0f),
-        Decoration("lamp", x = 30.5f, y = 10f, height = 2.6f),
         Decoration("bush", x = 46.5f, y = 9f, height = 0.9f),
         Decoration("sign", x = 51.5f, y = 10f, height = 1.1f),
         Decoration("pine", x = 62.5f, y = 10f, height = 2.3f),
         Decoration("logs", x = 65.5f, y = 10f, height = 0.55f),
         Decoration("sled", x = 79.5f, y = 10f, height = 0.55f, front = true),
-        Decoration("lamp", x = 85.5f, y = 10f, height = 2.6f),
         Decoration("gift", x = 90.5f, y = 10f, height = 0.5f, front = true),
     )
 

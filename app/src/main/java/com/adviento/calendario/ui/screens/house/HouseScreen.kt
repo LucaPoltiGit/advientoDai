@@ -43,7 +43,12 @@ import com.adviento.calendario.ui.screens.house.components.FurnitureBox
 import com.adviento.calendario.domain.house.Cell
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.ui.components.game16.rememberCharacterArt
-import com.adviento.calendario.ui.screens.house.components.ResidentBar
+import com.adviento.calendario.ui.screens.house.components.FurnitureUsePopup
+import com.adviento.calendario.model.TreeState
+import com.adviento.calendario.model.house.RoomSize
+import com.adviento.calendario.ui.components.game16.FurnitureAnimations
+import com.adviento.calendario.ui.components.tree.rememberDecoratedTree
+import com.adviento.calendario.ui.screens.house.components.RoomSizePicker
 import com.adviento.calendario.ui.screens.house.components.RoomCanvas
 import com.adviento.calendario.ui.screens.house.components.RoomResidents
 import com.adviento.calendario.ui.screens.house.components.character
@@ -55,6 +60,7 @@ import com.adviento.calendario.ui.screens.house.components.label
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.HouseColors
 import com.adviento.calendario.ui.theme.Spacing
+import com.adviento.calendario.ui.theme.ThemeStyle
 import kotlinx.coroutines.delay
 import com.adviento.calendario.ui.components.game16.rememberHouseArt
 import com.adviento.calendario.ui.components.game16.FurnitureView
@@ -69,14 +75,15 @@ data class HouseActions(
     /** El mueble y la columna que se ve en el medio (se pone lo más cerca posible de ella). */
     val onAddFurniture: (FurnitureKind, Int?) -> Unit = { _, _ -> },
     val onSelect: (Long?) -> Unit = {},
+    val onUseClosed: () -> Unit = {},
     val onMove: (Long, Int, Int) -> Unit = { _, _, _ -> },
     val onRotate: () -> Unit = {},
     val onStore: () -> Unit = {},
     val onFloorSelected: (FloorStyle) -> Unit = {},
+    val onResize: (RoomSize) -> Unit = {},
     val onNoticeShown: () -> Unit = {},
     val onFrame: (Float) -> Unit = {},
     val onResidentTap: (Resident) -> Unit = {},
-    val onResidentDone: () -> Unit = {},
     val onResidentWalk: (Cell) -> Unit = {},
     val onResidentUse: (Long) -> Unit = {},
 )
@@ -88,19 +95,24 @@ fun HouseScreen(
     actions: HouseActions,
     modifier: Modifier = Modifier,
     residents: ResidentsUiState = ResidentsUiState(),
+    animations: FurnitureAnimations = FurnitureAnimations(),
+    /** El arbolito decorado, para mostrarlo como mueble. */
+    tree: TreeState? = null,
 ) {
     val placements = uiState.placements
     // Solo se cargan las vistas que se ven: las de los muebles puestos y el frente de los de la caja.
     val views = remember(placements, uiState.box) {
         (placements.map { FurnitureView(it.kind, it.facing) } + uiState.box.map { FurnitureView(it, Facing.Front) }).toSet()
     }
-    val art = rememberHouseArt(views)
+    // El arbolito se dibuja solo si se lo ve (puesto o en la caja).
+    val showsTree = views.any { it.kind == FurnitureKind.ChristmasTree }
+    val art = rememberHouseArt(views, rememberDecoratedTree(tree.takeIf { showsTree }))
     // Cuánto está corrido cada ambiente y el tamaño del lienzo: con eso se sabe qué columna se ve.
     val scrolls = remember { mutableStateMapOf<RoomId, Float>() }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     var panelOpen by rememberSaveable { mutableStateOf(true) }
     fun centerColumn(room: RoomId = uiState.room) =
-        if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, room, scrolls[room] ?: 0f).centerColumn()
+        if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, room, uiState.house.sizeOf(room), scrolls[room] ?: 0f).centerColumn()
     val characterArt = rememberCharacterArt(Resident.entries.map { it.character }, residentPoses)
     val onFrame by rememberUpdatedState(actions.onFrame)
     LaunchedEffect(Unit) {
@@ -115,21 +127,25 @@ fun HouseScreen(
 
     Row(modifier.fillMaxSize().background(HouseColors.backdrop)) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = Spacing.sm, vertical = Spacing.xs),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            ) {
-                TextButton(onClick = actions.onBack) { Text(stringResource(R.string.house_back)) }
-                RoomTabs(uiState.room, { actions.onRoomSelected(it, centerColumn(it)) }, Modifier.weight(1f))
-                if (!panelOpen) {
-                    TextButton(onClick = { panelOpen = true }) { Text(stringResource(R.string.house_panel_show)) }
+            // Va sobre la noche de la casa, que es oscura con cualquier tema.
+            AdvientoTheme(ThemeStyle.Dark) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+                ) {
+                    TextButton(onClick = actions.onBack) { Text(stringResource(R.string.house_back)) }
+                    RoomTabs(uiState.room, { actions.onRoomSelected(it, centerColumn(it)) }, Modifier.weight(1f))
+                    if (!panelOpen) {
+                        TextButton(onClick = { panelOpen = true }) { Text(stringResource(R.string.house_panel_show)) }
+                    }
                 }
             }
             Box(Modifier.weight(1f)) {
                 if (!uiState.loading) {
                     RoomCanvas(
                         room = uiState.room,
+                        roomSize = uiState.roomSize,
                         floor = uiState.floor,
                         placements = placements,
                         selectedId = uiState.selectedId,
@@ -152,13 +168,6 @@ fun HouseScreen(
                             .fillMaxSize()
                             .padding(vertical = Spacing.sm)
                             .onSizeChanged { canvasSize = it.toSize() },
-                    )
-                }
-                residents.selected?.let { resident ->
-                    ResidentBar(
-                        resident = resident,
-                        onDone = actions.onResidentDone,
-                        modifier = Modifier.align(Alignment.TopCenter).padding(Spacing.sm),
                     )
                 }
                 uiState.selected?.let { item ->
@@ -195,7 +204,7 @@ fun HouseScreen(
                 Column(Modifier.padding(Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                         PanelChip(HousePanel.Furniture, R.string.house_panel_furniture, uiState.panel, actions.onPanelSelected)
-                        PanelChip(HousePanel.Floor, R.string.house_panel_floor, uiState.panel, actions.onPanelSelected)
+                        PanelChip(HousePanel.Room, R.string.house_panel_room, uiState.panel, actions.onPanelSelected)
                         TextButton(onClick = { panelOpen = false }) { Text(stringResource(R.string.house_panel_hide)) }
                     }
                     when (uiState.panel) {
@@ -205,10 +214,25 @@ fun HouseScreen(
                             onAdd = { actions.onAddFurniture(it, centerColumn()) },
                             hasFurniture = uiState.hasFurniture,
                         )
-                        HousePanel.Floor -> FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
+                        HousePanel.Room -> {
+                            RoomSizePicker(uiState.roomSize, actions.onResize)
+                            FloorPicker(uiState.floor, art::floor, actions.onFloorSelected)
+                        }
                     }
                 }
             }
+        }
+    }
+    uiState.using?.let { use ->
+        animations.of(use.kind, use.resident)?.let { animation ->
+            FurnitureUsePopup(
+                kind = use.kind,
+                animation = animation,
+                room = uiState.room,
+                floor = uiState.floor,
+                floorTexture = art.floor(uiState.floor),
+                onClose = actions.onUseClosed,
+            )
         }
     }
 }

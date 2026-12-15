@@ -1,0 +1,694 @@
+{
+ "animations": {
+  "bed": {
+   "asset": "house/animations/bed.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "loop": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "fps": 4,
+   "loopFps": 1.5
+  },
+  "nightstand": {
+   "asset": "house/animations/nightstand.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": [
+    8,
+    9,
+    11,
+    12,
+    13,
+    10
+   ],
+   "fps": 5,
+   "loopFps": 2.5
+  },
+  "cat_bed_pistacho": {
+   "asset": "house/animations/cat_bed_pistacho.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 2
+  },
+  "cat_bed_almendra": {
+   "asset": "house/animations/cat_bed_almendra.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 2
+  },
+  "fridge": {
+   "asset": "house/animations/fridge.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "loop": [
+    7,
+    7,
+    8,
+    8
+   ],
+   "fps": 4,
+   "loopFps": 2
+  },
+  "stove": {
+   "asset": "house/animations/stove.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "loop": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fps": 4,
+   "loopFps": 5
+  },
+  "cat_bowls_pistacho": {
+   "asset": "house/animations/cat_bowls_pistacho.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2
+   ],
+   "loop": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 4
+  },
+  "cat_bowls_almendra": {
+   "asset": "house/animations/cat_bowls_almendra.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 4
+  },
+  "washer": {
+   "asset": "house/animations/washer.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fps": 4,
+   "loopFps": 6
+  },
+  "toilet": {
+   "asset": "house/animations/toilet.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "shower": {
+   "asset": "house/animations/shower.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "loop": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 5
+  },
+  "dining_table": {
+   "asset": "house/animations/dining_table.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "sofa": {
+   "asset": "house/animations/sofa.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "loop": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fps": 4,
+   "loopFps": 2
+  },
+  "armchair": {
+   "asset": "house/animations/armchair.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "loop": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 4
+  },
+  "tv": {
+   "asset": "house/animations/tv.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "bookcase": {
+   "asset": "house/animations/bookcase.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 2.5
+  },
+  "desk": {
+   "asset": "house/animations/desk.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 5
+  },
+  "bookbinding": {
+   "asset": "house/animations/bookbinding.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 4
+  },
+  "wardrobe": {
+   "asset": "house/animations/wardrobe.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "loop": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 2.5
+  },
+  "mirror": {
+   "asset": "house/animations/mirror.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2
+   ],
+   "loop": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "vanity": {
+   "asset": "house/animations/vanity.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 3.5
+  },
+  "egg_chair": {
+   "asset": "house/animations/egg_chair.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "loop": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "fps": 4,
+   "loopFps": 2
+  },
+  "cat_tower": {
+   "asset": "house/animations/cat_tower.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "loop": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 5
+  },
+  "avocado_tree": {
+   "asset": "house/animations/avocado_tree.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "fps": 4,
+   "loopFps": 3.5
+  },
+  "pool": {
+   "asset": "house/animations/pool.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "loop": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "lounger": {
+   "asset": "house/animations/lounger.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "loop": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fps": 4,
+   "loopFps": 3
+  },
+  "counter": {
+   "asset": "house/animations/counter.webp",
+   "columns": 4,
+   "frameSize": 320,
+   "intro": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "loop": [
+    13,
+    14,
+    15,
+    14
+   ],
+   "fps": 4,
+   "loopFps": 2
+  }
+ }
+}

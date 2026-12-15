@@ -13,6 +13,8 @@ data class AppSettings(
     val notificationsEnabled: Boolean = true,
     /** Minuto del día del aviso: 0 es 00:00, 480 es 08:00. */
     val reminderMinuteOfDay: Int = 0,
+    /** Colores elegidos; `null` mientras no se elija: se sigue el modo del celular. */
+    val theme: AppTheme? = null,
 ) {
     val reminderTime: LocalTime
         get() = reminderMinuteOfDay.coerceIn(0, MINUTES_PER_DAY - 1).let { LocalTime.of(it / 60, it % 60) }

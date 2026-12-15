@@ -15,7 +15,7 @@ import kotlin.random.Random
 
 /** Todo el piso del ambiente, celda por celda. */
 fun DrawScope.drawFloor(geometry: RoomGeometry, style: FloorStyle, texture: ImageBitmap?) {
-    for (y in 0 until geometry.room.rows) for (x in 0 until geometry.room.columns) {
+    for (y in 0 until geometry.roomSize.rows) for (x in 0 until geometry.roomSize.columns) {
         drawFloorCell(geometry.cellRect(x, y), style, texture, x, y)
     }
 }
@@ -24,17 +24,21 @@ fun DrawScope.drawFloor(geometry: RoomGeometry, style: FloorStyle, texture: Imag
  * Una celda de piso. Con [texture] se estira la imagen a la celda (es cuadrada y se achica de alto,
  * como el resto del piso); sin ella, se dibuja el piso de reemplazo de [style].
  */
-fun DrawScope.drawFloorCell(rect: Rect, style: FloorStyle, texture: ImageBitmap?, x: Int, y: Int) {
+fun DrawScope.drawFloorCell(cell: Rect, style: FloorStyle, texture: ImageBitmap?, x: Int, y: Int) {
+    // En píxeles enteros: si no, entre celda y celda queda una rayita.
+    val l = cell.left.roundToInt()
+    val t = cell.top.roundToInt()
+    val r = cell.right.roundToInt()
+    val b = cell.bottom.roundToInt()
     if (texture != null) {
-        val l = rect.left.roundToInt()
-        val t = rect.top.roundToInt()
         drawImage(
             texture,
             dstOffset = IntOffset(l, t),
-            dstSize = IntSize(rect.right.roundToInt() - l, rect.bottom.roundToInt() - t),
+            dstSize = IntSize(r - l, b - t),
         )
         return
     }
+    val rect = Rect(l.toFloat(), t.toFloat(), r.toFloat(), b.toFloat())
     when (style) {
         FloorStyle.WoodLight -> planks(rect, x, y, HouseColors.woodLight, HouseColors.woodLightSeam)
         FloorStyle.WoodDark -> planks(rect, x, y, HouseColors.woodDark, HouseColors.woodDarkSeam)

@@ -15,7 +15,7 @@ import com.adviento.calendario.ui.components.game16.GameMusicEffect
 
 /** Juego del 16: pantalla horizontal y sin barras del sistema mientras está abierto. [day] `null` = elegir nivel (Tester). */
 @Composable
-fun PlatformerNavigation(container: AppContainer, day: Int?, onBack: () -> Unit) {
+fun PlatformerNavigation(container: AppContainer, day: Int?, onBack: () -> Unit, onOpenMachine: () -> Unit) {
     val viewModel: PlatformerViewModel = viewModel(
         factory = viewModelFactory { initializer { PlatformerViewModel(container.gameSounds, container.gameProgress, day) } },
     )
@@ -44,6 +44,7 @@ fun PlatformerNavigation(container: AppContainer, day: Int?, onBack: () -> Unit)
             onRestart = viewModel::onRestart,
             onChangeCharacter = viewModel::onChangeCharacter,
             onExit = onBack,
+            onOpenMachine = onOpenMachine,
         ),
     )
 }

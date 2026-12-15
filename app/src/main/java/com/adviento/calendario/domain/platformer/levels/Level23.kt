@@ -31,7 +31,6 @@ object Level23 {
     )
 
     private val decorations = listOf(
-        Decoration("street_lamp", x = 4.5f, y = 16f, height = 2.4f),
         Decoration("dove", x = 12.5f, y = 13f, height = 0.7f),
         Decoration("balcony", x = 16.5f, y = 13f, height = 1.2f),
         Decoration("antenna", x = 26.5f, y = 6f, height = 2.2f),

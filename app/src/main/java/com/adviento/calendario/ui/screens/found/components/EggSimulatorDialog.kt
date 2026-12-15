@@ -57,6 +57,7 @@ import com.adviento.calendario.ui.eastereggs.UiiaiParty
 import com.adviento.calendario.ui.eastereggs.WhiteFlash
 import com.adviento.calendario.ui.eastereggs.partyColor
 import com.adviento.calendario.ui.eastereggs.texts
+import com.adviento.calendario.ui.theme.OverlayColors
 import com.adviento.calendario.ui.theme.EggPalette
 import com.adviento.calendario.ui.theme.Spacing
 
@@ -119,10 +120,10 @@ fun EggSimulatorDialog(
                             .background(EggPalette.phoneBezel),
                     )
                 }
-                Text(name, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.inverseOnSurface)
+                Text(name, style = MaterialTheme.typography.titleLarge, color = OverlayColors.onScrim)
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
                     OutlinedButton(onClick = { round++ }, modifier = Modifier.heightIn(min = Spacing.touchTarget)) {
-                        Text(stringResource(R.string.found_simulator_replay), color = MaterialTheme.colorScheme.inverseOnSurface)
+                        Text(stringResource(R.string.found_simulator_replay), color = OverlayColors.onScrim)
                     }
                     Button(onClick = onDismiss, modifier = Modifier.heightIn(min = Spacing.touchTarget)) {
                         Text(stringResource(R.string.found_simulator_close))

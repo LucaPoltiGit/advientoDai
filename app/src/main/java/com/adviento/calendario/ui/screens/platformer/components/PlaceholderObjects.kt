@@ -14,7 +14,6 @@ import com.adviento.calendario.domain.platformer.PlatformerTuning
 import com.adviento.calendario.domain.platformer.SwitchColor
 import com.adviento.calendario.ui.theme.PlatformerColors as C
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -245,33 +244,4 @@ fun DrawScope.drawHeart(center: Offset, size: Float, full: Boolean) {
     }
     drawPath(path, if (full) C.heart else C.heartEmpty)
     drawPath(path, C.ink, style = Stroke(size * 0.08f))
-}
-
-/** Segundos que dura la moneda subiendo y desvaneciéndose después de agarrarla. */
-private const val COIN_POP = 0.5f
-
-/**
- * Moneda que gira en su celda ([l], [t]); al agarrarla sube y se desvanece. Provisoria hasta que llegue
- * su hoja de animación.
- */
-fun DrawScope.drawCoin(l: Float, t: Float, u: Float, time: Float, collectedAt: Float?, reducedMotion: Boolean) {
-    val since = collectedAt?.let { time - it }
-    if (since != null && since > COIN_POP) return
-    val p = since?.let { it / COIN_POP } ?: 0f
-    val bob = if (reducedMotion || since != null) 0f else sin(time * 3f) * u * 0.05f
-    val center = Offset(l + u / 2, t + u / 2 + bob - p * u * 0.8f)
-    // Girar es achicar el ancho; nunca del todo, para que no desaparezca de canto.
-    val spin = if (reducedMotion) 1f else maxOf(0.18f, abs(cos(time * 4f + (l / u) * 0.7f)))
-    val r = u * 0.32f
-    val alpha = 1f - p
-    val size = Size(r * 2 * spin, r * 2)
-    val topLeft = Offset(center.x - size.width / 2, center.y - r)
-    drawOval(C.coinDark, topLeft, size, alpha = alpha)
-    val inner = Size(size.width * 0.74f, size.height * 0.74f)
-    drawOval(C.coin, Offset(center.x - inner.width / 2, center.y - inner.height / 2), inner, alpha = alpha)
-    drawOval(C.ink, topLeft, size, alpha = alpha, style = Stroke(u * 0.035f))
-    if (spin > 0.5f) {
-        drawLine(C.coinShine, Offset(center.x - inner.width * 0.18f, center.y - r * 0.4f),
-            Offset(center.x - inner.width * 0.18f, center.y + r * 0.2f), u * 0.05f, alpha = alpha)
-    }
 }

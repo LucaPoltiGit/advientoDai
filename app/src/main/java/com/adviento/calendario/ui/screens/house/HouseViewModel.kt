@@ -5,18 +5,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.R
 import com.adviento.calendario.domain.house.Cell
+import com.adviento.calendario.domain.house.FurnitureUse
 import com.adviento.calendario.domain.house.HouseResidents
 import com.adviento.calendario.domain.game16.GameSound
 import com.adviento.calendario.domain.game16.GameSounds
 import com.adviento.calendario.domain.house.HouseRules
 import com.adviento.calendario.domain.house.HouseSoundCues
-import com.adviento.calendario.domain.house.ResidentEvent
 import com.adviento.calendario.domain.repository.HouseRepository
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.model.house.RoomId
+import com.adviento.calendario.model.house.RoomSize
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,12 +50,16 @@ class HouseViewModel(
         val selectedId: Long? = null,
         val panel: HousePanel = HousePanel.Furniture,
         @StringRes val notice: Int? = null,
+        val using: FurnitureInUse? = null,
     )
 
     private val local = MutableStateFlow(Local())
 
     private val sim = HouseResidents()
     private var house: HouseState? = null
+
+    /** Los muebles que tienen animación de uso. */
+    private var animated: Set<FurnitureKind> = emptySet()
     private val _residents = MutableStateFlow(ResidentsUiState())
 
     /** Dai, Pistacho y Almendra: cambia en cada cuadro, por eso va aparte del resto. */
@@ -80,6 +85,7 @@ class HouseViewModel(
             selectedId = l.selectedId?.takeIf { id -> house.placements.any { it.id == id && it.room == l.room } },
             panel = l.panel,
             notice = l.notice,
+            using = l.using,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HouseUiState())
 
@@ -92,15 +98,22 @@ class HouseViewModel(
 
     /** Avanza a los habitantes; la pantalla lo llama en cada cuadro. */
     fun onFrame(seconds: Float) {
-        for (event in sim.update(seconds.coerceAtMost(MAX_FRAME_SECONDS))) {
-            sounds.play(
-                when (event) {
-                    is ResidentEvent.Used -> HouseSoundCues.use(event.resident, event.kind)
-                    is ResidentEvent.CantReach -> GameSound.CantReach
-                },
-            )
+        for (arrival in sim.update(seconds.coerceAtMost(MAX_FRAME_SECONDS))) {
+            if (arrival.resident in FurnitureUse.usersOf(arrival.kind)) openUse(arrival.kind, arrival.resident)
         }
         publishResidents()
+    }
+
+    fun onAnimationsReady(kinds: Set<FurnitureKind>) {
+        animated = kinds
+    }
+
+    fun onUseClosed() = local.update { it.copy(using = null) }
+
+    private fun openUse(kind: FurnitureKind, resident: Resident) {
+        if (kind !in animated) return
+        sounds.play(HouseSoundCues.use(resident, kind))
+        local.update { it.copy(using = FurnitureInUse(kind, resident)) }
     }
 
     /** Tocar a un habitante lo elige; tocarlo otra vez lo suelta. */
@@ -114,16 +127,13 @@ class HouseViewModel(
         }
     }
 
-    fun onResidentDone() {
-        _residents.value.selected?.let(::onResidentTap)
-    }
-
     fun onResidentWalk(cell: Cell) {
         val resident = _residents.value.selected ?: return
         if (!sim.walkTo(resident, cell)) sounds.play(GameSound.CantReach)
         publishResidents()
     }
 
+    /** Con un habitante elegido, tocar un mueble lo manda a usarlo: al llegar se abre su animación. */
     fun onResidentUse(itemId: Long) {
         val resident = _residents.value.selected ?: return
         if (!sim.use(resident, itemId)) sounds.play(GameSound.CantReach)
@@ -167,6 +177,12 @@ class HouseViewModel(
             sounds.play(GameSound.FurnitureStore)
             local.update { it.copy(selectedId = null) }
         }
+    }
+
+    /** Agranda o achica el ambiente que se ve. Al achicar, los muebles tienen que entrar. */
+    fun onResize(size: RoomSize) {
+        val room = local.value.room
+        edit(R.string.house_resize_blocked, { HouseRules.resize(it, room, size) })
     }
 
     fun onFloorSelected(floor: FloorStyle) {

@@ -65,7 +65,7 @@ data class CalendarActions(
     val onDoorOpening: () -> Unit = {},
     val onNoticeDismissed: () -> Unit = {},
     val onSoundToggled: () -> Unit = {},
-    val onOpenSettings: () -> Unit = {},
+    val onOpenMenu: () -> Unit = {},
     val onOpenTester: (() -> Unit)? = null,
     val onEnableNotifications: () -> Unit = {},
     val onDismissNotificationPrompt: () -> Unit = {},
@@ -136,7 +136,7 @@ private fun CalendarContent(
                     .padding(start = Spacing.md, end = Spacing.md, top = Spacing.lg),
                 verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
-                CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenSettings, actions.onOpenTester)
+                CalendarHeader(state.soundEnabled, actions.onSoundToggled, actions.onOpenMenu, actions.onOpenTester)
                 if (state.usingTesterData) TesterDataBanner()
                 if (showNotificationPrompt) {
                     NotificationPromptCard(actions.onEnableNotifications, actions.onDismissNotificationPrompt)

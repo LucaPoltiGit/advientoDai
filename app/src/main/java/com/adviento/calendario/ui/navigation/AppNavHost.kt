@@ -17,6 +17,7 @@ import com.adviento.calendario.ui.screens.settings.SettingsNavigation
 import com.adviento.calendario.ui.screens.found.FoundNavigation
 import com.adviento.calendario.ui.screens.game.GameMenuNavigation
 import com.adviento.calendario.ui.screens.platformer.PlatformerNavigation
+import com.adviento.calendario.ui.screens.hintgames.HintGamesNavigation
 import com.adviento.calendario.ui.screens.house.HouseNavigation
 import com.adviento.calendario.ui.screens.machine.MachineNavigation
 import com.adviento.calendario.ui.screens.tester.TesterNavigation
@@ -27,6 +28,7 @@ import com.adviento.calendario.ui.screens.vouchers.VouchersNavigation
 fun AppNavHost(
     navController: NavHostController,
     container: AppContainer,
+    onOpenMenu: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val back: () -> Unit = { navController.popBackStack() }
@@ -35,7 +37,7 @@ fun AppNavHost(
             CalendarNavigation(
                 container = container,
                 onOpenDay = { navController.navigate(DayRoute(it)) },
-                onOpenSettings = { navController.navigate(SettingsRoute) },
+                onOpenMenu = onOpenMenu,
                 onOpenTester = if (BuildConfig.DEBUG) ({ navController.navigate(TesterRoute) }) else null,
             )
         }
@@ -53,14 +55,15 @@ fun AppNavHost(
                 },
             )
         }
-        composable<AlbumRoute> { AlbumNavigation(container, onOpenDrawing = { navController.navigate(DrawingRoute(it)) }) }
+        composable<AlbumRoute> { AlbumNavigation(container, onOpenMenu, onOpenDrawing = { navController.navigate(DrawingRoute(it)) }) }
         composable<DrawingRoute> { entry ->
             DrawingNavigation(container, entry.toRoute<DrawingRoute>().day, onBack = back)
         }
         composable<SettingsRoute> { SettingsNavigation(container, onBack = back) }
-        composable<VouchersRoute> { VouchersNavigation(container) }
-        composable<FoundRoute> { FoundNavigation(container) }
-        composable<TreeRoute> { TreeNavigation(container) }
+        composable<VouchersRoute> { VouchersNavigation(container, onOpenMenu) }
+        composable<FoundRoute> { FoundNavigation(container, onOpenMenu) }
+        composable<HintGamesRoute> { HintGamesNavigation(container, onOpenMenu) }
+        composable<TreeRoute> { TreeNavigation(container, onOpenMenu) }
         composable<GameMenuRoute> {
             GameMenuNavigation(
                 container = container,
@@ -80,7 +83,14 @@ fun AppNavHost(
             )
         }
         composable<PlatformerRoute> { entry ->
-            PlatformerNavigation(container, entry.toRoute<PlatformerRoute>().day, onBack = back)
+            PlatformerNavigation(
+                container = container,
+                day = entry.toRoute<PlatformerRoute>().day,
+                onBack = back,
+                onOpenMachine = {
+                    navController.navigate(MachineRoute) { popUpTo<PlatformerRoute> { inclusive = true } }
+                },
+            )
         }
         composable<HouseRoute> { entry ->
             HouseNavigation(container, entry.toRoute<HouseRoute>().allFurniture, onBack = back)

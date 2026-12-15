@@ -22,7 +22,8 @@ import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
 @Composable
-fun AlbumScreen(uiState: AlbumUiState, onOpenDrawing: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun AlbumScreen(uiState: AlbumUiState, onOpenMenu: () -> Unit,
+    onOpenDrawing: (Int) -> Unit, modifier: Modifier = Modifier) {
     when (uiState) {
         AlbumUiState.Loading -> Unit
         is AlbumUiState.ContentError -> MessagePanel(
@@ -46,6 +47,7 @@ fun AlbumScreen(uiState: AlbumUiState, onOpenDrawing: (Int) -> Unit, modifier: M
                 ScreenHeader(
                     stringResource(R.string.album_title),
                     pluralStringResource(R.plurals.album_count, uiState.drawings.size, uiState.drawings.size, LAST_DAY),
+                    onOpenMenu,
                 )
             }
             if (uiState.drawings.isEmpty()) {
@@ -67,7 +69,8 @@ private fun AlbumPreview() {
                     AlbumDrawing(2, "Mate", "", hasNote = false, hasPhoto = true),
                 ),
             ),
-            {},
+            onOpenMenu = {},
+            onOpenDrawing = {},
         )
     }
 }

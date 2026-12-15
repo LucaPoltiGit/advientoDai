@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.screens.platformer.components
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.unit.IntOffset
@@ -17,7 +18,10 @@ import com.adviento.calendario.domain.platformer.SwitchColor
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import kotlin.math.sin
 import com.adviento.calendario.ui.components.game16.StripArt
+import com.adviento.calendario.ui.components.game16.drawCoinFrame
+import com.adviento.calendario.ui.components.game16.drawCoinIcon
 
 // Objetos del juego con sus imágenes (tiras de game16/objects). Si falta una, se usa el dibujo vectorial.
 // Todo en px: [u] es un bloque.
@@ -170,4 +174,24 @@ fun DrawScope.drawEffectArt(objects: Map<String, StripArt>, effect: EffectView, 
 fun DrawScope.drawHeartArt(objects: Map<String, StripArt>, center: Offset, size: Float, full: Boolean) {
     val strip = objects["heart"] ?: return drawHeart(center, size, full)
     drawFitted(strip, if (full) 0 else 1, center.x, center.y + size / 2, size * 1.1f, size)
+}
+
+/** Segundos que dura la moneda subiendo y desvaneciéndose después de agarrarla. */
+private const val COIN_POP = 0.5f
+private const val COIN_FPS = 9f
+
+/** Moneda que gira en su celda ([l], [t]); al agarrarla sube y se desvanece. */
+fun DrawScope.drawCoin(image: ImageBitmap?, l: Float, t: Float, u: Float, time: Float, collectedAt: Float?, reducedMotion: Boolean) {
+    val since = collectedAt?.let { time - it }
+    if (since != null && since > COIN_POP) return
+    val p = since?.let { it / COIN_POP } ?: 0f
+    val bob = if (reducedMotion || since != null) 0f else sin(time * 3f) * u * 0.05f
+    val center = Offset(l + u / 2, t + u / 2 + bob - p * u * 0.8f)
+    if (image == null) {
+        drawCoinIcon(null, center, u * 0.64f, full = true)
+        return
+    }
+    // Cada moneda arranca en otro cuadro según su lugar: no giran todas igual.
+    val frame = if (reducedMotion) 0 else (time * COIN_FPS + l / u * 0.7f).toInt()
+    drawCoinFrame(image, frame, center, u * 0.72f, alpha = 1f - p)
 }

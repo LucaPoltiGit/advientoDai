@@ -4,7 +4,7 @@ package com.adviento.calendario.domain.game16
  * Sonidos del juego del 16 (juego, casa, máquina de monedas y menú). Cada uno se busca en
  * `assets/audios/juego16/<file>` (mp3, ogg o wav con ese nombre sin extensión); si no está, suena un
  * reemplazo sintetizado parecido o nada. Lista completa con qué buscar para cada uno:
- * `docs/juego-16/sonidos.md`.
+ * `docs/faltantes.md`.
  */
 enum class GameSound(val file: String) {
     // Juego

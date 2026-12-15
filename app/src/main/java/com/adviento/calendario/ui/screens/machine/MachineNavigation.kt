@@ -28,11 +28,13 @@ fun MachineNavigation(container: AppContainer, onBack: () -> Unit, onOpenHouse: 
         },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val tree by container.calendar.treeRepository.state.collectAsStateWithLifecycle(initialValue = null)
     LandscapeFullScreen()
     GameMusicEffect(container.gameSounds, GameMusic.Machine)
     MachineScreen(
         uiState = uiState,
         board = viewModel.board,
+        tree = tree,
         actions = MachineActions(
             onBack = onBack,
             onFrame = viewModel::onFrame,

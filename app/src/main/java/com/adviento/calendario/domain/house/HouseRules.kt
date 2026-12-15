@@ -6,6 +6,7 @@ import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
+import com.adviento.calendario.model.house.RoomSize
 import kotlin.math.abs
 
 /** Celdas que ocupa un mueble: [width] de ancho y [depth] de fondo. */
@@ -39,10 +40,11 @@ object HouseRules {
     ): Boolean {
         if (facing !in kind.facings) return false
         val f = footprint(kind, facing)
-        if (x < 0 || y < 0 || x + f.width > room.columns) return false
+        val size = state.sizeOf(room)
+        if (x < 0 || y < 0 || x + f.width > size.columns) return false
         if (kind.onWall) {
             if (y != 0) return false
-        } else if (y + f.depth > room.rows) {
+        } else if (y + f.depth > size.rows) {
             return false
         }
         return state.placements.none { other ->
@@ -63,10 +65,11 @@ object HouseRules {
         if (state.placements.any { it.kind == kind }) return null
         val facing = kind.facings.first()
         val width = footprint(kind, facing).width
-        val columns = (0 until room.columns).let { all ->
+        val size = state.sizeOf(room)
+        val columns = (0 until size.columns).let { all ->
             if (nearColumn == null) all.toList() else all.sortedBy { x -> abs(x * 2 + width - 1 - nearColumn * 2) }
         }
-        for (y in 0 until room.rows) for (x in columns) {
+        for (y in 0 until size.rows) for (x in columns) {
             if (fits(state, room, kind, x, y, facing)) {
                 val item = PlacedFurniture(state.nextId, kind, room, x, y, facing)
                 return state.copy(placements = state.placements + item, nextId = state.nextId + 1)
@@ -110,6 +113,19 @@ object HouseRules {
 
     fun setFloor(state: HouseState, room: RoomId, floor: FloorStyle): HouseState =
         state.copy(floors = state.floors + (room to floor))
+
+    /**
+     * Cambia el tamaño de [room], dentro de lo permitido. `null` si ya mide eso o si al achicarlo algún
+     * mueble quedaría afuera.
+     */
+    fun resize(state: HouseState, room: RoomId, size: RoomSize): HouseState? {
+        val limited = size.limited()
+        if (limited == state.sizeOf(room)) return null
+        val resized = state.copy(sizes = state.sizes + (room to limited))
+        val allInside = state.placements.filter { it.room == room }
+            .all { fits(resized, room, it.kind, it.x, it.y, it.facing, ignoreId = it.id) }
+        return resized.takeIf { allInside }
+    }
 
     /** Los muebles de [owned] que todavía no están puestos, en el orden en que se ganan. */
     fun inBox(owned: Collection<FurnitureKind>, state: HouseState): List<FurnitureKind> {

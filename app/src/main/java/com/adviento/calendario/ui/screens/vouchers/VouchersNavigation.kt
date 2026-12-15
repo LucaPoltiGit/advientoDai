@@ -9,7 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 
 @Composable
-fun VouchersNavigation(container: AppContainer) {
+fun VouchersNavigation(container: AppContainer, onOpenMenu: () -> Unit) {
     val viewModel: VouchersViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -23,5 +23,5 @@ fun VouchersNavigation(container: AppContainer) {
         },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    VouchersScreen(uiState, viewModel::onRedeem)
+    VouchersScreen(uiState, onOpenMenu, viewModel::onRedeem)
 }

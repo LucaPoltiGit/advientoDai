@@ -40,8 +40,8 @@ Rutas tipadas con `@Serializable` (Navigation Compose). [P]
 
 ## 4. Tema [U]
 
-- `ui/theme/`: `Color.kt`, `Type.kt`, `Shape.kt`, `Spacing.kt`, `Theme.kt`.
-- Colores solo en `Color.kt`; las pantallas usan `MaterialTheme.colorScheme` o colores semánticos del tema. Ningún `Color(0x...)` fuera de `theme/`.
+- `ui/theme/`: `Color.kt`, `ThemeStyle.kt`, `Type.kt`, `Shape.kt`, `Spacing.kt`, `Theme.kt`.
+- Colores solo en `Color.kt`, **un único archivo** para toda la app (temas, cajitas, arbolito, easter eggs y juego; por eso puede pasar las 300 líneas); las pantallas usan `MaterialTheme.colorScheme` o colores semánticos del tema. Ningún `Color(0x...)` ni `Color.White`/`Color.Black` fuera de `Color.kt`.
 - Tipografías, formas y espaciados repetidos también salen del tema. [P]
 - Al diseñar pantallas, usar la skill `frontend-design`. [U]
 

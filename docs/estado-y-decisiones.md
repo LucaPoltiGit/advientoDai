@@ -1,14 +1,15 @@
-# Estado y decisiones — 2026-12-08
+# Estado y decisiones — 2026-12-15
 
 ## Estado
 **Pasos 1 a 6 terminados** (5 = easter eggs, 6 = pistas con minijuegos), más sonidos, 17 easter eggs y videos de los dibujos; revisado y aprobado por la persona a cargo el 30/11. Contenido real cargado (dibujos, códigos, pistas, audios y los primeros 11 videos). La versión 1.0.1 ya está instalada en su celular y la está usando (etapa 1).
 **Actualización v2 (3/12/2026, versión 1.1.0):** arbolito, mini pantalla de los easter eggs y 7 easter eggs nuevos (parte 3) hechos; falta subir los videos que faltan el 5/12 e instalar la actualización antes del 8/12. Resumen por sesión: `docs/historial.md`. Especificación: `docs/listo/especificaci_n_actualizaci_n_v2_arbolito_visor_easter_eggs.md`.
 **Versión 1.2.0 (4/12/2026, `versionCode` 4):** easter eggs nuevos (Un mono, Onini), Oscar dibujado en vectores, tutorial del piano y arreglos de recortes y sonido. Misma firma y mismo `applicationId` que la 1.1.0, sin cambios en lo guardado: probado en el emulador instalando la 1.2.0 encima de la 1.1.0 sin perder una puerta abierta.
 **Versión 1.3.0 (8/12/2026, `versionCode` 5):** arreglo de los botones del arbolito en vertical, barra inferior en una línea, "Recargar video" y sección Juegos en Encontrados (ver "Actualización 1.3.0").
+**Arreglos del 15/12/2026 (sin APK final todavía, siguen en la 1.3.0 / `versionCode` 5):** ver "Arreglos del 15/12". Para el APK con el juego: 1.4.0, `versionCode` 6.
 **Juego del 16 (8-13/12/2026, en curso):** los 9 niveles, menú con desbloqueo por día, monedas guardadas, máquina de monedas y casa con los muebles ganados. Desde el 13/12 también está en la final (atajo "Juego" en la barra desde el 16/12); falta probarlo entero y los archivos de sonido (ver "Juego del 16").
-- Menú del juego (13/12): `docs/juego-16/menu.md`. Máquina de monedas: `docs/juego-16/maquina.md`. Sonidos: `docs/juego-16/sonidos.md`. Lo que falta decidir: `docs/revisar.md`.
+- Menú del juego (13/12): `docs/juego-16/menu.md`. Máquina de monedas: `docs/juego-16/maquina.md`. **Todo lo que tiene que completar la persona a cargo (preguntas, prompts, sonidos): `docs/faltantes.md`**; leerlo al empezar, ahí deja sus respuestas.
 - Índice de `docs/`: `docs/LEEME.md`. Qué se hizo en cada sesión: `docs/historial.md`.
-- Barra inferior: Calendario, Arbolito (`tree/`, solo desde el 8/12), Juego (atajo al menú del juego, solo desde el 16/12: abre la pantalla completa y no queda marcado; `TopLevelDestination.shortcut`, `AppContainer.gameTabVisible`), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). El detalle del día, el del dibujo, Avisos y el Tester van sin barra.
+- Barra inferior hasta el 15/12: Calendario, Arbolito (desde el 8/12), Dibujos (`album/` + detalle `drawing/`), Vales (`vouchers/`) y Encontrados (`found/`). **Desde el 16/12:** Calendario, Arbolito, Juego, Casa y Vales; Dibujos y Encontrados pasan al menú hamburguesa (ver "Menú y colores"). El detalle del día, el del dibujo, Ajustes y el Tester van sin barra.
 - La app abre en el calendario (`ui/screens/calendar/`); cada puerta lleva al detalle del día (`ui/screens/day/`).
 - En debug, el ícono de llave abre el Modo Tester. El Tester usa su propio progreso y ajustes (`tester_progress.json`, `tester_settings.json`). Su interruptor "Usar las pruebas en la app" hace que calendario y detalle muestren esos datos, con un aviso; resetear lo apaga. En release no existe ni el Tester ni el interruptor.
 - APK final (30/11/2026): `./gradlew assembleRelease` → `app/build/outputs/apk/release/app-release.apk`, versión 1.3.0 (`versionCode` 5; la 1.2.0 era el 4, la 1.1.0 el 3 y la 1.0.1 el 2), sin Tester. Se firma con `adviento.jks` en `../adviento-firma/` (fuera de Git, con su `LEEME.txt`); los datos van en `local.properties` (`release.storeFile` relativo a la raíz, sin `E:` porque lint lo marca). Sin la clave se arma sin firmar. **La clave hay que conservarla**: un APK nuevo solo se instala encima (sin perder el progreso) si tiene la misma firma; para cada actualización, subir `versionCode`.
@@ -28,13 +29,13 @@
 - **Goma y Deshacer:** la goma saca lo que esté más arriba donde se toca. Deshacer vuelve atrás colocar, mover, dibujar y borrar (hasta 50 pasos, solo mientras está abierta la pantalla). Todo se guarda solo.
 - **Luces y cuarto:** botón para prender/apagar las luces y otro para apagar la luz del cuarto. A oscuras, el pino y los adornos se oscurecen, las luces brillan más, tiñen la pared con su color y la estrella brilla.
 - **Paquete nuevo:** al entrar con paquetes sin ver, un cartel muestra sus bolitas y los colores que estrena (`TreeState.seenKits`).
-- Diseño: pino vectorial propio de 5 pisos inspirado en `Arbol 1.jpg` (`components/PineTree.kt`), living con pared a rayas y piso de madera; colores en `ui/theme/TreeColors.kt`.
+- Diseño: pino vectorial propio de 5 pisos inspirado en `Arbol 1.jpg` (`components/PineTree.kt`), living con pared a rayas y piso de madera; colores en `TreeColors` (`ui/theme/Color.kt`).
 
 ## Actualización 1.3.0 (8/12/2026)
 - **Botones del arbolito:** en vertical no respondían luces, noche ni deshacer. El lienzo solo tenía la proporción (`aspectRatio`) y se estiraba hasta arriba, tapando el encabezado. Ahora tiene tamaño fijo (`treeHeight`) y el encabezado se dibuja encima.
 - **Barra inferior:** con el arbolito son 5 pestañas y "Calendario" y "Encontrados" se partían en dos líneas. Las etiquetas van en una línea y, si no entran, achican la letra (`BarLabel`, hasta 9 sp).
 - **Recargar video:** debajo de "Ver video" (día y Álbum). Lo vuelve a bajar aunque ya esté guardado, pidiendo sin caché (`?v=<hora>` y `Cache-Control: no-cache`), y lo reproduce. El viejo se borra recién cuando el nuevo bajó entero: si falla, queda el anterior (`DayVideoRepository.load(day, refresh)`, `DayVideoPlayback.reload`).
-- **Juegos en Encontrados:** al final, los ahorcados y puzzles de las puertas ya abiertas (las adivinanzas no), con la cajita de su día. Se juegan en una pantalla aparte (`GameReplayDialog`) que no guarda nada ni muestra el escondite: al ganar dice "¡Lo resolviste!" con "Jugar otra vez". Los juegos pasaron a `ui/components/games/` (`hangman/` y `puzzle/`) porque los usan el detalle del día y Encontrados.
+- **Juegos en Encontrados** (desde el 15/12, en su propia pantalla: "Juegos de pistas")**:** al final, los ahorcados y puzzles de las puertas ya abiertas (las adivinanzas no), con la cajita de su día. Se juegan en una pantalla aparte (`GameReplayDialog`) que no guarda nada ni muestra el escondite: al ganar dice "¡Lo resolviste!" con "Jugar otra vez". Los juegos pasaron a `ui/components/games/` (`hangman/` y `puzzle/`) porque los usan el detalle del día y Encontrados.
 
 ## Juego del 16 — versión de prueba (8/12/2026, en curso)
 - Idea: el 16 se desbloquea un plataformero 2D con un nivel por día (16 al 24). Cada nivel ganado da muebles para una casita de 5 cuartos (se decoran y el personaje los usa). Elige personaje al empezar (Dai, Luca, Pistacho, Almendra); todos con las mismas habilidades. Mecánicas: cajas para empujar, botones de piso + puertas de su color, cajas frágiles que se rompen de un golpe y la Pelusa (enemigo: un golpe o saltarle encima la aturde, otro golpe la saca). Lista de imágenes y prompts: `docs/juego-16/`.
@@ -46,7 +47,7 @@
   - Personajes: cada dibujo se separa por su silueta, no por celdas parejas (un puño o un arco que se pasa de su celda no aparece en el cuadro de al lado). Los dibujos de las hojas no están a la misma distancia que las celdas (cada ~275-283 px y no 288): se ajusta una recta posición = a + b·columna y cada cuadro se alinea por su lugar en esa grilla, así no se corren al animar.
   - Huecos blancos encerrados: se sacan según `HOLES_MIN` (por personaje; Almendra casi no, por su pelaje blanco) y `DECOR_HOLES` (cerca, trineo, cartel, buzón, leña; el muñeco de nieve no).
   - `EXTRA_SCALE` achica hojas dibujadas más grandes: Almendra "wait" al 80 % (pedido de la persona a cargo). Desde el 13/12 viven en `src/main/assets` (van también en la final).
-- Imágenes de los objetos (12/12): cajas (una por escenario), frágil, botones, persiana, meta, farol, corazones, Pelusa y efectos salen de `game16/objects/` (`ObjectArtDrawing.kt`); si falta una, se usa el dibujo vectorial de `PlaceholderObjects.kt`. La moneda sigue en vectores.
+- Imágenes de los objetos (12/12): cajas (una por escenario), frágil, botones, persiana, meta, farol, corazones, Pelusa y efectos salen de `game16/objects/` (`ObjectArtDrawing.kt`); si falta una, se usa el dibujo vectorial de `PlaceholderObjects.kt`. La moneda también (desde el 15/12).
 - Escenarios (12/12): patio (16-18), depósito (19-21) y techos (22-24) con sus bloques, adornos y fondos. El cielo va en una sola copia un poco más ancha que la pantalla que se corre a lo largo del nivel (repetido se veían dos lunas). El depósito lleva una bruma clara entre el decorado y el nivel (`warehouseHaze`): si no, las cajas del fondo se confundían con la que se empuja. Los pozos del patio llevan sombra (`drawPits`, `yardPit`): se veía el pueblo abajo del piso.
 - **Arreglos después de probarlo (12/12):** la frágil se dibuja con su proporción (más ancha que alta; antes se estiraba a un cuadrado). Depósito sin fondo medio (eran cajas flotando; el lejano ya trae estanterías y piso) y con el cielo apoyado abajo (`farAnchor` en el manifest). Techos recortados con un umbral más exigente (`solid=95, clear=25`: de noche se veían los grises claros del borde) y sin el blanco de las plataformas. La chimenea (ladrillo de los techos) se apila: tapa arriba y cuerpo repetido (`brickStack` en el manifest, `drawStackedBrick`). Abajo del fondo medio sigue un degradé oscuro de su color (`midBottomColor`): en los pozos se veía dónde terminaba. Moneda 2 del 17 a la fila 4 (en la 5 se agarraba rompiendo las 3 frágiles) y farol del 21 en la columna 77 (estaba al lado de la meta).
 - **Teclado** (12/12, pedido de la persona a cargo, para probar en el emulador desde la compu): flechas (o A/D) para caminar, flecha arriba (o W) para saltar y espacio para golpear (`components/KeyboardControls.kt`).
@@ -55,6 +56,28 @@
 - **Casa para decorar (12/12, versión de prueba, sin commit):** Tester → "Decorar la casa". Dormitorio, living y cocina, estudio, baño y patio, cada uno con su cuadrícula; los muebles se ponen desde la caja, se arrastran, se giran de a 90° y se guardan; el piso se elige por ambiente y se reemplaza solo por una textura cuando esté (`house/floors/<nombre>.webp`). Por ahora con todos los muebles. Detalle en `docs/juego-16/casa.md`. La pantalla horizontal pasó a `ui/components/LandscapeFullScreen.kt` (la usan el juego y la casa).
 - **Casa, a arreglar primero:** las patas de la pileta y la manija de la heladera (quedó transparente). Ver "Pendiente" en `docs/juego-16/casa.md`.
 - Pendiente: probar y ajustar los niveles jugando, el arbolito como mueble, los archivos de sonido, y confirmar la vista y los ambientes de la casa (lista completa en `docs/historial.md`).
+
+## Arreglos del 15/12/2026
+- **Casa:** con un habitante elegido, tocar un mueble lo manda a usarlo y se abre una ventanita (pared y piso del ambiente, solo ese mueble) con una entrada y un bucle; sin nadie elegido, se abren las opciones. 25 muebles con animación; falta el lavamanos. Tamaño de cada ambiente a elección, entre un mínimo y un máximo. Ver `docs/juego-16/casa.md`.
+- **Arbolito como mueble 27:** la imagen se dibuja con la decoración de la pestaña Arbolito (`ui/components/tree/DecoratedTree.kt`).
+- **El juego se llama AlmePist** en la app (en los documentos y en el código sigue como "juego del 16").
+- **Moneda dibujada** (`game16/objects/coin.webp`, 6 cuadros, `CoinIcon.kt`) en niveles, menú y máquina.
+- **Menú de niveles** sobre el mapa dibujado y cartel de fin de nivel con máquina, volver a jugar y menú. Ver `docs/juego-16/menu.md`.
+- **Máquina:** rampitas en los costados (soltada en el borde, la moneda caía derecho).
+- **Faroles de adorno** fuera de todos los niveles, también el que estaba pintado en el fondo del patio y se repetía (`erase_yard_lamp` en `scripts/preparar_juego16.py`): se confundían con el de guardado, que se queda. El tanque de agua de los techos, sin blanco entre las patas.
+- **Barra inferior:** después de "Ir al arbolito" desde un día, "Calendario" no respondía: Navigation restauraba el arbolito guardado. Ahora "Calendario" vuelve a la pantalla de base con `popBackStack` (`AdvientoRoot`).
+- **Gatito gris:** al cambiar de pestaña vuelve con el plato vacío (antes quedaba el plato solo, que se podía volver a llenar).
+- **Paquete del 12** del arbolito: "Animales del santu" (no "de granja": decisión de la persona a cargo).
+- **Oscar** usa hojas de animación (`oscar_camina/come/contento.webp`, 8 cuadros cada una); se borró el dibujo vectorial.
+- **Pendientes, en orden** (detalle en `docs/faltantes.md`): sonidos, muebles viejos para que la casa no empiece vacía, adornitos sin interacción, últimos 12 easter eggs y frases al azar de Dai.
+
+## Menú y colores (15/12/2026, pedido de la persona a cargo)
+- **Menú hamburguesa** (`ui/scaffold/AppMenu.kt`), con su botón en el encabezado de las pantallas principales: Dibujos, Encontrados, Juegos de pistas, Máquina de monedas y Ajustes. Antes del 16/12 solo tiene Juegos de pistas y Ajustes. Qué va en la barra y qué en el menú: `TopLevelDestination.inBar` / `inMenu` (con test). Se abre solo con el botón, no deslizando: se pisaba con dibujar en el arbolito.
+- **Juegos de pistas** (`ui/screens/hintgames/`): los ahorcados y puzzles de las puertas abiertas, en lista. Salieron de Encontrados.
+- **Ajustes** (antes "Avisos"): colores y avisos. La campanita del calendario se sacó: está en el menú.
+- **Colores:** Oscuro (el de siempre) y Colorido (rosa, naranja y amarillo, con las cajitas en esos colores). Se guarda en `app_settings.json` (`AppSettings.theme`). Mientras no se elija, se sigue el modo del celular como hasta ahora; la de prueba arranca en oscuro. Los íconos de las barras del sistema siguen al tema (`SystemBarsStyle`).
+- Arbolito, niveles y máquina conservan sus propios colores con cualquier tema; la barra de la casa va siempre en oscuro porque está sobre la noche.
+- **Todos los colores en `ui/theme/Color.kt`** (antes repartidos en 9 archivos).
 
 ## Actualización v2 — Vales especiales (3/12/2026)
 - **Día 8:** la caja no gira la ruleta. Dice "¡Es momento de armar el arbolito!", guarda un vale de cada uno de los 7 tipos y a los 3,5 s (o con "Ir al arbolito") lleva a la pestaña del arbolito; al volver al día se ven los 7 vales.
@@ -71,7 +94,7 @@ Eran 24 en Encontrados (23 en el sorteo más la puerta impaciente). Imágenes pr
 - **ASMR** (`Headphones`): auriculares rosas; al tocarlos suena `pelotuda.mp3` y alternan los cuadros "vibrando" y "saltando con notas" hasta que termina. El audio venía en Ogg Opus con nombre .mp3: se pasó a mp3 de verdad.
 - **Gato baile** (`DancingCat`): gato blanco sentado (`gato_blanco.webp`, de `gato.jpg`); al tocarlo se cambia por `gato_baile.gif` 10 s (dos vueltas del GIF).
 - **Le chupa** (`Capybara`): carpincho echado que pestañea (a veces lento, con sueño) y el mate en la otra punta (4/12: sin el hueco blanco entre la bombilla y el pecho). Se lo da tocando o arrastrando el mate: suena `le_chupa.mp3` y toma (cuadros de `tomando.png`) unos 5 s; después el mate vuelve.
-- **Oscar** (`Sheep`): oveja de boina azul y bufanda a cuadros negra y rosa, **dibujada en vectores** (4/12, `art/SheepArt.kt`; las tiras de antes no le gustaban a la persona a cargo y se borraron). Pasea libre moviendo las patas, cada tanto crece una matita, baja la cabeza, arranca pasto, sube con el pasto en la boca y mastica; pestañea y la punta de la bufanda se bambolea. Al tocarla suena `oscar.mp3` y se pone contenta (ojitos en arco, sonrisa abierta y saltitos) hasta que termina; no mueve la boca como si hablara (pedido de la persona a cargo, 4/12). Colores `sheep*`, `beret*`, `scarf*` y `grass*` en `EggPalette`.
+- **Oscar** (`Sheep`): oveja de boina azul y bufanda a cuadros negra y rosa, con hojas dibujadas por la persona a cargo (15/12, `scripts/preparar_easter_eggs_v2.py oscar_camina oscar_come oscar_contento`). Pasea libre y cada tanto baja la cabeza, arranca pasto, sube con el pasto en la boca y mastica. Al tocarla suena `oscar.mp3` y se pone contenta (ojitos en arco, sonrisa abierta y saltitos) hasta que termina; no mueve la boca como si hablara (pedido de la persona a cargo, 4/12).
 - **Pedrope** (`Raccoon`): mapache que pasea libre y cada tanto se sienta (y a veces ladea la cabeza). En la punta, el equipo de música: al tocarlo suena `pedrope.mp3`, Pedro se cambia por el GIF en el círculo (`pedro_baile.webp`, sin el fondo negro y más liviano) y la pantalla se llena de luces de boliche (`DiscoOverlay`, efecto de pantalla completa como la lluvia; en la mini pantalla queda dentro del marco). Tocar el parlante otra vez lo corta; si el escenario desaparece, las luces se apagan.
 - **Piano** (`Piano`): una octava de do a do con sostenidos (8 blancas, 5 negras), dibujado, con Do Re Mi… escrito en las blancas. Cada tecla suena al apoyarla (sonido sintetizado `SoundEffect.Piano*`, respeta el silencio) y se pueden tocar varias a la vez. Tutorial (4/12): "We Wish You a Merry Christmas" nota a nota (do fa fa sol fa mi re re re sol sol la sol fa mi do do la la si♭ la sol fa re do re sol mi fa). La próxima tecla se prende verde y avanza al tocarla; una equivocada suena pero no avanza. Al terminar suena la fanfarria del código y caen los papelitos (`CelebrationOverlay`, ahora en `ui/components/`, efecto de pantalla completa `EggEffects.onConfetti`); a los 3,5 s vuelve a empezar. Lógica en `domain/minigames/PianoLesson.kt` (con test).
 - **Planta** (`Sunflower`): girasol que baila contento y una regadera. Al llevarla encima (arrastrando o tocando) la inclina, riega, y el girasol se preocupa, llora y se marchita. Queda marchito hasta la próxima apertura (en la mini pantalla, "Otra vez" lo revive). Sin sonido (no se pidió).
@@ -164,13 +187,13 @@ Eran 24 en Encontrados (23 en el sorteo más la puerta impaciente). Imágenes pr
 - Frases: ocultas por ahora. `AdventDay.phrase` es opcional y se sacó de `calendario.json`; si se vuelve a poner `"phrase"` en un día, aparece arriba de la pista (y en el Tester).
 
 ## Reglas implementadas (Paso 4)
-- Configurable en la pantalla "Avisos" (campanita del calendario): prender/apagar y hora del aviso (por defecto 00:00). Las puertas siempre se habilitan a las 00:00; la hora solo mueve el aviso. Se guarda en `app_settings.json`.
+- Configurable en Ajustes, sección "Avisos" (menú hamburguesa): prender/apagar y hora del aviso (por defecto 00:00). Las puertas siempre se habilitan a las 00:00; la hora solo mueve el aviso. Se guarda en `app_settings.json`.
 - Una sola alarma a la vez: el próximo aviso (`UnlockPolicy.nextReminder`). Al sonar avisa (si los avisos siguen prendidos y la puerta ya está habilitada) y programa la siguiente; después del aviso de la 24 no queda ninguna. Con los avisos apagados no hay alarma.
 - `notifications/ReminderController.kt` decide qué programar y reprograma solo al cambiar los ajustes; los receptores trabajan fuera del hilo principal con `goAsync`.
 - Se reprograma al abrir la app, al reiniciar el celular, al cambiar hora o zona y al actualizar la app (`notifications/RescheduleReceiver.kt`).
 - Alarma exacta con `USE_EXACT_ALARM` (Android 13+) o `SCHEDULE_EXACT_ALARM` (12); si el sistema no la permite, una aproximada que igual despierta al celular.
 - Siempre usa el reloj real, aunque el Tester simule otro día. El Tester tiene "Probar aviso en 10 segundos".
-- Permiso de avisos (Android 13+): tarjeta en el calendario mientras falten puertas y los avisos estén prendidos, y aviso en la pantalla "Avisos"; la primera vez pide el permiso y después abre los ajustes. "Ahora no" la oculta para siempre.
+- Permiso de avisos (Android 13+): tarjeta en el calendario mientras falten puertas y los avisos estén prendidos, y aviso en Ajustes; la primera vez pide el permiso y después abre los ajustes. "Ahora no" la oculta para siempre.
 - Verificado en el emulador (Android 15): alarma exacta para el 1/12 00:00, aviso de prueba recibido y alarma reprogramada después de reiniciar.
 
 ## Cómo cargar el contenido real
@@ -186,7 +209,7 @@ Eran 24 en Encontrados (23 en el sorteo más la puerta impaciente). Imágenes pr
 - Cajitas cuadradas tipo calendario de regalo (referencia local en `ejemplos de estilo/`, fuera de Git): papel rojo, verde y blanco alternado, motivo suave (nieve, rayas, estrellitas), número arriba a la izquierda.
 - Estado por detalle: bloqueada = apagada; abierta = esquina doblada; revelada = cinta dorada con moño.
 - Formas rectas con esquinas apenas suavizadas; las curvas quedan en detalles (guirnalda, moño). Títulos en Fraunces (OFL, licencia en `assets/licenses/`).
-- Colores en `ui/theme/Color.kt` (Material) y `ui/theme/DoorColors.kt` (cajitas).
+- Colores en `ui/theme/Color.kt`.
 
 ## Decidido por la persona a cargo
 - Revelación por etapas: al abrir la puerta se ven **la pista y la caja de vales**. **El dibujo se revela con el código del día**, todos los días.

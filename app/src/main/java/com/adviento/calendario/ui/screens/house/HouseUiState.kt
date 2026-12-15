@@ -9,8 +9,12 @@ import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.model.house.RoomId
+import com.adviento.calendario.model.house.RoomSize
 
-enum class HousePanel { Furniture, Floor }
+enum class HousePanel { Furniture, Room }
+
+/** [resident] usando [kind]: lo que muestra la ventanita. */
+data class FurnitureInUse(val kind: FurnitureKind, val resident: Resident)
 
 /** Los habitantes del ambiente que se ve y cuál está elegido. */
 data class ResidentsUiState(
@@ -29,7 +33,11 @@ data class HouseUiState(
     val selectedId: Long? = null,
     val panel: HousePanel = HousePanel.Furniture,
     @StringRes val notice: Int? = null,
+    /** Quién está usando qué, si la ventanita está abierta. */
+    val using: FurnitureInUse? = null,
 ) {
+    val roomSize: RoomSize get() = house.sizeOf(room)
+
     val floor: FloorStyle get() = house.floorOf(room)
 
     /** Los muebles de este ambiente, en el orden en que se dibujan. */

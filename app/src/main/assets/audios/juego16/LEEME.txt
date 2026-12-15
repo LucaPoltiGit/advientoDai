@@ -1,2 +1,2 @@
-Sonidos del juego del 16. Cada archivo se llama como dice docs/juego-16/sonidos.md (mp3, ogg o wav).
+Sonidos del juego del 16. Cada archivo se llama como dice docs/faltantes.md (punto 6) (mp3, ogg o wav).
 Si falta uno, suena un reemplazo sintetizado o nada. No hace falta tocar código para sumarlos.

@@ -20,7 +20,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +57,8 @@ fun SadCatEgg(playClip: ClipPlayer, onFound: () -> Unit, modifier: Modifier = Mo
     val fill = remember { Animatable(0f) }
     val walk = remember { Animatable(0f) }
     var started by remember { mutableStateOf(false) }
-    var gone by rememberSaveable { mutableStateOf(false) }
+    // Sin guardar, como el plato: al cambiar de pestaña vuelve todo al principio, con el gatito en su lugar.
+    var gone by remember { mutableStateOf(false) }
     val session = remember { arrayOfNulls<ClipSession>(1) }
     DisposableEffect(Unit) { onDispose { session[0]?.stop() } }
 

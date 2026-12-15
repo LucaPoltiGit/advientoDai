@@ -59,6 +59,26 @@ class PachinkoTest {
     }
 
     @Test
+    fun `soltada en el borde no cae siempre derecho al casillero de ese costado`() {
+        val board = PachinkoBoard()
+        for (startX in listOf(0f, board.width)) {
+            val landed = (0 until 200).map { seed ->
+                val drop = PachinkoDrop(board, startX, kotlin.random.Random(seed))
+                var time = 0f
+                while (drop.ball.landedSlot == null && time < 20f) {
+                    drop.update(1f / 60f)
+                    time += 1f / 60f
+                }
+                checkNotNull(drop.ball.landedSlot) { "semilla $seed" }
+            }
+            val sameSide = landed.count { it == board.slotAt(startX) }
+            println("borde $startX: ${landed.groupingBy { it }.eachCount().toSortedMap()}")
+            assertTrue("desde $startX cayeron $sameSide de 200 derecho", sameSide < 120)
+            assertTrue(landed.toSet().size >= 3)
+        }
+    }
+
+    @Test
     fun `los premios son de los niveles abiertos y no se repiten los ganados`() {
         val progress = GameProgress(furniture = listOf(com.adviento.calendario.model.house.FurnitureKind.Bed))
         val pool = GameRules.prizePool(progress, listOf(16, 17))

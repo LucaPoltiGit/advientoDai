@@ -14,8 +14,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -39,19 +42,18 @@ import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.screens.game.LevelEntry
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.GameMenuColors
-import com.adviento.calendario.ui.theme.LocalDoorColors
+import com.adviento.calendario.ui.theme.AdvientoThemeExtras
 import com.adviento.calendario.ui.theme.Spacing
 
 private val BoxShape = RoundedCornerShape(6.dp)
 
 /**
  * Un nivel como cajita del calendario: el número arriba a la izquierda y abajo sus 3 monedas.
- * Cerrada se ve apagada con el día en que se abre; ganada lleva la cinta dorada. Un nivel recién
- * habilitado brilla.
+ * Cerrada se ve apagada y con candado; ganada lleva la cinta dorada. Un nivel recién habilitado brilla.
  */
 @Composable
 fun LevelBox(level: LevelEntry, onPlay: () -> Unit, modifier: Modifier = Modifier) {
-    val doors = LocalDoorColors.current
+    val doors = AdvientoThemeExtras.doorColors
     val (paper, ink) = when (level.day % 3) {
         0 -> doors.red to doors.onRed
         1 -> doors.green to doors.onGreen
@@ -74,29 +76,30 @@ fun LevelBox(level: LevelEntry, onPlay: () -> Unit, modifier: Modifier = Modifie
             .aspectRatio(1f)
             .then(if (glow > 0f) Modifier.border(3.dp, GameMenuColors.freshGlow.copy(alpha = glow), BoxShape) else Modifier)
             .background(if (level.unlocked) paper else GameMenuColors.lockedBox, BoxShape)
+            .border(1.5.dp, GameMenuColors.boxEdge, BoxShape)
             .then(if (level.unlocked) Modifier.clickable(role = Role.Button, onClick = onPlay) else Modifier)
             .semantics(mergeDescendants = true) { contentDescription = description },
     ) {
         if (level.won) Ribbon(doors.ribbon, Modifier.matchParentSize())
         Text(
             level.day.toString(),
-            Modifier.align(Alignment.TopStart).padding(Spacing.sm),
-            style = MaterialTheme.typography.headlineSmall,
+            Modifier.align(Alignment.TopStart).padding(horizontal = 6.dp, vertical = 2.dp),
+            style = MaterialTheme.typography.titleLarge,
             color = if (level.unlocked) ink else GameMenuColors.lockedInk,
         )
         if (level.unlocked) {
             Row(
-                Modifier.align(Alignment.BottomCenter).padding(bottom = Spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                repeat(PlatformerLevels.COINS_PER_LEVEL) { CoinIcon(full = it < level.coins, size = 16.dp) }
+                repeat(PlatformerLevels.COINS_PER_LEVEL) { CoinIcon(full = it < level.coins, size = 13.dp) }
             }
         } else {
-            Text(
-                stringResource(R.string.game_level_opens, level.day),
-                Modifier.align(Alignment.BottomCenter).padding(Spacing.xs),
-                style = MaterialTheme.typography.labelSmall,
-                color = GameMenuColors.lockedInk,
+            Icon(
+                painterResource(R.drawable.ic_lock),
+                contentDescription = null,
+                Modifier.align(Alignment.BottomEnd).padding(5.dp).size(16.dp),
+                tint = GameMenuColors.lockedInk,
             )
         }
     }
@@ -126,9 +129,9 @@ private fun freshPulse(): Float {
 private fun LevelBoxPreview() {
     AdvientoTheme {
         Row(Modifier.background(GameMenuColors.nightTop).padding(Spacing.md), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-            LevelBox(LevelEntry(16, unlocked = true, won = true, coins = 2, fresh = false), {}, Modifier.width(96.dp))
-            LevelBox(LevelEntry(17, unlocked = true, won = false, coins = 0, fresh = true), {}, Modifier.width(96.dp))
-            LevelBox(LevelEntry(18, unlocked = false, won = false, coins = 0, fresh = false), {}, Modifier.width(96.dp))
+            LevelBox(LevelEntry(16, unlocked = true, won = true, coins = 2, fresh = false), {}, Modifier.width(60.dp))
+            LevelBox(LevelEntry(17, unlocked = true, won = false, coins = 0, fresh = true), {}, Modifier.width(60.dp))
+            LevelBox(LevelEntry(18, unlocked = false, won = false, coins = 0, fresh = false), {}, Modifier.width(60.dp))
         }
     }
 }

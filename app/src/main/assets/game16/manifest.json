@@ -914,6 +914,18 @@
     159
    ]
   },
+  "coin": {
+   "asset": "game16/objects/coin.webp",
+   "frames": 6,
+   "frameWidth": 111,
+   "frameHeight": 111,
+   "box": [
+    0,
+    0,
+    111,
+    111
+   ]
+  },
   "fx_jump": {
    "asset": "game16/objects/fx_jump.webp",
    "frames": 4,

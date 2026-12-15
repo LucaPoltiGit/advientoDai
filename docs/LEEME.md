@@ -4,6 +4,7 @@
 |---|---|
 | `estado-y-decisiones.md` | **El principal.** Cómo está la app hoy, reglas implementadas y decisiones. Claude lo lee en cada sesión. |
 | `normas-arquitectura.md` | Normas de código y de carpetas. Claude lo lee en cada sesión. |
+| `faltantes.md` | **Para completar vos:** pendientes en orden, prompts de imágenes, sonidos y easter eggs que faltan. Claude lee ahí las respuestas. |
 | `historial.md` | Qué se hizo en cada sesión, con fecha (la más nueva arriba). |
 | `juego-16/lista-de-imagenes.md` | Juego del 16: todo lo que hay que dibujar (personajes, escenarios, casa y muebles) con prompts de ejemplo. |
 | `juego-16/prompts-escenario.md` | Juego del 16: prompts listos para pegar de fondos, bloques, decoraciones, objetos y efectos. |

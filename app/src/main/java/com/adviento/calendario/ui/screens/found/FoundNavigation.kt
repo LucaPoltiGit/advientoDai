@@ -11,11 +11,11 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 
 @Composable
-fun FoundNavigation(container: AppContainer) {
+fun FoundNavigation(container: AppContainer, onOpenMenu: () -> Unit) {
     val viewModel: FoundViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
-                FoundViewModel(container.easterEggRepository, container.contentRepository, container.calendar.progressRepository)
+                FoundViewModel(container.easterEggRepository)
             }
         },
     )
@@ -23,6 +23,7 @@ fun FoundNavigation(container: AppContainer) {
     val scope = rememberCoroutineScope()
     FoundScreen(
         uiState = uiState,
+        onOpenMenu = onOpenMenu,
         playClip = container.clipPlayer,
         onSound = { effect -> scope.launch { container.appSound.play(effect) } },
     )

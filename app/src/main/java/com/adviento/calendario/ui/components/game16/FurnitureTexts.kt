@@ -34,4 +34,5 @@ val FurnitureKind.label: Int
         FurnitureKind.Pool -> R.string.house_furniture_pool
         FurnitureKind.Lounger -> R.string.house_furniture_lounger
         FurnitureKind.Counter -> R.string.house_furniture_counter
+        FurnitureKind.ChristmasTree -> R.string.house_furniture_christmas_tree
     }

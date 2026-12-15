@@ -39,6 +39,7 @@ import com.adviento.calendario.domain.tree.TreeGeometry
 import com.adviento.calendario.model.GarlandWidth
 import com.adviento.calendario.model.TreeItem
 import com.adviento.calendario.model.TreePoint
+import com.adviento.calendario.ui.components.MenuButton
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.screens.tree.components.NewKitDialog
@@ -48,12 +49,13 @@ import com.adviento.calendario.ui.screens.tree.components.ToolPanelState
 import com.adviento.calendario.ui.screens.tree.components.TreeBackdrop
 import com.adviento.calendario.ui.screens.tree.components.TreeCanvas
 import com.adviento.calendario.ui.screens.tree.components.TreeToolPanel
-import com.adviento.calendario.ui.screens.tree.components.rememberOrnamentBitmaps
+import com.adviento.calendario.ui.components.tree.rememberOrnamentBitmaps
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 import com.adviento.calendario.ui.theme.TreeColors
 
 class TreeActions(
+    val onOpenMenu: () -> Unit,
     val onToolSelected: (TreeTool) -> Unit,
     val onOrnamentSelected: (String) -> Unit,
     val onGarlandColorSelected: (Int) -> Unit,
@@ -185,10 +187,11 @@ private fun TreeHeader(state: TreeUiState.Ready, actions: TreeActions, ink: Colo
         checkedContainerColor = ink.copy(alpha = 0.14f),
     )
     Row(
-        modifier.fillMaxWidth().padding(start = Spacing.md, end = Spacing.xs, top = Spacing.xs),
+        modifier.fillMaxWidth().padding(horizontal = Spacing.xs).padding(top = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.xxs),
     ) {
+        MenuButton(actions.onOpenMenu, tint = ink)
         Text(
             stringResource(R.string.tree_title),
             style = MaterialTheme.typography.headlineMedium,
@@ -252,7 +255,7 @@ private fun TreeScreenPreview() {
                 newKits = emptyList(),
                 saveFailed = false,
             ),
-            actions = TreeActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {}),
+            actions = TreeActions({}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {}),
         )
     }
 }

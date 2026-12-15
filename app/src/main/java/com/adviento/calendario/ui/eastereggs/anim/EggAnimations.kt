@@ -28,6 +28,15 @@ object EggAnimations {
     /** Auriculares (ASMR): quietos, vibrando y saltando con notas. */
     val Headphones = SpriteSheet("$FOLDER/auris.webp", frames = 3, frameWidth = 232, frameHeight = 220, fps = 5, facesRight = true, smooth = true)
 
+    /** Oscar, la oveja, caminando: 8 cuadros. Las tres tiras tienen la misma caja, así no se corre al cambiar. */
+    val SheepWalk = SpriteSheet("$FOLDER/oscar_camina.webp", frames = 8, frameWidth = 240, frameHeight = 220, fps = 8, facesRight = true, smooth = true)
+
+    /** Oscar comiendo: 0 parado, 1 se agacha, 2 arranca pasto, 3 sube, 4 a 6 mastica, 7 parado. */
+    val SheepGraze = SpriteSheet("$FOLDER/oscar_come.webp", frames = 8, frameWidth = 240, frameHeight = 220, fps = 3, facesRight = true, smooth = true)
+
+    /** Oscar contento: 0 parado, 1 toma envión, 2 a 5 salta, 6 y 7 cae parado. */
+    val SheepHappy = SpriteSheet("$FOLDER/oscar_contento.webp", frames = 8, frameWidth = 240, frameHeight = 220, fps = 9, facesRight = true, smooth = true)
+
     /** Carpincho: 0 descansando, 1 ojos cerrados (pestañeo), 2 a 4 tomando mate. */
     val Capybara = SpriteSheet("$FOLDER/carpincho.webp", frames = 5, frameWidth = 304, frameHeight = 200, fps = 3, facesRight = true, smooth = true)
 

@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.map
 fun CalendarNavigation(
     container: AppContainer,
     onOpenDay: (Int) -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenMenu: () -> Unit,
     onOpenTester: (() -> Unit)?,
 ) {
     val viewModel: CalendarViewModel = viewModel(
@@ -55,7 +55,7 @@ fun CalendarNavigation(
             onDoorOpening = viewModel::onDoorOpening,
             onNoticeDismissed = viewModel::onNoticeDismissed,
             onSoundToggled = viewModel::onSoundToggled,
-            onOpenSettings = onOpenSettings,
+            onOpenMenu = onOpenMenu,
             onOpenTester = onOpenTester,
             onEnableNotifications = permission.request,
             onDismissNotificationPrompt = viewModel::onNotificationPromptDismissed,

@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -40,6 +42,7 @@ import com.adviento.calendario.ui.screens.platformer.components.CharacterPicker
 import com.adviento.calendario.ui.screens.platformer.components.GameCanvas
 import com.adviento.calendario.ui.screens.platformer.components.GameControls
 import com.adviento.calendario.ui.components.game16.drawCoinIcon
+import com.adviento.calendario.ui.components.game16.rememberCoinImage
 import com.adviento.calendario.ui.screens.platformer.components.drawHeartArt
 import com.adviento.calendario.ui.screens.platformer.components.keyboardControls
 import com.adviento.calendario.ui.theme.PlatformerColors
@@ -60,6 +63,7 @@ data class PlatformerActions(
     val onRestart: () -> Unit = {},
     val onChangeCharacter: () -> Unit = {},
     val onExit: () -> Unit = {},
+    val onOpenMachine: () -> Unit = {},
 )
 
 /** Segundos de festejo antes de mostrar el cartel de nivel terminado. */
@@ -165,6 +169,7 @@ private fun GameHud(
 private fun CoinCounter(collected: List<Boolean>, modifier: Modifier = Modifier) {
     if (collected.isEmpty()) return
     val count = collected.count { it }
+    val coin = rememberCoinImage()
     val label = pluralStringResource(R.plurals.platformer_coins, count, count, collected.size)
     Canvas(
         modifier
@@ -173,7 +178,7 @@ private fun CoinCounter(collected: List<Boolean>, modifier: Modifier = Modifier)
     ) {
         val s = size.height * 0.75f
         collected.forEachIndexed { i, got ->
-            drawCoinIcon(Offset(s * 0.6f + i * s * 1.3f, size.height / 2), s, got)
+            drawCoinIcon(coin, Offset(s * 0.6f + i * s * 1.3f, size.height / 2), s, got)
         }
     }
 }
@@ -214,9 +219,10 @@ private fun WinCard(coins: Int, actions: PlatformerActions, modifier: Modifier =
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Button(onClick = actions.onRestart) { Text(stringResource(R.string.platformer_play_again)) }
-            TextButton(onClick = actions.onChangeCharacter) { Text(stringResource(R.string.platformer_change_character)) }
-            TextButton(onClick = actions.onExit) { Text(stringResource(R.string.platformer_exit)) }
+            val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            Button(onClick = actions.onOpenMachine, modifier = button) { Text(stringResource(R.string.platformer_go_machine)) }
+            OutlinedButton(onClick = actions.onRestart, modifier = button) { Text(stringResource(R.string.platformer_play_again)) }
+            OutlinedButton(onClick = actions.onExit, modifier = button) { Text(stringResource(R.string.platformer_go_menu)) }
         }
     }
 }

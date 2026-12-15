@@ -4,7 +4,7 @@ import com.adviento.calendario.domain.game16.GameSound
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.Resident
 
-/** Qué suena cuando alguien usa un mueble. */
+/** Qué suena cuando se abre la animación de alguien usando un mueble. */
 object HouseSoundCues {
 
     private val sleepy = setOf(

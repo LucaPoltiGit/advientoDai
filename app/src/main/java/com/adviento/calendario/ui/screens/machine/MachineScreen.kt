@@ -39,7 +39,10 @@ import com.adviento.calendario.R
 import com.adviento.calendario.domain.game16.PachinkoBoard
 import com.adviento.calendario.model.house.Facing
 import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.TreeState
 import com.adviento.calendario.ui.components.game16.CoinIcon
+import com.adviento.calendario.ui.components.game16.rememberCoinImage
+import com.adviento.calendario.ui.components.tree.rememberDecoratedTree
 import com.adviento.calendario.ui.components.game16.FurnitureView
 import com.adviento.calendario.ui.components.game16.HouseArt
 import com.adviento.calendario.ui.components.game16.label
@@ -71,6 +74,8 @@ fun MachineScreen(
     board: PachinkoBoard,
     actions: MachineActions,
     modifier: Modifier = Modifier,
+    /** El arbolito decorado, para mostrarlo como premio. */
+    tree: TreeState? = null,
 ) {
     val onFrame by rememberUpdatedState(actions.onFrame)
     LaunchedEffect(Unit) {
@@ -82,7 +87,9 @@ fun MachineScreen(
         }
     }
     val views = remember(uiState.slots) { uiState.slots.map { FurnitureView(it, Facing.Front) }.toSet() }
-    val art = rememberHouseArt(views)
+    val showsTree = FurnitureKind.ChristmasTree in uiState.slots
+    val art = rememberHouseArt(views, rememberDecoratedTree(tree.takeIf { showsTree }))
+    val coin = rememberCoinImage()
     Row(
         modifier
             .fillMaxSize()
@@ -91,7 +98,7 @@ fun MachineScreen(
         horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
         Controls(uiState, actions, Modifier.weight(1f).fillMaxHeight())
-        MachineBoard(uiState, board, art, actions.onDrop, Modifier.fillMaxHeight())
+        MachineBoard(uiState, board, art, coin, actions.onDrop, Modifier.fillMaxHeight())
         Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
             val won = uiState.phase as? MachinePhase.Won
             if (won != null) WonCard(won.kind, art, actions)

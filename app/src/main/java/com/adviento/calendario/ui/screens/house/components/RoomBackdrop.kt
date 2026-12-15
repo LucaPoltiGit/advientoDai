@@ -2,6 +2,7 @@ package com.adviento.calendario.ui.screens.house.components
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -19,29 +20,29 @@ fun DrawScope.drawRoomBackdrop(geometry: RoomGeometry) {
         drawRoundRect(HouseColors.frame, outer, outerSize, CornerRadius(g.frame * 0.4f))
     }
     drawRect(HouseColors.slab, Offset(g.left - g.frame, g.floorBottom), Size(outerSize.width, g.frame * 0.6f))
-    clipRect(g.left, g.wallTop, g.right, g.floorTop) { drawWall(g) }
+    clipRect(g.left, g.wallTop, g.right, g.floorTop) { drawWall(g.room, g.wall, g.cell) }
 }
 
-private fun DrawScope.drawWall(g: RoomGeometry) {
-    val wall = g.wall
-    when (g.room) {
+/** La pared del fondo de [room] llenando [wall]; [cell] es lo que mide una celda, para los dibujos. */
+fun DrawScope.drawWall(room: RoomId, wall: Rect, cell: Float) {
+    when (room) {
         RoomId.Bedroom -> {
             drawRect(HouseColors.bedroomWall, wall.topLeft, wall.size)
-            var x = wall.left + g.cell * 0.25f
+            var x = wall.left + cell * 0.25f
             while (x < wall.right) {
-                drawRect(HouseColors.bedroomStripe, Offset(x, wall.top), Size(g.cell * 0.22f, wall.height))
-                x += g.cell * 0.6f
+                drawRect(HouseColors.bedroomStripe, Offset(x, wall.top), Size(cell * 0.22f, wall.height))
+                x += cell * 0.6f
             }
         }
         RoomId.Living -> {
             drawRect(HouseColors.livingWall, wall.topLeft, wall.size)
-            val step = g.cell * 0.55f
+            val step = cell * 0.55f
             var row = 0
             var y = wall.top + step / 2
             while (y < wall.bottom) {
                 var x = wall.left + step / 2 + if (row % 2 == 1) step / 2 else 0f
                 while (x < wall.right) {
-                    drawCircle(HouseColors.livingDot, g.cell * 0.05f, Offset(x, y))
+                    drawCircle(HouseColors.livingDot, cell * 0.05f, Offset(x, y))
                     x += step
                 }
                 y += step
@@ -52,11 +53,11 @@ private fun DrawScope.drawWall(g: RoomGeometry) {
             drawRect(HouseColors.studyWall, wall.topLeft, wall.size)
             val wainscot = wall.bottom - wall.height * 0.36f
             drawRect(HouseColors.studyPanel, Offset(wall.left, wainscot), Size(wall.width, wall.bottom - wainscot))
-            drawLine(HouseColors.baseboard, Offset(wall.left, wainscot), Offset(wall.right, wainscot), g.cell * 0.06f)
+            drawLine(HouseColors.baseboard, Offset(wall.left, wainscot), Offset(wall.right, wainscot), cell * 0.06f)
         }
         RoomId.Bathroom -> {
             drawRect(HouseColors.bathroomWall, wall.topLeft, wall.size)
-            val step = g.cell * 0.42f
+            val step = cell * 0.42f
             var y = wall.bottom
             while (y > wall.top) {
                 drawLine(HouseColors.bathroomGrout, Offset(wall.left, y), Offset(wall.right, y), 2f)
@@ -70,25 +71,25 @@ private fun DrawScope.drawWall(g: RoomGeometry) {
         }
         RoomId.Yard -> {
             drawRect(Brush.verticalGradient(listOf(HouseColors.skyTop, HouseColors.skyBottom), wall.top, wall.bottom), wall.topLeft, wall.size)
-            drawFence(g)
+            drawFence(wall, cell)
             return
         }
     }
-    val board = g.cell * 0.16f
+    val board = cell * 0.16f
     drawRect(HouseColors.baseboard, Offset(wall.left, wall.bottom - board), Size(wall.width, board))
     drawRect(HouseColors.baseboardShade, Offset(wall.left, wall.bottom - board * 0.25f), Size(wall.width, board * 0.25f))
 }
 
 /** Cerca de tablitas al fondo del patio. */
-private fun DrawScope.drawFence(g: RoomGeometry) {
-    val top = g.floorTop - g.cell * 1.1f
-    val rail = g.cell * 0.12f
-    drawRect(HouseColors.fenceShade, Offset(g.left, top + g.cell * 0.3f), Size(g.right - g.left, rail))
-    drawRect(HouseColors.fenceShade, Offset(g.left, g.floorTop - g.cell * 0.35f), Size(g.right - g.left, rail))
-    val picket = g.cell * 0.26f
-    var x = g.left + g.cell * 0.05f
-    while (x < g.right) {
-        drawRoundRect(HouseColors.fence, Offset(x, top), Size(picket, g.floorTop - top), CornerRadius(picket / 2))
+private fun DrawScope.drawFence(wall: Rect, cell: Float) {
+    val top = wall.bottom - cell * 1.1f
+    val rail = cell * 0.12f
+    drawRect(HouseColors.fenceShade, Offset(wall.left, top + cell * 0.3f), Size(wall.right - wall.left, rail))
+    drawRect(HouseColors.fenceShade, Offset(wall.left, wall.bottom - cell * 0.35f), Size(wall.right - wall.left, rail))
+    val picket = cell * 0.26f
+    var x = wall.left + cell * 0.05f
+    while (x < wall.right) {
+        drawRoundRect(HouseColors.fence, Offset(x, top), Size(picket, wall.bottom - top), CornerRadius(picket / 2))
         x += picket * 1.45f
     }
 }

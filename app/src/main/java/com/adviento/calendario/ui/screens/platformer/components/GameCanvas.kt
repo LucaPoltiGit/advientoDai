@@ -89,7 +89,7 @@ private fun DrawScope.drawObjects(
     reducedMotion: Boolean,
 ) {
     val u = camera.unit
-    for (c in s.coins) drawCoin(camera.sx(c.x.toFloat()), camera.sy(c.y.toFloat()), u, s.time, c.collectedAt, reducedMotion)
+    for (c in s.coins) drawCoin(objects["coin"]?.bitmap, camera.sx(c.x.toFloat()), camera.sy(c.y.toFloat()), u, s.time, c.collectedAt, reducedMotion)
     drawGoalArt(objects, camera.sx(level.goal.x.toFloat()), camera.sy(level.goal.y - 1f), u, s.time, s.wonTime)
     for (cp in s.checkpoints) drawCheckpointArt(objects, cp, camera.sx(cp.x.toFloat()), camera.sy(cp.y + 1f), u, s.time)
     for (b in s.buttons) drawButtonArt(objects, camera.sx(b.x.toFloat()), camera.sy(b.y.toFloat()), u, b.color, b.pressed)

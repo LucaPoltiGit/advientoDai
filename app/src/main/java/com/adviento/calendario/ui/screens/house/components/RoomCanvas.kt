@@ -9,14 +9,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Constraints
 import com.adviento.calendario.domain.house.Cell
-import com.adviento.calendario.domain.house.HouseResidents
-import com.adviento.calendario.domain.house.ResidentBubble
 import com.adviento.calendario.domain.house.ResidentSnapshot
 import com.adviento.calendario.domain.platformer.PlatformerCharacter
 import com.adviento.calendario.model.house.Resident
@@ -38,6 +32,7 @@ import com.adviento.calendario.domain.house.HouseRules
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
+import com.adviento.calendario.model.house.RoomSize
 import com.adviento.calendario.ui.theme.HouseColors
 import kotlin.math.roundToInt
 import com.adviento.calendario.ui.components.game16.HouseArt
@@ -46,7 +41,8 @@ import com.adviento.calendario.ui.components.game16.HouseArt
 private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: Int, val point: Offset, val x: Int, val y: Int, val fits: Boolean)
 
 /**
- * Un ambiente de la casa con sus muebles. Tocar un mueble lo elige (tocar el piso lo suelta);
+ * Un ambiente de la casa con sus muebles. Sin ningún habitante elegido, tocar un mueble lo elige (para girarlo
+ * o guardarlo) y tocar el piso lo suelta; con uno elegido, lo manda a usarlo o a caminar ([RoomResidents]);
  * arrastrarlo lo mueve por la cuadrícula: el lugar se pinta de verde si entra y de rojo si no.
  * Arrastrar el piso (o la pared) corre el ambiente de costado ([scroll], en px); un mueble arrastrado
  * contra un borde también lo corre.
@@ -54,6 +50,7 @@ private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: In
 @Composable
 fun RoomCanvas(
     room: RoomId,
+    roomSize: RoomSize,
     floor: FloorStyle,
     placements: List<PlacedFurniture>,
     selectedId: Long?,
@@ -69,10 +66,6 @@ fun RoomCanvas(
 ) {
     var drag by remember { mutableStateOf<Drag?>(null) }
     val currentResidents by rememberUpdatedState(residents)
-    val measurer = rememberTextMeasurer()
-    val bubbleStyle = MaterialTheme.typography.bodyMedium.copy(color = HouseColors.bubbleText)
-    // El texto de cada globito que se ve, ya resuelto.
-    val bubbleTexts = residents.residents.mapNotNull { r -> r.bubble?.let { r.resident to stringResource(it.text(r.resident)) } }.toMap()
     var panning by remember { mutableStateOf(false) }
     val items by rememberUpdatedState(placements)
     val currentFits by rememberUpdatedState(fits)
@@ -82,9 +75,9 @@ fun RoomCanvas(
         modifier
             .clipToBounds()
             .semantics { this.contentDescription = contentDescription }
-            .pointerInput(room) {
+            .pointerInput(room, roomSize) {
                 detectTapGestures { point ->
-                    val geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                    val geometry = RoomGeometry(size.toSize(), room, roomSize, currentScroll)
                     val layer = currentResidents
                     val resident = layer.residents.sortedByDescending { it.y }.firstOrNull { geometry.residentBounds(it).contains(point) }
                     when {
@@ -102,10 +95,10 @@ fun RoomCanvas(
                     }
                 }
             }
-            .pointerInput(room) {
+            .pointerInput(room, roomSize) {
                 detectDragGestures(
                     onDragStart = { point ->
-                        val geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                        val geometry = RoomGeometry(size.toSize(), room, roomSize, currentScroll)
                         val item = hit(geometry, items, art, point)
                         if (item == null) {
                             panning = true
@@ -118,13 +111,13 @@ fun RoomCanvas(
                     onDrag = { change, amount ->
                         if (panning) {
                             change.consume()
-                            val geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                            val geometry = RoomGeometry(size.toSize(), room, roomSize, currentScroll)
                             onScroll((currentScroll - amount.x).coerceIn(0f, geometry.maxScroll))
                             return@detectDragGestures
                         }
                         val current = drag ?: return@detectDragGestures
                         change.consume()
-                        var geometry = RoomGeometry(size.toSize(), room, currentScroll)
+                        var geometry = RoomGeometry(size.toSize(), room, roomSize, currentScroll)
                         val point = current.point + amount
                         val edge = size.width * EDGE_FRACTION
                         val push = when {
@@ -135,7 +128,7 @@ fun RoomCanvas(
                         if (push != 0f) {
                             val next = (currentScroll + push).coerceIn(0f, geometry.maxScroll)
                             onScroll(next)
-                            geometry = RoomGeometry(size.toSize(), room, next)
+                            geometry = RoomGeometry(size.toSize(), room, roomSize, next)
                         }
                         val (x, y) = snap(geometry, current, point)
                         drag = current.copy(point = point, x = x, y = y, fits = currentFits(current.item, x, y))
@@ -155,7 +148,7 @@ fun RoomCanvas(
                 )
             },
     ) {
-        val geometry = RoomGeometry(size, room, scroll)
+        val geometry = RoomGeometry(size, room, roomSize, scroll)
         drawRoomBackdrop(geometry)
         drawFloor(geometry, floor, art.floor(floor))
         val moving = drag
@@ -199,12 +192,6 @@ fun RoomCanvas(
                 style = Stroke(geometry.cell * 0.04f),
             )
         }
-        for (r in residents.residents) {
-            val text = bubbleTexts[r.resident] ?: continue
-            val layout = measurer.measure(text, bubbleStyle, constraints = Constraints(maxWidth = (geometry.cell * 4).toInt().coerceAtLeast(1)))
-            val limit = if (r.bubble is ResidentBubble.CantReach) HouseResidents.CANT_REACH_SECONDS else HouseResidents.USE_SECONDS
-            drawBubble(geometry, r, layout, limit)
-        }
         drawScrollBar(geometry)
     }
 }
@@ -245,7 +232,7 @@ private fun hit(geometry: RoomGeometry, items: List<PlacedFurniture>, art: House
 private fun snap(geometry: RoomGeometry, drag: Drag, point: Offset): Pair<Int, Int> {
     val (cx, cy) = geometry.cellAt(point)
     val f = HouseRules.footprint(drag.item)
-    val room = geometry.room
+    val room = geometry.roomSize
     val x = (cx - drag.grabX).coerceIn(0, room.columns - f.width)
     val y = RoomGeometry.rowFor(drag.item.kind, (cy - drag.grabY).coerceIn(0, room.rows - f.depth))
     return x to y
@@ -284,7 +271,7 @@ private fun DrawScope.drawShadow(spot: Rect) {
 }
 
 private fun DrawScope.drawGrid(geometry: RoomGeometry) {
-    val room = geometry.room
+    val room = geometry.roomSize
     for (x in 0..room.columns) {
         val px = geometry.left + x * geometry.cell
         drawLine(HouseColors.gridLine, Offset(px, geometry.floorTop), Offset(px, geometry.floorBottom), 2f)

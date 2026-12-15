@@ -9,12 +9,12 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 
 @Composable
-fun AlbumNavigation(container: AppContainer, onOpenDrawing: (Int) -> Unit) {
+fun AlbumNavigation(container: AppContainer, onOpenMenu: () -> Unit, onOpenDrawing: (Int) -> Unit) {
     val viewModel: AlbumViewModel = viewModel(
         factory = viewModelFactory {
             initializer { AlbumViewModel(container.contentRepository, container.calendar.progressRepository) }
         },
     )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    AlbumScreen(uiState, onOpenDrawing)
+    AlbumScreen(uiState, onOpenMenu, onOpenDrawing)
 }

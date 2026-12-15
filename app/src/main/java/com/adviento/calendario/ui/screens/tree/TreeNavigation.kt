@@ -9,7 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 
 @Composable
-fun TreeNavigation(container: AppContainer) {
+fun TreeNavigation(container: AppContainer, onOpenMenu: () -> Unit) {
     val viewModel: TreeViewModel = viewModel(
         factory = viewModelFactory {
             initializer {
@@ -25,6 +25,7 @@ fun TreeNavigation(container: AppContainer) {
     TreeScreen(
         uiState = uiState,
         actions = TreeActions(
+            onOpenMenu = onOpenMenu,
             onToolSelected = viewModel::onToolSelected,
             onOrnamentSelected = viewModel::onOrnamentSelected,
             onGarlandColorSelected = viewModel::onGarlandColorSelected,

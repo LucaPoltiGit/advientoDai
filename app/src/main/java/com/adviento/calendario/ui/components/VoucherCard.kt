@@ -156,7 +156,7 @@ private fun ClauseButton(ink: Color, onClick: () -> Unit) {
                 .border(1.5.dp, ink, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Text("!", style = MaterialTheme.typography.labelLarge, color = ink)
+            Text(stringResource(R.string.voucher_clause_mark), style = MaterialTheme.typography.labelLarge, color = ink)
         }
     }
 }

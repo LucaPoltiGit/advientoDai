@@ -5,15 +5,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 
 @Composable
 fun AdvientoTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    style: ThemeStyle = if (isSystemInDarkTheme()) ThemeStyle.Dark else ThemeStyle.Light,
     content: @Composable () -> Unit,
 ) {
-    CompositionLocalProvider(LocalDoorColors provides if (darkTheme) DarkDoorColors else LightDoorColors) {
+    CompositionLocalProvider(LocalThemeStyle provides style) {
         MaterialTheme(
-            colorScheme = if (darkTheme) DarkColors else LightColors,
+            colorScheme = style.scheme,
             typography = AdvientoTypography,
             shapes = AdvientoShapes,
             content = content,
@@ -21,10 +22,18 @@ fun AdvientoTheme(
     }
 }
 
+private val LocalThemeStyle = staticCompositionLocalOf { ThemeStyle.Light }
+
 /** Acceso a los colores propios del calendario que Material no cubre. */
 object AdvientoThemeExtras {
     val doorColors: DoorColors
         @Composable
         @ReadOnlyComposable
-        get() = LocalDoorColors.current
+        get() = LocalThemeStyle.current.doors
+
+    /** El tema que se está viendo. */
+    val style: ThemeStyle
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalThemeStyle.current
 }

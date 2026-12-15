@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adviento.calendario.domain.repository.AppSettingsRepository
 import com.adviento.calendario.model.AppSettings
+import com.adviento.calendario.model.AppTheme
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,6 +26,7 @@ class SettingsViewModel(private val settingsRepository: AppSettingsRepository) :
             minute = time.minute,
             permissionAsked = settings.notificationPermissionAsked,
             saveFailed = failed,
+            theme = settings.theme,
         ) as SettingsUiState
     }.catch { error ->
         if (error is IOException) emit(SettingsUiState.StorageError) else throw error
@@ -33,6 +35,8 @@ class SettingsViewModel(private val settingsRepository: AppSettingsRepository) :
     fun onNotificationsEnabledChanged(enabled: Boolean) = update { it.copy(notificationsEnabled = enabled) }
 
     fun onReminderTimeChanged(hour: Int, minute: Int) = update { it.copy(reminderMinuteOfDay = hour * 60 + minute) }
+
+    fun onThemeSelected(theme: AppTheme) = update { it.copy(theme = theme) }
 
     fun onNotificationPermissionRequested() = update { it.copy(notificationPermissionAsked = true) }
 

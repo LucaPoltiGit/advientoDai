@@ -11,6 +11,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -23,6 +25,7 @@ import com.adviento.calendario.domain.game16.PachinkoBoard
 import com.adviento.calendario.domain.game16.PachinkoDrop
 import com.adviento.calendario.model.house.Facing
 import com.adviento.calendario.ui.components.game16.HouseArt
+import androidx.compose.ui.graphics.ImageBitmap
 import com.adviento.calendario.ui.components.game16.drawCoinIcon
 import com.adviento.calendario.ui.screens.machine.MachinePhase
 import com.adviento.calendario.ui.screens.machine.MachineUiState
@@ -42,6 +45,7 @@ fun MachineBoard(
     uiState: MachineUiState,
     board: PachinkoBoard,
     art: HouseArt,
+    coin: ImageBitmap?,
     onDrop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -65,6 +69,16 @@ fun MachineBoard(
             drawCircle(MachineColors.peg, r, center)
             drawCircle(MachineColors.pegShine, r * 0.35f, center - Offset(r * 0.3f, r * 0.3f))
         }
+        for (ramp in board.ramps) {
+            val wedge = Path().apply {
+                moveTo(at(ramp.x0, ramp.y0).x, at(ramp.x0, ramp.y0).y)
+                lineTo(at(ramp.x1, ramp.y1).x, at(ramp.x1, ramp.y1).y)
+                lineTo(at(ramp.x0, ramp.y1 + 0.12f).x, at(ramp.x0, ramp.y1 + 0.12f).y)
+                close()
+            }
+            drawPath(wedge, MachineColors.slotWall)
+            drawLine(MachineColors.peg, at(ramp.x0, ramp.y0), at(ramp.x1, ramp.y1), unit * 0.08f, StrokeCap.Round)
+        }
         // Riel y lanzador.
         drawRoundRect(
             MachineColors.rail,
@@ -74,11 +88,11 @@ fun MachineBoard(
         )
         val coinSize = PachinkoDrop.RADIUS * 2 * unit
         if (uiState.phase == MachinePhase.Ready && uiState.coins > 0 && uiState.slots.isNotEmpty()) {
-            drawCoinIcon(at(uiState.launcherX, 0.4f), coinSize, full = true)
+            drawCoinIcon(coin, at(uiState.launcherX, 0.4f), coinSize, full = true)
         } else {
             drawLauncher(at(uiState.launcherX, 0.12f), unit)
         }
-        uiState.ball?.let { drawCoinIcon(at(it.x, it.y), coinSize, full = true) }
+        uiState.ball?.let { drawCoinIcon(coin, at(it.x, it.y), coinSize, full = true) }
     }
 }
 

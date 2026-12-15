@@ -15,7 +15,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 SRC, OUT = sys.argv[1], sys.argv[2]
@@ -62,11 +62,17 @@ FRONT_BACK_ONLY = {'cat_tower'}
 HOLES = {
     'dining_table': 30, 'egg_chair': 8, 'fridge': 30, 'avocado_tree': 25, 'pool': 15,
     'desk': 150, 'mirror': 150, 'vanity': 250, 'bookbinding': 120, 'lounger': 120, 'cat_tower': 250,
-    'nightstand': 250, 'cat_bowls': 250, 'armchair': 120, 'sofa': 120, 'stove': 60, 'bed': 120,
+    'cat_bowls': 250, 'armchair': 120, 'sofa': 120, 'stove': 60, 'bed': 120,
 }
 
 # Muebles con partes blancas o gris claro abajo (también la manija de la heladera y las patas de la pileta):
 # de la sombra se saca solo lo que toca el fondo.
+# Con vidrio: cuánto se ve lo de atrás (0 nada, 1 todo).
+SEE_THROUGH = {'shower'}
+GLASS = 0.62
+# Entre qué alturas está el vidrio de cada vista (fracción del alto): arriba del frente hay azulejos, abajo
+# está la bandeja y atrás es un panel.
+GLASS_ZONE = {'front': (0.24, 0.75), 'left': (0, 0.75), 'right': (0, 0.75), 'back': (0, 0.2)}
 WHITE_BASE = {'fridge', 'pool', 'toilet', 'sink', 'washer', 'wardrobe', 'counter', 'shower', 'vanity', 'tv', 'cat_tower', 'cat_bed', 'mirror'}
 # La sombra del palto es un aro un poco tostado (agarra color de la tierra).
 SHADOW_SAT = {'avocado_tree': 32, 'dining_table': 24}
@@ -157,6 +163,26 @@ def views(rgb, alpha, single):
     return out
 
 
+def see_through(a, al, view):
+    """El vidrio (lo celeste claro) semitransparente: se ve la pared del ambiente. Caños, azulejos, marco y
+    juntas, que son grises o más oscuros, quedan igual, y también la bandeja del piso. El celeste se mide
+    suavizado, porque la imagen comprimida lo trae en bloques."""
+    rgb = a.astype(np.float32)
+    soft = np.asarray(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float32)
+    blue = np.clip((soft[..., 2] - soft[..., 0] - 6.5) / 4, 0, 1)
+    light = np.clip((rgb.min(axis=2) - 196) / 14, 0, 1)
+    top, bottom = GLASS_ZONE[view]
+    y = np.arange(a.shape[0])[:, None] / a.shape[0]
+    zone = np.clip((bottom - y) / 0.01, 0, 1) * (y >= top)
+    return al * (1 - GLASS * blue * light * zone)
+
+
+def solid_inside(al):
+    """Todo lo que queda adentro del contorno, opaco: la base blanca se borraba junto con la sombra."""
+    line = ndimage.binary_closing(np.pad(al > 0.35, 4), structure=np.ones((3, 3)), iterations=2)
+    return np.where(ndimage.binary_fill_holes(line)[4:-4, 4:-4], 1.0, al)
+
+
 def main():
     old = [n for k, n in SHEETS.items() if '(-)' in n and k != 'cat_tower']
     assert not old, f'hojas viejas (-) en uso: {old}'
@@ -183,6 +209,8 @@ def main():
         entry = {}
         for v, (c, al) in found.items():
             al, _ = drop_shadow(key, c, al)
+            if key in SEE_THROUGH:
+                al = see_through(c, solid_inside(al), v)
             img = Image.fromarray(np.dstack([c, al * 255]).astype(np.uint8), 'RGBA')
             if scale < 1:
                 img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)

@@ -45,21 +45,26 @@ class HouseArt internal constructor(
     private val furniture: Map<FurnitureView, ImageBitmap?>,
     private val floors: Map<FloorStyle, ImageBitmap?>,
     private val frontWidths: Map<FurnitureKind, Int>,
+    /** El arbolito decorado: no es un archivo, lo dibuja la app. */
+    private val tree: ImageBitmap? = null,
 ) {
     /**
      * Ancho en px del dibujo de frente: da la escala de todas las vistas del mueble (las hojas están a la
      * misma escala), así al girarlo no cambia de tamaño.
      */
-    fun frontWidth(kind: FurnitureKind): Int? = frontWidths[kind]
+    fun frontWidth(kind: FurnitureKind): Int? =
+        if (kind == FurnitureKind.ChristmasTree) tree?.width else frontWidths[kind]
 
-    fun furniture(kind: FurnitureKind, facing: Facing): ImageBitmap? = furniture[FurnitureView(kind, facing)]
+    fun furniture(kind: FurnitureKind, facing: Facing): ImageBitmap? =
+        if (kind == FurnitureKind.ChristmasTree) tree else furniture[FurnitureView(kind, facing)]
 
     /** Textura de una celda de piso (`house/floors/<key>.webp`), si ya se subió. */
     fun floor(style: FloorStyle): ImageBitmap? = floors[style]
 }
 
+/** [tree]: el arbolito decorado (`rememberDecoratedTree`), para el mueble que lo muestra. */
 @Composable
-fun rememberHouseArt(views: Set<FurnitureView>): HouseArt {
+fun rememberHouseArt(views: Set<FurnitureView>, tree: ImageBitmap? = null): HouseArt {
     val context = LocalContext.current.applicationContext
     val furniture = remember { mutableStateMapOf<FurnitureView, ImageBitmap?>() }
     val floors = remember { mutableStateMapOf<FloorStyle, ImageBitmap?>() }
@@ -67,13 +72,13 @@ fun rememberHouseArt(views: Set<FurnitureView>): HouseArt {
     LaunchedEffect(Unit) { frontWidths.putAll(loadFrontWidths(context)) }
     LaunchedEffect(views) {
         for (view in views) {
-            if (view !in furniture) furniture[view] = loadImage(context, view.asset())
+            if (view !in furniture && view.kind != FurnitureKind.ChristmasTree) furniture[view] = loadImage(context, view.asset())
         }
     }
     LaunchedEffect(Unit) {
         for (style in FloorStyle.entries) floors[style] = loadImage(context, "house/floors/${style.key}.webp")
     }
-    return HouseArt(furniture, floors, frontWidths)
+    return HouseArt(furniture, floors, frontWidths, tree)
 }
 
 private suspend fun loadFrontWidths(context: Context): Map<FurnitureKind, Int> = withContext(Dispatchers.IO) {

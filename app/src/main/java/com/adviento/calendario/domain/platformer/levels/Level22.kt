@@ -29,7 +29,6 @@ object Level22 {
         Decoration("dove", x = 13.5f, y = 11f, height = 0.7f),
         Decoration("water_tank", x = 20.5f, y = 9f, height = 2.8f),
         Decoration("santa", x = 33.5f, y = 10f, height = 1.4f),
-        Decoration("street_lamp", x = 47.5f, y = 9f, height = 2.4f),
         Decoration("balcony", x = 54.5f, y = 9f, height = 1.2f),
         Decoration("chimney", x = 61.5f, y = 11f, height = 1.6f),
         Decoration("xmas_tree", x = 69.5f, y = 11f, height = 1.8f),

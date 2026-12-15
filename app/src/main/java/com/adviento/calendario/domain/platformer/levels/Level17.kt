@@ -29,7 +29,6 @@ object Level17 {
         Decoration("pine", x = 12.5f, y = 7f, height = 2.0f),
         Decoration("bush", x = 17.5f, y = 10f, height = 0.9f),
         Decoration("logs", x = 21.5f, y = 10f, height = 0.55f),
-        Decoration("lamp", x = 34.5f, y = 10f, height = 2.6f),
         Decoration("snowman", x = 50.5f, y = 10f, height = 1.5f),
         Decoration("fence", x = 67.5f, y = 10f, height = 1.0f),
         Decoration("gift", x = 75.5f, y = 7f, height = 0.5f, front = true),

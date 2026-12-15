@@ -1,26 +1,35 @@
-# Juego del 16 — La casa para decorar
+# AlmePist (juego del 16) — La casa para decorar
 
 Versión de prueba del 12/12/2026. Se abre desde el Tester → "Decorar la casa" (solo en la de prueba), en horizontal.
 
 ## Cómo es
-- **Cinco ambientes:** Dormitorio (11×4 celdas), Living y cocina (14×4), Estudio (11×4), Baño (8×3) y Patio (14×4). Se cambia de uno a otro con las pestañas de arriba. (Eran 7, 9, 7, 5 y 9 de ancho: se agrandaron el 13/12; agrandar no rompe lo guardado, achicar sí.)
+- **Cinco ambientes:** Dormitorio (14×4 celdas), Living y cocina (18×4), Estudio (14×4), Baño (11×4) y Patio (18×4). Se cambia de uno a otro con las pestañas de arriba.
+- **Tamaño a elección (15/12):** en la pestaña "Ambiente" del panel, ancho de 8 a 22 y fondo de 3 a 6 celdas (`RoomSize`), por ambiente. Se guarda en `HouseState.sizes`; sin cambios, vale el de arranque (`RoomId.defaultSize`). Si al achicar un mueble quedara afuera, no se achica y avisa (`HouseRules.resize`). Agrandar el tamaño de arranque no rompe lo guardado; achicarlo sí.
 - **Más anchos que la pantalla (13/12):** la celda sale del alto (igual en todos los ambientes, así no se achica) y el ambiente se corre de costado arrastrando el piso o la pared. Un mueble arrastrado contra un borde también lo corre. Abajo, una barrita muestra qué parte se ve. Un mueble nuevo de la caja va lo más cerca posible de la columna del medio de lo que se ve (`HouseRules.placeAnywhere(nearColumn)`).
-- **Panel que se oculta:** "Ocultar" achica el panel de la derecha y deja más lugar para el ambiente; "Muebles y piso" lo vuelve a abrir.
+- **Panel que se oculta:** "Ocultar" achica el panel de la derecha y deja más lugar para el ambiente; "Muebles y ambiente" lo vuelve a abrir.
 - **Vista:** casita de muñecas cortada. Arriba, la pared del fondo (distinta en cada ambiente; en el patio, cielo y cerca); abajo, el piso en cuadrícula, visto apenas desde arriba: cada fila se dibuja más baja que ancha.
 - **Muebles:** cada uno ocupa un rectángulo de celdas (tabla abajo). Se apoya sobre el borde de adelante de sus celdas y lo de adelante tapa a lo de atrás. La sombra la dibuja la app (la de las hojas se saca al recortar).
 - **Caja de muebles** (panel de la derecha): tocar un mueble lo pone en el primer lugar libre del ambiente que se ve (de atrás hacia adelante). Si no entra, avisa.
 - **Mover:** arrastrar el mueble; el lugar se pinta de verde si entra y de rojo si no. Al soltar en rojo vuelve a donde estaba.
 - **Elegido** (tocarlo): aparece arriba "Girar", "Guardar" (vuelve a la caja) y "Listo". Girar va de a un cuarto de vuelta: frente, costado, espalda, el otro costado. De costado ocupa las celdas al revés; si contra una pared no entra, se corre lo justo.
 - **La tele** va colgada en la pared del fondo: solo en la primera fila y puede quedar arriba de un mueble.
-- **Piso:** pestaña "Piso" del panel, uno por ambiente. Siete pisos: madera clara, madera oscura, cerámica blanca, ajedrez, alfombra rosa, piedra y pasto.
+- **Piso:** pestaña "Ambiente" del panel, uno por ambiente. Siete pisos: madera clara, madera oscura, cerámica blanca, ajedrez, alfombra rosa, piedra y pasto.
 - Todo se guarda solo, en `tester_house.json` (aparte del progreso). Por ahora están **todos los muebles**; cuando se ganen con las monedas, la caja va a mostrar solo los ganados (`HouseViewModel.owned`).
 
-## Habitantes (13/12)
-- **Dai, Pistacho y Almendra** caminan por el ambiente que se ve (mismas imágenes del juego: `idle`, `walk` y `wait`). Al cambiar de ambiente aparecen cerca del medio de lo que se ve.
-- **Tocar a uno lo elige** (aro claro en los pies y cartel arriba con "Listo"). Con uno elegido: tocar el piso lo hace caminar hasta ahí; tocar un mueble lo hace ir caminando y usarlo. Tocarlo otra vez o "Listo" lo suelta. Sin nadie elegido, tocar un mueble lo elige para decorar, como antes; arrastrar sigue moviendo muebles.
-- **Caminos:** de celda en celda (también en diagonal, sin cortar esquinas), esquivando los muebles del piso (`domain/house/HouseWalking.kt`). Para usar un mueble se para del lado de su frente (según hacia dónde mira); si no hay lugar, a un costado y si no, atrás. La tele se mira desde dos filas más adelante. Si no hay forma de llegar, globito "No llego 😕".
-- **Usar:** globito arriba de la cabeza con lo que hace (4 s), distinto para Dai y para los gatos (`house_use_<mueble>_person` / `_cat` en `strings.xml`, elegidos en `ResidentTexts.kt`). Mientras usa, los gatos hacen su animación de "esperar" (juegan); Dai, la de coser sentada en el escritorio y en la mesa de encuadernar, y quieta en lo demás.
-- **Solos:** el que no está elegido pasea cada tanto; los gatos a veces van solos a usar sus cosas (camita, platos, torre, sillones, cama, reposera: `HouseResidents.CatFavorites`). Si se pone un mueble encima de alguno, sale a la celda libre más cercana.
+## Usar un mueble (15/12)
+- **Con un habitante elegido, tocar un mueble lo manda a usarlo:** camina hasta ahí y, si es de los suyos, se abre una ventanita con la pared y el piso del ambiente y solo ese mueble. **Sin nadie elegido, tocar un mueble abre las opciones** (Girar, Guardar, Listo). Decisión de la persona a cargo.
+- La animación tiene una **entrada** que se ve una vez y un **bucle** que se repite: en la cama queda durmiendo; en la ducha, bañándose. Se cierra con la cruz, tocando afuera o con "atrás", y la casa sigue igual. Con animaciones reducidas queda quieta en el primer cuadro del bucle.
+- Sin globitos, carteles ni la animación de "esperar".
+- **Hojas:** `cosas son terminar/juego del 16/Animacion habitacion/`. Se preparan con `py -3.12 scripts/preparar_animaciones_casa.py "cosas son terminar/juego del 16/Animacion habitacion" app/src/main/assets/house` (~1,5 min; con claves al final, solo esas): recorta el fondo, apoya cada cuadro abajo y arma `house/animations/<mueble>.webp` y `animations.json` (`intro`, `loop`, `fps`, `loopFps`). Qué cuadros van en cada parte: `SHEETS`.
+- **Están 25 de los 26 muebles con uso** (27 hojas: la camita y los platos tienen una por gato, `cat_bed_pistacho`…). Falta el lavamanos (`PENDING` en el script); el arbolito no lleva. Un test revisa que no falte ninguna.
+- La mesada viene cortada abajo en la hoja: va al ras del borde de la ventanita (`CUT_AT_BOTTOM` en `FurnitureUsePopup.kt`).
+- Quién usa cada mueble: `domain/house/FurnitureUse.kt` (camita, platos y torre, los gatos; el resto, Dai).
+
+## Habitantes
+- **Dai, Pistacho y Almendra** caminan por el ambiente que se ve (imágenes del juego: `idle` y `walk`) y cada tanto pasean solos. Al cambiar de ambiente aparecen cerca del medio de lo que se ve.
+- **Tocar a uno lo elige** (aro claro en los pies); tocarlo otra vez lo suelta. Con uno elegido, tocar el piso lo hace caminar; tocar un mueble lo hace ir hasta ahí y, si es de los suyos y tiene animación, se abre la ventanita al llegar.
+- **Caminos:** de celda en celda (también en diagonal, sin cortar esquinas), esquivando los muebles del piso (`domain/house/HouseWalking.kt`). Se para del lado del frente del mueble; si no hay lugar, a un costado y si no, atrás. Si no hay forma de llegar, suena `no_llego`.
+- Si se pone un mueble encima de alguno, sale a la celda libre más cercana.
 - Tamaño: Dai al 95 % y los gatos al 75 % de su tamaño en el juego (un bloque = una celda). Lógica en `domain/house/HouseResidents.kt` (con tests); dibujo en `components/ResidentDrawing.kt`.
 
 ## Muebles
@@ -53,7 +62,7 @@ Versión de prueba del 12/12/2026. Se abre desde el Tester → "Decorar la casa"
 | 23 | Pileta | 3×3 | |
 | 24 | Reposera | 1×2 | |
 | 24 | Mesada | 1×1 | |
-| 24 | Arbolito | — | Falta: es el pino de la pestaña Arbolito |
+| 24 | Arbolito | 2×2 | El pino de la pestaña Arbolito con su decoración: lo dibuja la app (`ui/components/tree/DecoratedTree.kt`) y cambia solo al decorarlo. Una sola vista, sin animación |
 
 Todas las vistas de un mueble se dibujan a la **misma escala**, la del frente (llena el ancho del mueble de frente): así, al girarlo, no se agranda ni se achica. Un costado puede salirse un poco de sus celdas. El fondo de cada mueble sale de la proporción de su dibujo de costado, así no cambia de tamaño al girarlo. Por eso algunos difieren de la propuesta de `prompts-muebles.md` (cama 2×2 en vez de 2×3; mesa y pileta 3×3 en vez de 3×2). Cualquier medida se cambia en `FurnitureKind.kt`.
 
@@ -67,12 +76,17 @@ Todas las vistas de un mueble se dibujan a la **misma escala**, la del frente (l
 - Reglas (Kotlin puro, con tests): `domain/house/HouseRules.kt` (entra o no, poner, mover, girar, guardar, piso y orden de dibujo).
 - Modelo: `model/house/` (`FurnitureKind`, `Facing`, `RoomId`, `FloorStyle`, `HouseState`). Los nombres se guardan: no renombrar.
 - Guardado: `HouseRepository` → `data/house/DataStoreHouseRepository.kt`.
-- Pantalla: `ui/screens/house/` (`HouseNavigation`, `HouseScreen`, `HouseViewModel`, `HouseUiState`) y sus piezas en `components/`: `RoomCanvas` (dibujo y gestos), `RoomGeometry` (dónde cae cada celda), `RoomBackdrop` (marco y paredes), `FloorDrawing` (pisos), `HouseArt` (carga de imágenes a medida que hacen falta), `FurnitureBox`, `FloorPicker`, `RoomTabs`, `SelectionBar` y `HouseTexts`. Colores en `ui/theme/HouseColors.kt`.
+- Pantalla: `ui/screens/house/` (`HouseNavigation`, `HouseScreen`, `HouseViewModel`, `HouseUiState`) y sus piezas en `components/`: `RoomCanvas` (dibujo y gestos), `RoomGeometry` (dónde cae cada celda), `RoomBackdrop` (marco y paredes), `FloorDrawing` (pisos), `HouseArt` (carga de imágenes a medida que hacen falta), `FurnitureBox`, `FloorPicker`, `RoomTabs`, `SelectionBar` y `HouseTexts`. Colores en `HouseColors` (`ui/theme/Color.kt`).
 
 ## Arreglos (13/12/2026)
 - **Manija de la heladera y patas de la pileta:** las borraba `drop_shadow` como "sombra encerrada" (gris claro en la franja de abajo). Ahora `fridge` y `pool` están en `WHITE_BASE`: de la sombra se saca solo lo que toca el fondo.
 
+## Arreglos (15/12/2026)
+- **Ducha:** vidrios transparentes (`SEE_THROUGH` y `GLASS_ZONE` en `scripts/preparar_casa.py`); de espaldas es un panel opaco.
+- **Mesita de luz:** tenía un agujero en la pantalla del velador.
+- **Piso:** rayitas finas entre celdas (se dibujaba en fracciones de píxel).
+
 ## Pendiente
 - Rayita gris abajo del espejo de espaldas y línea punteada abajo de la base de la ducha (restos de la sombra; chicos).
-- Vidrios de la ducha opacos (se ve el blanco de la hoja, no la pared del baño): opcional.
+- Muebles viejos para empezar, adornitos sin interacción y frases de Dai (`docs/faltantes.md`).
 - Para revisar un mueble solo: `python scripts/preparar_casa.py "cosas son terminar/juego del 16/Decoracion de habitacion" app/src/main/assets/house pool fridge` y mirarlo sobre fondo oscuro.

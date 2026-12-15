@@ -20,6 +20,10 @@ data object VouchersRoute
 @Serializable
 data object FoundRoute
 
+/** Ahorcados y puzzles de las pistas, para volver a jugarlos. */
+@Serializable
+data object HintGamesRoute
+
 @Serializable
 data object TreeRoute
 

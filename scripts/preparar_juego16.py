@@ -376,6 +376,25 @@ def build_a_decorations():
     return meta
 
 
+def erase_yard_lamp(a):
+    """Borra el farol pintado en el fondo medio del patio: se confundía con el de guardado.
+
+    El cielo se limpia, la loma se completa con la de al lado (baja 5 px cada 22) y la cerca se copia
+    del tramo siguiente, que es igual. Las medidas son de A_fondo_medio.jpg (1344 x 756).
+    """
+    out = a.copy()
+    ys = np.arange(a.shape[0])
+    for x in range(792, 908):
+        hill = 526 - (x - 800) * 0.2375
+        out[(ys > 360) & (ys < hill - 5), x] = a[300, x]
+    out[490:540, 834:861] = out[485:535, 856:883].copy()
+    out[540:636, 822:875] = a[540:636, 920:973]
+    for x0, x1, top, bottom in [(800, 892, 645, 669), (822, 875, 634, 669)]:
+        t = np.linspace(0, 1, bottom - top)[:, None, None]
+        out[top:bottom, x0:x1] = out[top - 1, x0:x1] * (1 - t) + a[bottom, x0:x1] * t
+    return out
+
+
 def build_backgrounds(letter, folder, mid_alpha, use_mid=True):
     far = Image.open(os.path.join(SCENE, f'{letter}_fondo_lejano.jpg')).convert('RGB')
     os.makedirs(os.path.join(OUT, folder), exist_ok=True)
@@ -390,7 +409,7 @@ def build_backgrounds(letter, folder, mid_alpha, use_mid=True):
         mid = Image.open(os.path.join(SCENE, f'{letter}_fondo_medio.jpg')).convert('RGBA')
         save_webp(mid, os.path.join(OUT, folder, 'mid.webp'))
     else:
-        a = load(os.path.join(SCENE, f'{letter}_fondo_medio.jpg'))
+        a = erase_yard_lamp(load(os.path.join(SCENE, f'{letter}_fondo_medio.jpg')))
         # Solo el cielo de arriba es fondo: la nieve casi blanca de abajo se queda.
         rgb, alpha = matte(a, solid=8, clear=3, band=2, seeds=('top',))
         save_webp(rgba(rgb, alpha), os.path.join(OUT, folder, 'mid.webp'))
@@ -428,6 +447,10 @@ def build_scenes():
                             holes={'platform_left': 300, 'platform_mid': 300, 'platform_right': 300})
     cells = cut_grid(os.path.join(SCENE, 'C_decoraciones.jpg'), [27, 292, 575, 858, 1123], [27, 291, 572, 836],
                      white=True, line_crop=False, holes_min=60, solid=95, clear=25)
+    # Entre las patas y la escalera del tanque de agua hay triangulitos blancos muy chicos.
+    tank = C_DECOR.index('water_tank')
+    cells[tank] = cut_grid(os.path.join(SCENE, 'C_decoraciones.jpg'), [27, 292, 575, 858, 1123], [27, 291, 572, 836],
+                           white=True, line_crop=False, holes_min=6, solid=95, clear=25)[tank]
     scenes['rooftops'] = {
         'tilePx': tiles['fill_1']['x1'] - tiles['fill_1']['x0'], 'walkY': tiles['surface_1']['y0'] + 22,
         'fillTopY': tiles['fill_1']['y0'], 'platY': tiles['platform_mid']['y0'] + 6, 'edgeOut': 20,
@@ -437,6 +460,22 @@ def build_scenes():
         'brickStack': {'ledge': 45, 'bodyTop': 84, 'bodyBottom': 156, 'left': 10, 'right': 134},
     }
     return scenes
+
+
+# ---------- Menú de niveles ----------
+
+# Columnas donde la hoja dibuja la línea cortada que separa los tres escenarios.
+MENU_SEAMS = [(443, 452), (892, 901)]
+
+
+def build_menu():
+    """El fondo del menú, sin las líneas cortadas: cada mitad se tapa con la columna de su lado."""
+    a = np.asarray(Image.open(os.path.join(SCENE, 'menu_niveles.png')).convert('RGB')).copy()
+    for x0, x1 in MENU_SEAMS:
+        mid = (x0 + x1) // 2
+        a[:, x0:mid] = a[:, x0 - 1:x0]
+        a[:, mid:x1] = a[:, x1:x1 + 1]
+    Image.fromarray(a).save(os.path.join(OUT, 'menu.webp'), 'WEBP', quality=88, method=6)
 
 
 # ---------- Objetos ----------
@@ -462,6 +501,7 @@ def build_objects():
     o['pelusa_walk'] = strip(cut_grid(sc('pelusa_camina.png'), even(4, 1408), [0, 352, 704], white=False, line_crop=True), 'pelusa_walk', 0.5)
     o['pelusa_stunned'] = strip(cut_grid(sc('pelusa_aturdida.png'), even(4, 2048), [0, 512], white=False, line_crop=True), 'pelusa_stunned', 0.4)
     o['pelusa_vanish'] = strip(cut_grid(sc('pelusa_desaparece.png'), even(6, 2496), [0, 416], white=False, specks=30, line_crop=True), 'pelusa_vanish', 0.5)
+    o['coin'] = strip(cut_grid(sc('Moneda.jpg'), even(6, 2496), [0, 416], white=True), 'coin', 0.4)
     fx = cut_grid(sc('efectos.png'), [26, 254, 274, 502, 521, 749, 769, 997], [26, 254, 274, 502, 521, 749, 769, 997],
                   white=True, inset=6, specks=20, line_crop=True)
     # La hoja tiene 4×4 cajas separadas por un espacio: se usan las celdas pares.
@@ -474,6 +514,7 @@ def build_objects():
 
 
 def main():
+    build_menu()
     manifest = {'characters': {}, 'scenes': build_scenes(), 'objects': build_objects()}
     old = os.path.join(OUT, 'manifest.json')
     if SKIP_CHARACTERS and os.path.exists(old):

@@ -24,19 +24,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.adviento.calendario.R
+import com.adviento.calendario.model.AppTheme
 import com.adviento.calendario.ui.components.MessagePanel
 import com.adviento.calendario.ui.components.SectionCard
 import com.adviento.calendario.ui.components.SwitchRow
 import com.adviento.calendario.ui.screens.settings.components.ReminderTimeDialog
 import com.adviento.calendario.ui.screens.settings.components.ReminderTimeRow
+import com.adviento.calendario.ui.screens.settings.components.ThemePicker
 import com.adviento.calendario.ui.theme.AdvientoTheme
+import com.adviento.calendario.ui.theme.AdvientoThemeExtras
 import com.adviento.calendario.ui.theme.ButtonShape
 import com.adviento.calendario.ui.theme.Spacing
 
 data class SettingsActions(
     val onBack: () -> Unit = {},
+    val onThemeSelected: (AppTheme) -> Unit = {},
     val onNotificationsEnabledChanged: (Boolean) -> Unit = {},
     val onReminderTimeChanged: (hour: Int, minute: Int) -> Unit = { _, _ -> },
     val onRequestPermission: () -> Unit = {},
@@ -86,6 +92,11 @@ private fun SettingsContent(
             )
         }
         Column(Modifier.padding(start = Spacing.sm), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            SectionTitle(stringResource(R.string.settings_section_theme))
+            // Sin nada elegido se sigue al celular: si está en oscuro, se marca "Oscuro", que es lo que se ve.
+            val shown = state.theme ?: AppTheme.Dark.takeIf { AdvientoThemeExtras.style.isDark }
+            ThemePicker(shown, actions.onThemeSelected)
+            SectionTitle(stringResource(R.string.settings_section_reminders))
             SectionCard {
                 SwitchRow(
                     stringResource(R.string.settings_enabled),
@@ -135,6 +146,17 @@ private fun SettingsContent(
             onDismiss = { pickingTime = false },
         )
     }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleLarge,
+        modifier = Modifier
+            .padding(top = Spacing.sm)
+            .semantics { heading() },
+    )
 }
 
 @Preview(showBackground = true)

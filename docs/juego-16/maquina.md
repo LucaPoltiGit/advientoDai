@@ -1,10 +1,11 @@
-# Juego del 16 — Máquina de monedas (13/12/2026)
+# AlmePist (juego del 16) — Máquina de monedas (13/12/2026)
 
 - Desde el menú del juego: **Máquina de monedas** (`ui/screens/machine/`). Horizontal, sin barras.
 - Es un pachinko: tablero de papel en un mueble rojo con borde dorado, 7 filas de clavitos dorados y 5 casilleros abajo, cada uno con un mueble. Arriba, un lanzador va y viene; "Tirar una moneda" (o tocar el tablero) suelta la moneda desde donde está. Rebota entre los clavitos y el mueble del casillero donde cae se gana: se gasta la moneda y queda guardado (`GameProgress.furniture`, `GameProgress.coinsSpent`). A la derecha aparece "¡Mueble nuevo!" con "Tirar otra" e "Ir a la casa".
-- **Qué muebles salen:** los de los niveles ya habilitados (cada mueble es de un día, `FurnitureKind.day`) que todavía no se ganaron. Los 5 casilleros son 5 distintos al azar; si quedan menos, se repiten. Nunca sale uno repetido, así que con las 27 monedas (9 niveles × 3) se ganan los 27 muebles. Sin premios: "Ya ganaste todos los muebles que hay por ahora".
+- **Rampitas en los costados (15/12):** en las filas donde el primer clavito queda lejos de la pared (`PachinkoBoard.standardRamps`). Sin ellas, una moneda soltada en el borde caía derecho. Test: de 200 tiradas desde cada borde, menos de 120 terminan en el casillero de ese costado.
+- **Qué muebles salen:** los de los niveles ya habilitados (cada mueble es de un día, `FurnitureKind.day`) que todavía no se ganaron. Los 5 casilleros son 5 distintos al azar; si quedan menos, se repiten para que no haya vacíos (confirmado por la persona a cargo el 15/12). Nunca sale uno repetido, así que con las 27 monedas (9 niveles × 3) se ganan los 27 muebles. Sin premios: "Ya ganaste todos los muebles que hay por ahora".
 - **Física** en Kotlin puro (`domain/game16/Pachinko.kt`, paso de 1/240 s): gravedad, rebote contra clavitos y paredes, un empujoncito al azar en cada rebote y, si se queda trabada, un empujón. Test: 200 tiradas terminan siempre en un casillero y caen en los 5. Reglas de premios y gasto en `GameRules` (`prizePool`, `slotPrizes`, `spendCoin`).
 - **Casa:** desde el menú o la máquina muestra solo los muebles ganados. "Decorar la casa" del Tester sigue con todos (`HouseRoute(allFurniture = true)`).
 - **Tester:** "Regalar 3 monedas" (`GameProgress.bonusCoins`) para probar la máquina sin jugar.
-- Sonidos: `maquina_moneda`, `maquina_clavito` (como mucho uno cada 70 ms), `maquina_premio`, `mueble_nuevo`; música `musica_maquina` (ver `sonidos.md`).
+- Sonidos: `maquina_moneda`, `maquina_clavito` (como mucho uno cada 70 ms), `maquina_premio`, `mueble_nuevo`; música `musica_maquina` (ver `docs/faltantes.md`).
 - Arreglo: al pasar de una pantalla horizontal a otra (máquina → casa) volvían las barras del sistema y, al salir de la casa, la orientación quedaba horizontal. `LandscapeFullScreen` ahora cuenta las pantallas abiertas y restaura solo al cerrar la última.

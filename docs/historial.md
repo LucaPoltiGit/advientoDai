@@ -2,13 +2,31 @@
 
 Lo que se hizo en cada sesión, de la más nueva a la más vieja. El detalle técnico y las reglas vigentes están en `estado-y-decisiones.md`.
 
+## 15/12/2026 (segunda parte) — Respuestas de la persona a cargo
+
+- **Casa:** ventanita con la pared y el piso del ambiente, entrada y bucle, para 25 muebles. Con un habitante elegido lo usa; sin nadie, opciones. Tamaño de cada ambiente a elección. Ducha con vidrios transparentes.
+- **Arbolito como mueble 27**, con la decoración real de su pestaña.
+- **El juego se llama AlmePist.** Moneda dibujada (`Moneda.jpg`) en niveles, menú y máquina.
+- **Oscar** con sus tres hojas (camina, come, contento); se borró el dibujo vectorial.
+- **Arreglos vistos al probar:** agujero en la mesita de luz, rayitas en el piso, y el nombre y "Otra vez" de la mini pantalla de Encontrados, que no se leían en oscuro.
+- **Documentos:** `faltantes.md` rehecho con las respuestas, los pendientes en orden y los prompts de muebles viejos y adornitos.
+
+## 15/12/2026 — Revisión del juego y arreglos
+
+La persona a cargo jugó los 9 niveles y pasó una lista de correcciones. Detalle en `estado-y-decisiones.md` ("Arreglos del 15/12").
+- **Juego:** fondo dibujado en el menú de niveles, tanque de agua sin blanco, sin faroles de adorno, rampitas en la máquina y tres botones al terminar un nivel.
+- **Casa:** ventanita con la animación de cada mueble (8 de 26). Fuera los globitos, los textos y la pose de esperar.
+- **Otros:** "Calendario" después de "Ir al arbolito", el gatito gris que vuelve y "Animales del santu".
+- **Menú hamburguesa, Ajustes con tema Colorido y pantalla Juegos de pistas;** barra con Juego y Casa desde el 16. Todos los colores en un solo archivo.
+- **Documentos:** `faltantes.md` reúne preguntas, prompts (moneda, Oscar, 18 muebles) y los 46 archivos de sonido; reemplaza a `revisar.md` y `juego-16/sonidos.md`.
+
 ## 13/12/2026 — Lista de pendientes del juego y la casa (trabajo autónomo)
 
-Lo que hay que decidir quedó en `docs/revisar.md`. Los puntos 8, 10 y 11 no se tocaron (dependen de ella).
+Lo que hay que decidir quedó en `docs/revisar.md` (ahora en `docs/faltantes.md`). Los puntos 8, 10 y 11 no se tocaron (dependen de ella).
 - **1. Decoración del cuarto:** manija de la heladera y patas de la pileta arregladas en el recorte.
 - **9. Ambientes más anchos:** se recorren de costado arrastrando el piso; el panel se puede ocultar.
 - **2 y 3. Habitantes:** Dai, Pistacho y Almendra caminan, van adonde se toca, usan los muebles y muestran un globito.
-- **4. Sonidos:** lista de nombres de archivo en `docs/juego-16/sonidos.md`; la app usa sonidos generados mientras falten.
+- **4. Sonidos:** lista de nombres de archivo en `docs/juego-16/sonidos.md` (ahora en `docs/faltantes.md`); la app usa sonidos generados mientras falten.
 - **5. Menú del juego:** 9 niveles que se habilitan con su puerta, monedas guardadas al ganar (`docs/juego-16/menu.md`).
 - **6. Máquina de monedas:** pachinko que cambia monedas por muebles; la casa muestra solo los ganados (`docs/juego-16/maquina.md`).
 - **7. Atajo en la barra:** "Juego" (control de consola) entre Arbolito y Dibujos, desde el 16/12. Con 6 entra en una línea (las etiquetas se achican solas). Las imágenes del juego y la casa pasaron a `src/main/assets` para que anden en la final.

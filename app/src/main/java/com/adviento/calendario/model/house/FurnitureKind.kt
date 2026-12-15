@@ -47,6 +47,9 @@ enum class FurnitureKind(
     Pool("pool", 3, 3, 23),
     Lounger("lounger", 1, 2, 24),
     Counter("counter", 1, 1, 24),
+
+    /** El pino de la pestaña Arbolito, decorado igual que ahí: su imagen la dibuja la app. */
+    ChristmasTree("christmas_tree", 2, 2, 24, facings = listOf(Facing.Front)),
 }
 
 /** Hacia dónde mira el frente del mueble. */

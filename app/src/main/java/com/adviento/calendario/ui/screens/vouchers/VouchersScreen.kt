@@ -41,6 +41,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun VouchersScreen(
     uiState: VouchersUiState,
+    onOpenMenu: () -> Unit,
     onRedeem: (VoucherKind) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -56,12 +57,17 @@ fun VouchersScreen(
             stringResource(R.string.storage_error_body),
             modifier,
         )
-        is VouchersUiState.Ready -> VouchersContent(uiState, onRedeem, modifier)
+        is VouchersUiState.Ready -> VouchersContent(uiState, onOpenMenu, onRedeem, modifier)
     }
 }
 
 @Composable
-private fun VouchersContent(state: VouchersUiState.Ready, onRedeem: (VoucherKind) -> Unit, modifier: Modifier) {
+private fun VouchersContent(
+    state: VouchersUiState.Ready,
+    onOpenMenu: () -> Unit,
+    onRedeem: (VoucherKind) -> Unit,
+    modifier: Modifier,
+) {
     var confirming by rememberSaveable { mutableStateOf<VoucherKind?>(null) }
     var showClause by rememberSaveable { mutableStateOf(false) }
     var hearts by remember { mutableIntStateOf(0) }
@@ -85,6 +91,7 @@ private fun VouchersContent(state: VouchersUiState.Ready, onRedeem: (VoucherKind
                     } else {
                         pluralStringResource(R.plurals.vouchers_pending_doors, state.closedBoxes, state.closedBoxes)
                     },
+                    onOpenMenu,
                 )
             }
             if (state.saveFailed) {
@@ -152,7 +159,8 @@ private fun VouchersPreview() {
                 closedBoxes = 20,
                 saveFailed = false,
             ),
-            {},
+            onOpenMenu = {},
+            onRedeem = {},
         )
     }
 }

@@ -3,6 +3,7 @@ package com.adviento.calendario.ui.screens.calendar.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -17,6 +18,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.adviento.calendario.R
 import com.adviento.calendario.ui.components.Garland
+import com.adviento.calendario.ui.components.MENU_BUTTON_INSET
+import com.adviento.calendario.ui.components.MenuButton
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.Spacing
 
@@ -24,12 +27,13 @@ import com.adviento.calendario.ui.theme.Spacing
 fun CalendarHeader(
     soundEnabled: Boolean,
     onSoundToggled: () -> Unit,
-    onOpenSettings: () -> Unit,
+    onOpenMenu: () -> Unit,
     onOpenTester: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            MenuButton(onOpenMenu, Modifier.offset(x = -MENU_BUTTON_INSET))
             Garland(Modifier.width(132.dp), swags = 3)
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
                 IconButton(onClick = onSoundToggled) {
@@ -38,13 +42,6 @@ fun CalendarHeader(
                         contentDescription = stringResource(
                             if (soundEnabled) R.string.sound_mute else R.string.sound_unmute,
                         ),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
-                IconButton(onClick = onOpenSettings) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_notifications),
-                        contentDescription = stringResource(R.string.settings_open),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                 }
@@ -75,5 +72,5 @@ fun CalendarHeader(
 @Preview(showBackground = true)
 @Composable
 private fun CalendarHeaderPreview() {
-    AdvientoTheme { CalendarHeader(soundEnabled = true, onSoundToggled = {}, onOpenSettings = {}, onOpenTester = {}) }
+    AdvientoTheme { CalendarHeader(soundEnabled = true, onSoundToggled = {}, onOpenMenu = {}, onOpenTester = {}) }
 }

@@ -422,7 +422,25 @@ def raccoon_gif(size=220):
     print('pedro_baile', len(frames), 'cuadros', os.path.getsize(path) // 1024, 'KB')
 
 
+# --- Oscar, la oveja: tres hojas de 4 x 2 (camina, come, contento) con la misma caja en todos los cuadros. ---
+OSCAR_CELL = 352
+OSCAR_BOX = (22, 28, 340, 320)
+
+
+def oscar(sheet, name):
+    a = load(os.path.join('..', '..', 'oscar', sheet))
+    rgb, alpha = matte(a, (255, 255, 255), solid=30, clear=8, holes_min=120)
+    fg = drop_specks(alpha > 0.4, 60)
+    alpha = np.where(ndimage.binary_dilation(fg, iterations=2), alpha, 0)
+    x0, y0, x1, y1 = OSCAR_BOX
+    boxes = [(c * OSCAR_CELL + x0, r * OSCAR_CELL + y0, c * OSCAR_CELL + x1, r * OSCAR_CELL + y1) for r in range(2) for c in range(4)]
+    strip(cells(rgb, alpha, boxes), name, 220)
+
+
 JOBS = {
+    'oscar_camina': lambda: oscar('osacar_camina.jpg', 'oscar_camina'),
+    'oscar_come': lambda: oscar('oscar_come.jpg', 'oscar_come'),
+    'oscar_contento': lambda: oscar('oscar_contento.jpg', 'oscar_contento'),
     'auris': headphones,
     'girasol': sunflower,
     'regadera': watering_can,

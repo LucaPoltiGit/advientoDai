@@ -1,5 +1,11 @@
 package com.adviento.calendario.ui.screens.tree.components
 
+import com.adviento.calendario.ui.components.tree.PineTreeShapes
+import com.adviento.calendario.ui.components.tree.drawBulb
+import com.adviento.calendario.ui.components.tree.drawGarland
+import com.adviento.calendario.ui.components.tree.drawLightsWire
+import com.adviento.calendario.ui.components.tree.drawOrnament
+import com.adviento.calendario.ui.components.tree.lightBulbs
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
