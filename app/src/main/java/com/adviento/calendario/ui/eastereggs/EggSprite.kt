@@ -36,6 +36,7 @@ enum class EggSprite(val file: String) {
     WhiteCat("gato_blanco"),
     Mate("mate"),
     Speakers("equipo_musica"),
+    PlatypusHat("perry_gorro"),
 }
 
 @Composable

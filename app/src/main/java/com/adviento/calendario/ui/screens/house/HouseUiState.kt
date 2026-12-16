@@ -1,6 +1,7 @@
 package com.adviento.calendario.ui.screens.house
 
 import androidx.annotation.StringRes
+import com.adviento.calendario.domain.house.BoxItem
 import com.adviento.calendario.domain.house.HouseRules
 import com.adviento.calendario.domain.house.ResidentSnapshot
 import com.adviento.calendario.model.house.FloorStyle
@@ -27,7 +28,7 @@ data class HouseUiState(
     val house: HouseState = HouseState(),
     val room: RoomId = RoomId.Bedroom,
     /** Muebles ganados que no están puestos en ningún ambiente. */
-    val box: List<FurnitureKind> = emptyList(),
+    val box: List<BoxItem> = emptyList(),
     /** Si ya se ganó algún mueble (si no, la caja invita a jugar en vez de decir que están todos puestos). */
     val hasFurniture: Boolean = true,
     val selectedId: Long? = null,

@@ -32,6 +32,15 @@ enum class EasterEggId {
     Monkey,
     Duck,
 
+    // Diciembre (16/12).
+    CapDuck,
+    Heartbroken,
+    Ghost,
+    PumpkinCats,
+    Platypus,
+    CocoCats,
+    LostRiders,
+
     /** Reactivo: aparece al tocar varias veces una puerta bloqueada; no entra en el sorteo. */
     ImpatientDoor,
     ;

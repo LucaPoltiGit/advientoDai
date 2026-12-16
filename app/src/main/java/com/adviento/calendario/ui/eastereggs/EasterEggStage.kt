@@ -20,6 +20,13 @@ import com.adviento.calendario.sound.SoundEffect
 import com.adviento.calendario.ui.components.rememberReducedMotion
 import com.adviento.calendario.ui.eastereggs.eggs.AlexaEgg
 import com.adviento.calendario.ui.eastereggs.eggs.BurgerEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CapDuckEgg
+import com.adviento.calendario.ui.eastereggs.eggs.CocoCatsEgg
+import com.adviento.calendario.ui.eastereggs.eggs.LostRidersEgg
+import com.adviento.calendario.ui.eastereggs.eggs.HeartbrokenEgg
+import com.adviento.calendario.ui.eastereggs.eggs.GhostEgg
+import com.adviento.calendario.ui.eastereggs.eggs.PumpkinCatsEgg
+import com.adviento.calendario.ui.eastereggs.eggs.PlatypusEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CapybaraEgg
 import com.adviento.calendario.ui.eastereggs.eggs.CassieEgg
 import com.adviento.calendario.ui.eastereggs.eggs.DancingCatEgg
@@ -124,6 +131,13 @@ fun EasterEggStage(
             EasterEggId.Sunflower -> SunflowerEgg(found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Monkey -> MonkeyEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.Duck -> DuckEgg(effects.playClip, effects.onMoodLightChange, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.CapDuck -> CapDuckEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Heartbroken -> HeartbrokenEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Ghost -> GhostEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.PumpkinCats -> PumpkinCatsEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.Platypus -> PlatypusEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.CocoCats -> CocoCatsEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
+            EasterEggId.LostRiders -> LostRidersEgg(effects.playClip, found, Modifier.align(Alignment.BottomCenter))
             EasterEggId.ImpatientDoor -> Unit
         }
     }

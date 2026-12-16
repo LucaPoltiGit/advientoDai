@@ -75,6 +75,7 @@ fun FurnitureUsePopup(
     room: RoomId,
     floor: FloorStyle,
     floorTexture: ImageBitmap?,
+    wallTexture: ImageBitmap?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -106,7 +107,7 @@ fun FurnitureUsePopup(
                 .clickable(remember { MutableInteractionSource() }, indication = null) {},
         ) {
             // El fondo no cambia entre cuadros: va en su propia capa.
-            Canvas(Modifier.fillMaxSize()) { drawPopupRoom(room, floor, floorTexture) }
+            Canvas(Modifier.fillMaxSize()) { drawPopupRoom(room, floor, floorTexture, wallTexture) }
             Canvas(Modifier.fillMaxSize().semantics { contentDescription = description }) {
                 if (sheet != null) drawUse(animation, sheet, frame, if (kind in CUT_AT_BOTTOM) FEET_CUT else FEET)
             }
@@ -120,10 +121,10 @@ fun FurnitureUsePopup(
     }
 }
 
-private fun DrawScope.drawPopupRoom(room: RoomId, floor: FloorStyle, texture: ImageBitmap?) {
+private fun DrawScope.drawPopupRoom(room: RoomId, floor: FloorStyle, texture: ImageBitmap?, wallTexture: ImageBitmap?) {
     val cell = size.height * CELL
     val floorTop = size.height * FLOOR_TOP
-    clipRect(bottom = floorTop) { drawWall(room, Rect(0f, 0f, size.width, floorTop), cell) }
+    clipRect(bottom = floorTop) { drawWall(room, Rect(0f, 0f, size.width, floorTop), cell, wallTexture) }
     val rowHeight = (size.height - floorTop) / ROWS
     for (y in 0 until ROWS) for (x in 0 until ceil(size.width / cell).toInt()) {
         val top = floorTop + y * rowHeight

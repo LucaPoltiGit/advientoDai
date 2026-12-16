@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.adviento.calendario.AppContainer
 import com.adviento.calendario.domain.game16.GameMusic
+import com.adviento.calendario.domain.game16.GameRules
 import com.adviento.calendario.ui.components.LandscapeFullScreen
 import com.adviento.calendario.ui.components.game16.GameMusicEffect
 import com.adviento.calendario.ui.components.game16.rememberFurnitureAnimations
@@ -25,7 +26,7 @@ fun HouseNavigation(container: AppContainer, allFurniture: Boolean, onBack: () -
             initializer {
                 HouseViewModel(
                     repository = container.houseRepository,
-                    owned = if (allFurniture) flowOf(FurnitureKind.entries) else container.gameProgress.progress.map { it.furniture },
+                    owned = if (allFurniture) flowOf(FurnitureKind.entries.associateWith { it.copies }) else container.gameProgress.progress.map(GameRules::ownedFurniture),
                     sounds = container.gameSounds,
                 )
             }
@@ -52,8 +53,10 @@ fun HouseNavigation(container: AppContainer, allFurniture: Boolean, onBack: () -
             onSelect = viewModel::onSelect,
             onUseClosed = viewModel::onUseClosed,
             onMove = viewModel::onMove,
+            onPutOn = viewModel::onPutOn,
             onRotate = viewModel::onRotate,
             onStore = viewModel::onStore,
+            onStoreAll = viewModel::onStoreAll,
             onFloorSelected = viewModel::onFloorSelected,
             onResize = viewModel::onResize,
             onNoticeShown = viewModel::onNoticeShown,

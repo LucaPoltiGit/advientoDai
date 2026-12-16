@@ -1,6 +1,8 @@
 package com.adviento.calendario.domain.game16
 
 import com.adviento.calendario.model.game16.GameProgress
+import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.house.FurnitureSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -27,6 +29,31 @@ class GameRulesTest {
         // Una moneda que no existe no cuenta.
         progress = GameRules.recordWin(progress, 17, setOf(5))
         assertEquals(3, progress.coinsEarned)
+    }
+
+    @Test
+    fun `los adornos se reparten parejo y con el ultimo nivel no queda ninguno`() {
+        for (seed in 0 until 20) {
+            val random = kotlin.random.Random(seed)
+            var progress = GameProgress()
+            for (day in (16..24).shuffled(random)) {
+                progress = GameRules.recordWin(progress, day, emptySet(), random)
+                assertTrue(progress.level(day).decor.size in 4..5)
+                // Volver a ganar no da más.
+                assertEquals(progress, GameRules.recordWin(progress, day, emptySet(), random))
+            }
+            assertEquals(GameRules.allDecor.sorted(), progress.levels.values.flatMap { it.decor }.sorted())
+        }
+        assertEquals(41, GameRules.allDecor.size)
+    }
+
+    @Test
+    fun `con todos los niveles se tiene el maximo de cada adorno`() {
+        var progress = GameProgress()
+        for (day in 16..24) progress = GameRules.recordWin(progress, day, emptySet())
+        val owned = GameRules.ownedFurniture(progress)
+        for (kind in FurnitureKind.entries.filter { it.source != FurnitureSource.Machine }) assertEquals(kind.name, kind.copies, owned[kind])
+        assertTrue(GameRules.prizePool(progress, (16..24).toList()).all { it.source == FurnitureSource.Machine })
     }
 
     @Test

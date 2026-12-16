@@ -1,6 +1,7 @@
 package com.adviento.calendario.ui.screens.platformer
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +32,13 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.adviento.calendario.model.house.Facing
+import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.ui.components.game16.FurnitureView
+import com.adviento.calendario.ui.components.game16.label
+import com.adviento.calendario.ui.components.game16.rememberHouseArt
 import com.adviento.calendario.R
 import com.adviento.calendario.domain.platformer.PlatformerCharacter
 import com.adviento.calendario.domain.platformer.PlatformerSnapshot
@@ -122,7 +130,7 @@ fun PlatformerScreen(uiState: PlatformerUiState, actions: PlatformerActions, mod
                 )
                 val won = uiState.snapshot.wonTime
                 if (won != null && won > WIN_CARD_AFTER) {
-                    WinCard(uiState.snapshot.coinsCollected, actions, Modifier.align(Alignment.Center))
+                    WinCard(uiState.snapshot.coinsCollected, uiState.decorWon, actions, Modifier.align(Alignment.Center))
                 }
             }
         }
@@ -194,35 +202,71 @@ private fun HudButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun WinCard(coins: Int, actions: PlatformerActions, modifier: Modifier = Modifier) {
+private fun WinCard(coins: Int, decor: List<FurnitureKind>, actions: PlatformerActions, modifier: Modifier = Modifier) {
     Box(
         Modifier
             .fillMaxSize()
             .background(PlatformerColors.scrim),
     ) {
-        Column(
+        Row(
             modifier = modifier
                 .align(Alignment.Center)
-                .width(360.dp)
                 .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(16.dp))
                 .padding(Spacing.lg),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                stringResource(R.string.platformer_won_title),
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Text(
-                pluralStringResource(R.plurals.platformer_won_coins, coins, coins, PlatformerLevels.COINS_PER_LEVEL),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            Button(onClick = actions.onOpenMachine, modifier = button) { Text(stringResource(R.string.platformer_go_machine)) }
-            OutlinedButton(onClick = actions.onRestart, modifier = button) { Text(stringResource(R.string.platformer_play_again)) }
-            OutlinedButton(onClick = actions.onExit, modifier = button) { Text(stringResource(R.string.platformer_go_menu)) }
+            if (decor.isNotEmpty()) DecorWon(decor, Modifier.width(250.dp))
+            Column(
+                modifier = Modifier.width(310.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+            ) {
+                Text(
+                    stringResource(R.string.platformer_won_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(
+                    pluralStringResource(R.plurals.platformer_won_coins, coins, coins, PlatformerLevels.COINS_PER_LEVEL),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                Button(onClick = actions.onOpenMachine, modifier = button) { Text(stringResource(R.string.platformer_go_machine)) }
+                OutlinedButton(onClick = actions.onRestart, modifier = button) { Text(stringResource(R.string.platformer_play_again)) }
+                OutlinedButton(onClick = actions.onExit, modifier = button) { Text(stringResource(R.string.platformer_go_menu)) }
+            }
+        }
+    }
+}
+
+/** Los adornos que dio el nivel, de a dos por fila. */
+@Composable
+private fun DecorWon(decor: List<FurnitureKind>, modifier: Modifier = Modifier) {
+    val art = rememberHouseArt(remember(decor) { decor.mapTo(HashSet()) { FurnitureView(it, Facing.Front) } })
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Text(
+            stringResource(R.string.platformer_won_decor),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        for (row in decor.chunked(2)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                for (kind in row) {
+                    Column(Modifier.width(120.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                            art.furniture(kind, Facing.Front)?.let { Image(it, contentDescription = null) }
+                        }
+                        Text(
+                            stringResource(if (kind.isCarpetPiece) R.string.platformer_won_carpet else kind.label),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
+                }
+            }
         }
     }
 }

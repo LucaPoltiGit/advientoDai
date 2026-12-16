@@ -1,6 +1,7 @@
 package com.adviento.calendario.domain.platformer
 
 import com.adviento.calendario.domain.game16.GameSound
+import kotlin.math.abs
 
 /**
  * Qué sonidos tocan entre dos cuadros del juego: se comparan las fotos del mundo, así el motor no
@@ -43,6 +44,21 @@ object PlatformerSoundCues {
         if (next.hearts < previous.hearts) cues += GameSound.Hurt
         if (next.hearts > previous.hearts) cues += GameSound.LostAllHearts
         if (previous.wonTime == null && next.wonTime != null) cues += GameSound.LevelWon
+        val step = (next.time / ENEMY_STEP_SECONDS).toInt() != (previous.time / ENEMY_STEP_SECONDS).toInt()
+        if (step && next.enemies.any { it.state == EnemyState.Walking && it.isNear(next.player) }) cues += GameSound.EnemyStep
         return cues.distinct()
     }
+
+    /** Los pasos que se repiten mientras el personaje camina, según el escenario; `null` si no camina. */
+    fun steps(snapshot: PlatformerSnapshot, scene: PlatformerScene): GameSound? = when {
+        snapshot.player.pose != Pose.Walk || snapshot.wonTime != null -> null
+        scene == PlatformerScene.Yard -> GameSound.StepsYard
+        scene == PlatformerScene.Warehouse -> GameSound.StepsWarehouse
+        else -> GameSound.StepsRooftops
+    }
+
+    private fun EnemyView.isNear(player: PlayerView) = abs(x - player.x) < ENEMY_HEARD_AT && abs(y - player.y) < 3f
+
+    private const val ENEMY_STEP_SECONDS = 0.4f
+    private const val ENEMY_HEARD_AT = 6f
 }

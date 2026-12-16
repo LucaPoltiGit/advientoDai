@@ -39,13 +39,13 @@ class FurnitureAnimationTest {
     }
 
     @Test
-    fun `todos los muebles tienen animacion menos el lavamanos y el arbolito`() {
+    fun `todos los muebles tienen animacion menos el arbolito`() {
         val assets = File("src/main/assets")
         val json = Json { ignoreUnknownKeys = true }
         val root = json.parseToJsonElement(File(assets, "house/animations.json").readText())
         val byKey: Map<String, FurnitureAnimation> = json.decodeFromJsonElement(root.jsonObject.getValue("animations"))
         val all = FurnitureAnimations(byKey)
-        for (kind in FurnitureKind.entries - FurnitureKind.Sink - FurnitureKind.ChristmasTree) {
+        for (kind in FurnitureKind.entries) {
             for (user in FurnitureUse.usersOf(kind)) {
                 val use = all.of(kind, user)
                 assertNotNull("$kind con $user", use)

@@ -49,6 +49,17 @@ SHEETS = {
     'pool': 'Pileta.jpg',
     'lounger': 'Reposera.jpg',
     'counter': 'Mesada de cocina.jpg',
+    # Los muebles viejos, con los que empieza la casa.
+    'old_mattress': '../Muebles viejos/colchon.jpg',
+    'old_crate': '../Muebles viejos/caja.jpg',
+    'old_cardboard': '../Muebles viejos/caja_carton_abierta.jpg',
+    'old_stove': '../Muebles viejos/anafe.jpg',
+    'old_fridge': '../Muebles viejos/heladera.jpg',
+    'old_armchair': '../Muebles viejos/sillon.jpg',
+    'old_tv': '../Muebles viejos/tele.jpg',
+    'old_table': '../Muebles viejos/mesa.jpg',
+    'old_toilet': '../Muebles viejos/inodoro.jpg',
+    'old_chair': '../Muebles viejos/silla.jpg',
 }
 
 # Hojas con una sola vista (se usa de frente para todas).
@@ -63,6 +74,7 @@ HOLES = {
     'dining_table': 30, 'egg_chair': 8, 'fridge': 30, 'avocado_tree': 25, 'pool': 15,
     'desk': 150, 'mirror': 150, 'vanity': 250, 'bookbinding': 120, 'lounger': 120, 'cat_tower': 250,
     'cat_bowls': 250, 'armchair': 120, 'sofa': 120, 'stove': 60, 'bed': 120,
+    'old_crate': 60, 'old_table': 60, 'old_chair': 40, 'old_toilet': 60, 'old_armchair': 60, 'old_tv': 60,
 }
 
 # Muebles con partes blancas o gris claro abajo (también la manija de la heladera y las patas de la pileta):
@@ -73,7 +85,8 @@ GLASS = 0.62
 # Entre qué alturas está el vidrio de cada vista (fracción del alto): arriba del frente hay azulejos, abajo
 # está la bandeja y atrás es un panel.
 GLASS_ZONE = {'front': (0.24, 0.75), 'left': (0, 0.75), 'right': (0, 0.75), 'back': (0, 0.2)}
-WHITE_BASE = {'fridge', 'pool', 'toilet', 'sink', 'washer', 'wardrobe', 'counter', 'shower', 'vanity', 'tv', 'cat_tower', 'cat_bed', 'mirror'}
+WHITE_BASE = {'fridge', 'pool', 'toilet', 'sink', 'washer', 'wardrobe', 'counter', 'shower', 'vanity', 'tv', 'cat_tower', 'cat_bed', 'mirror',
+              'old_mattress', 'old_toilet', 'old_chair', 'old_stove', 'old_tv', 'old_table', 'old_armchair'}
 # La sombra del palto es un aro un poco tostado (agarra color de la tierra).
 SHADOW_SAT = {'avocado_tree': 32, 'dining_table': 24}
 SHADOW_ZONE = 0.24  # la sombra está en la franja de abajo de cada vista (fracción del alto)

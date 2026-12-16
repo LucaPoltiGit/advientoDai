@@ -456,5 +456,6 @@ JOBS = {
     'gato_blanco': lambda: single('gatosbaile/gato.jpg', 'gato_blanco', 260, light=246, chroma=8),
 }
 # Sin más argumentos arma todo; si no, solo los nombrados (p. ej. `girasol carpincho`).
-for name in sys.argv[3:] or JOBS:
-    JOBS[name]()
+if __name__ == '__main__':
+    for name in sys.argv[3:] or JOBS:
+        JOBS[name]()

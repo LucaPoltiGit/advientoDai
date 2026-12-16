@@ -109,13 +109,25 @@ private fun EggPicture(id: EasterEggId) {
         EasterEggId.Sunflower -> EggAnimations.Sunflower
         EasterEggId.Monkey -> EggAnimations.Gentleman
         EasterEggId.Duck -> EggAnimations.Duck
+        EasterEggId.CapDuck -> EggAnimations.CapDuck
+        EasterEggId.Heartbroken -> EggAnimations.Heartbroken
+        EasterEggId.Ghost -> EggAnimations.Ghost
+        EasterEggId.PumpkinCats -> EggAnimations.PumpkinCats
+        EasterEggId.Platypus -> EggAnimations.PlatypusPose
+        EasterEggId.CocoCats -> EggAnimations.CocoCats
+        EasterEggId.LostRiders -> EggAnimations.LostRiderHer
         EasterEggId.Sheep -> EggAnimations.SheepGraze
         else -> null
+    }
+    val frame = when (id) {
+        EasterEggId.Raccoon -> 3
+        EasterEggId.Ghost -> 2
+        else -> 0
     }
     val pictureSize = Modifier.size(width = 120.dp, height = 90.dp)
     when {
         sprite != null -> EggSpriteImage(sprite, pictureSize)
-        sheet != null -> SpriteFrame(sheet, frame = if (id == EasterEggId.Raccoon) 3 else 0, modifier = pictureSize)
+        sheet != null -> SpriteFrame(sheet, frame = frame, modifier = pictureSize)
         id == EasterEggId.Coffee -> Text(stringResource(R.string.emoji_coffee), fontSize = 56.sp)
         id == EasterEggId.Burger -> Text(stringResource(R.string.emoji_burger), fontSize = 56.sp)
         id == EasterEggId.Piano -> Text(stringResource(R.string.emoji_piano), fontSize = 56.sp)

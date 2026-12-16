@@ -3,8 +3,8 @@ package com.adviento.calendario.domain.game16
 /**
  * Sonidos del juego del 16 (juego, casa, máquina de monedas y menú). Cada uno se busca en
  * `assets/audios/juego16/<file>` (mp3, ogg o wav con ese nombre sin extensión); si no está, suena un
- * reemplazo sintetizado parecido o nada. Lista completa con qué buscar para cada uno:
- * `docs/faltantes.md`.
+ * reemplazo sintetizado parecido o nada. Si hay también `<file>_2` y `<file>_3`, cada vez suena uno al azar.
+ * Los prepara `scripts/preparar_sonidos_juego16.py`.
  */
 enum class GameSound(val file: String) {
     // Juego
@@ -24,6 +24,10 @@ enum class GameSound(val file: String) {
     Coin("moneda"),
     Checkpoint("farol"),
     LevelWon("nivel_ganado"),
+    EnemyStep("pelusa_camina"),
+    StepsYard("pasos_patio"),
+    StepsWarehouse("pasos_deposito"),
+    StepsRooftops("pasos_techos"),
 
     // Casa
     FurniturePlace("mueble_poner"),
@@ -69,6 +73,9 @@ enum class GameMusic(val file: String) {
 /** Quien hace sonar los efectos del juego (respeta el silencio de la app). */
 fun interface GameSounds {
     fun play(sound: GameSound)
+
+    /** Repite [sound] hasta que se pida otro o `null` (pasos, la ducha): hay uno solo a la vez. */
+    fun loop(sound: GameSound?) = Unit
 
     companion object {
         val Silent = GameSounds {}

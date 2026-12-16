@@ -20,7 +20,10 @@ fun GameMusicEffect(player: GameSoundPlayer, track: GameMusic?) {
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_STOP -> player.stopMusic()
+                Lifecycle.Event.ON_STOP -> {
+                    player.stopMusic()
+                    player.loop(null)
+                }
                 Lifecycle.Event.ON_START -> player.resumeMusic()
                 else -> Unit
             }
@@ -29,6 +32,7 @@ fun GameMusicEffect(player: GameSoundPlayer, track: GameMusic?) {
         onDispose {
             lifecycle.removeObserver(observer)
             player.leave()
+            player.loop(null)
         }
     }
 }

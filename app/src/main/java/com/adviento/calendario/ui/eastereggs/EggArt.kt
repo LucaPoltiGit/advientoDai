@@ -50,5 +50,5 @@ fun DrawScope.drawEggSprite(sprite: EggSprite, pose: EggPose) = when (sprite) {
     EggSprite.Soap -> drawSoap()
     // Fotos e ilustraciones de la v2: sin dibujo de reemplazo.
     EggSprite.WhiteCat -> drawSideCat(GrayCat, pose)
-    EggSprite.Mate, EggSprite.Speakers -> Unit
+    EggSprite.Mate, EggSprite.Speakers, EggSprite.PlatypusHat -> Unit
 }

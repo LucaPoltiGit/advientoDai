@@ -18,5 +18,12 @@ Audios de los easter eggs. Copiá acá los archivos con estos nombres exactos:
   mono.mp3          -> el mono del señor del té (salta lo que dure el audio)
   sorbo.mp3         -> el señor del té, cuando la taza llega a la boca
   onionioni.mp3     -> Onini, el pato (coro de patos lo que dure el audio)
+  123pato.mp3       -> 123 pato, el de gorrita (baila lo que dure el audio)
+  cuando_alguien.mp3 -> Cuando alguien me amaba (canta lo que dure el audio; el golpe es juego16/golpe.ogg)
+  juan_carlos.mp3   -> el fantasma (sale a los 7 segundos)
+  calabaza.ogg      -> los tres gatitos (es el audio del video: tiene que durar lo mismo)
+  coco.ogg          -> Nonono el coco no (idem, es el audio de su video)
+  tu_sabes.mp3, a_los_caballos.mp3, tu_sabesss.mp3 -> ¿Tú sabes cómo salir de aquí? (en ese orden)
+  perry_un_ornitorrinco.mp3, perry_sombrero.mp3, perry_perry.mp3, perry_el_ornitorrinco.mp3 -> Perry
 
 Si falta alguno, la app funciona igual con duraciones por defecto.

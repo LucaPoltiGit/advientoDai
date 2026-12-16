@@ -12,6 +12,12 @@ object HouseSoundCues {
         FurnitureKind.Lounger, FurnitureKind.Armchair,
     )
 
+    /** Los que siguen sonando mientras la ventanita está abierta. */
+    val repeating = setOf(
+        GameSound.Purr, GameSound.UseShower, GameSound.UseWasher, GameSound.UseWater, GameSound.UseTv,
+        GameSound.UseSleep, GameSound.UseSplash,
+    )
+
     fun use(resident: Resident, kind: FurnitureKind): GameSound = when {
         resident.isCat && kind in sleepy -> GameSound.Purr
         resident.isCat && kind == FurnitureKind.CatBowls -> GameSound.UseEat

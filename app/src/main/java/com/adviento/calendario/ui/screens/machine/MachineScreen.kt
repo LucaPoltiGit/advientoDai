@@ -180,7 +180,7 @@ private fun WonCard(kind: FurnitureKind, art: HouseArt, actions: MachineActions)
 private fun MachineScreenPreview() {
     AdvientoTheme {
         MachineScreen(
-            uiState = MachineUiState(loading = false, coins = 3, slots = FurnitureKind.entries.take(5)),
+            uiState = MachineUiState(loading = false, coins = 3, slots = FurnitureKind.machine.take(5)),
             board = PachinkoBoard(),
             actions = MachineActions(),
         )

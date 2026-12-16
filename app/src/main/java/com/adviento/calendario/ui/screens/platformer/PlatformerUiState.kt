@@ -3,6 +3,7 @@ package com.adviento.calendario.ui.screens.platformer
 import com.adviento.calendario.domain.platformer.PlatformerCharacter
 import com.adviento.calendario.domain.platformer.PlatformerLevel
 import com.adviento.calendario.domain.platformer.PlatformerSnapshot
+import com.adviento.calendario.model.house.FurnitureKind
 
 sealed interface PlatformerUiState {
     /**
@@ -16,5 +17,7 @@ sealed interface PlatformerUiState {
         val day: Int?,
         val level: PlatformerLevel,
         val snapshot: PlatformerSnapshot,
+        /** Los adornos para la casa que se acaban de ganar (solo la primera vez que se termina el nivel). */
+        val decorWon: List<FurnitureKind> = emptyList(),
     ) : PlatformerUiState
 }

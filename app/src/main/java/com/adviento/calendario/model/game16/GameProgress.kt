@@ -3,9 +3,16 @@ package com.adviento.calendario.model.game16
 import com.adviento.calendario.model.house.FurnitureKind
 import kotlinx.serialization.Serializable
 
-/** Lo jugado en un nivel: si se llegó a la meta y qué monedas se juntaron alguna vez (0, 1 y 2). */
+/**
+ * Lo jugado en un nivel: si se llegó a la meta, qué monedas se juntaron alguna vez (0, 1 y 2) y qué adornos
+ * dio la primera vez que se terminó.
+ */
 @Serializable
-data class LevelRecord(val won: Boolean = false, val coins: Set<Int> = emptySet())
+data class LevelRecord(
+    val won: Boolean = false,
+    val coins: Set<Int> = emptySet(),
+    val decor: List<FurnitureKind> = emptyList(),
+)
 
 /**
  * El progreso del juego del 16: niveles (por día), monedas gastadas en la máquina y muebles ganados,

@@ -33,5 +33,12 @@ fun EasterEggId.texts(): EggTexts = when (this) {
     EasterEggId.Sunflower -> EggTexts(R.string.egg_sunflower_name, R.string.egg_sunflower_found, R.string.egg_sunflower_hint)
     EasterEggId.Monkey -> EggTexts(R.string.egg_monkey_name, R.string.egg_monkey_found, R.string.egg_monkey_hint)
     EasterEggId.Duck -> EggTexts(R.string.egg_duck_name, R.string.egg_duck_found, R.string.egg_duck_hint)
+    EasterEggId.CapDuck -> EggTexts(R.string.egg_capduck_name, R.string.egg_capduck_found, R.string.egg_capduck_hint)
+    EasterEggId.Heartbroken -> EggTexts(R.string.egg_heartbroken_name, R.string.egg_heartbroken_found, R.string.egg_heartbroken_hint)
+    EasterEggId.Ghost -> EggTexts(R.string.egg_ghost_name, R.string.egg_ghost_found, R.string.egg_ghost_hint)
+    EasterEggId.PumpkinCats -> EggTexts(R.string.egg_pumpkin_name, R.string.egg_pumpkin_found, R.string.egg_pumpkin_hint)
+    EasterEggId.Platypus -> EggTexts(R.string.egg_platypus_name, R.string.egg_platypus_found, R.string.egg_platypus_hint)
+    EasterEggId.CocoCats -> EggTexts(R.string.egg_coco_name, R.string.egg_coco_found, R.string.egg_coco_hint)
+    EasterEggId.LostRiders -> EggTexts(R.string.egg_riders_name, R.string.egg_riders_found, R.string.egg_riders_hint)
     EasterEggId.ImpatientDoor -> EggTexts(R.string.egg_door_name, R.string.egg_door_found, R.string.egg_door_hint)
 }

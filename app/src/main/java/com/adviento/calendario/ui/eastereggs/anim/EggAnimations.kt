@@ -52,6 +52,38 @@ object EggAnimations {
     /** Onini bailando (WebP animado sacado de `pato.gif`, sin el fondo blanco y con sombra suave). */
     const val DUCK_DANCE = "$FOLDER/pato_baile.webp"
 
+    /** 123 pato comiendo (trae sus semillas): 0 parado, 1 a 3 y 5 picotea, 4 y 6 mastica, 7 y 8 parado. */
+    val CapDuck = SpriteSheet("$FOLDER/123pato.webp", frames = 9, frameWidth = 210, frameHeight = 220, fps = 5, facesRight = false, smooth = true)
+
+    /** 123 pato bailando (WebP animado sacado del video, sin la pantalla verde). */
+    const val CAP_DUCK_DANCE = "$FOLDER/123pato_baile.webp"
+
+    /** Cuando alguien me amaba: 0 a 7 pestañea, 8 a 15 recibe el golpe, 16 a 23 llora, 24 a 31 canta. */
+    val Heartbroken = SpriteSheet("$FOLDER/amaba.webp", frames = 32, frameWidth = 156, frameHeight = 230, fps = 4, facesRight = true, smooth = true)
+
+    /** Juan Carlos: 0 y 8 cortina cerrada, 1 se asoma, 2 y 3 sale, 4 y 5 manos arriba, 6 pícaro, 7 vuelve. */
+    val Ghost = SpriteSheet("$FOLDER/juan_carlos.webp", frames = 9, frameWidth = 198, frameHeight = 220, fps = 5, facesRight = true, smooth = true)
+
+    /** Los tres gatitos de la calabaza, sentados: 0 ojos abiertos; los demás, distintos pestañeos. */
+    val PumpkinCats = SpriteSheet("$FOLDER/calabaza_gatitos.webp", frames = 9, frameWidth = 268, frameHeight = 200, fps = 5, facesRight = true, smooth = true)
+
+    /** Los gatitos de la calabaza bailando (WebP animado sacado del video, sin la pantalla verde). */
+    const val PUMPKIN_DANCE = "$FOLDER/calabaza.webp"
+
+    /** Los de "Nonono el coco no": la misma grilla de pestañeos. */
+    val CocoCats = SpriteSheet("$FOLDER/coco_gatitos.webp", frames = 9, frameWidth = 312, frameHeight = 200, fps = 5, facesRight = true, smooth = true)
+    const val COCO_DANCE = "$FOLDER/coco.webp"
+
+    /** ¿Tú sabes cómo salir de aquí?, ella: 0 a 8 espera (2 a 5 pestañea), 9 a 17 habla, 18 a 26 enojada. */
+    val LostRiderHer = SpriteSheet("$FOLDER/sabes_i.webp", frames = 27, frameWidth = 206, frameHeight = 230, fps = 5, facesRight = true, smooth = true)
+
+    /** Él: 0 a 8 camina, 9 a 17 habla con la manzana en la mano. */
+    val LostRiderHim = SpriteSheet("$FOLDER/sabes_t.webp", frames = 18, frameWidth = 244, frameHeight = 230, fps = 9, facesRight = true, smooth = true)
+
+    /** Perry echado y en pose con el sombrero: un pestañeo cada una. */
+    val PlatypusWait = SpriteSheet("$FOLDER/perry_espera.webp", frames = 8, frameWidth = 296, frameHeight = 150, fps = 8, facesRight = true, smooth = true)
+    val PlatypusPose = SpriteSheet("$FOLDER/perry_pose.webp", frames = 8, frameWidth = 222, frameHeight = 260, fps = 8, facesRight = true, smooth = true)
+
     /** Pedro, el mapache: 0 a 2 camina y 3 y 4 sentado. */
     val Raccoon = SpriteSheet("$FOLDER/pedro.webp", frames = 5, frameWidth = 220, frameHeight = 220, fps = 6, facesRight = true, smooth = true)
 

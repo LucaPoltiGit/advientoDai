@@ -26,6 +26,21 @@ enum class EggClip(val file: String, val fallbackMillis: Long, val startMillis: 
     Mono("mono.mp3", 10_740),
     Sorbo("sorbo.mp3", 680),
     Onini("onionioni.mp3", 26_800),
+    Pato123("123pato.mp3", 24_970),
+
+    /** El golpe del juego del 16. */
+    Golpe("juego16/golpe.ogg", 300),
+    CuandoAlguien("cuando_alguien.mp3", 14_110),
+    JuanCarlos("juan_carlos.mp3", 13_700),
+    Calabaza("calabaza.ogg", 14_210),
+    Coco("coco.ogg", 13_770),
+    TuSabes("tu_sabes.mp3", 2_500),
+    ALosCaballos("a_los_caballos.mp3", 2_500),
+    TuSabesss("tu_sabesss.mp3", 2_500),
+    PerryUnOrnitorrinco("perry_un_ornitorrinco.mp3", 1_650),
+    PerrySombrero("perry_sombrero.mp3", 450),
+    PerryPerry("perry_perry.mp3", 1_650),
+    PerryElOrnitorrinco("perry_el_ornitorrinco.mp3", 1_650),
 }
 
 /** Un audio en curso. */

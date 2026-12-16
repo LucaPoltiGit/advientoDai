@@ -40,6 +40,7 @@ import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.RoomId
 import com.adviento.calendario.ui.screens.house.components.FloorPicker
 import com.adviento.calendario.ui.screens.house.components.FurnitureBox
+import com.adviento.calendario.domain.house.BoxItem
 import com.adviento.calendario.domain.house.Cell
 import com.adviento.calendario.model.house.Resident
 import com.adviento.calendario.ui.components.game16.rememberCharacterArt
@@ -56,6 +57,8 @@ import com.adviento.calendario.ui.screens.house.components.residentPoses
 import com.adviento.calendario.ui.screens.house.components.RoomGeometry
 import com.adviento.calendario.ui.screens.house.components.RoomTabs
 import com.adviento.calendario.ui.screens.house.components.SelectionBar
+import com.adviento.calendario.ui.screens.house.components.StoreAllDialog
+import com.adviento.calendario.ui.screens.house.components.label
 import com.adviento.calendario.ui.screens.house.components.label
 import com.adviento.calendario.ui.theme.AdvientoTheme
 import com.adviento.calendario.ui.theme.HouseColors
@@ -77,8 +80,11 @@ data class HouseActions(
     val onSelect: (Long?) -> Unit = {},
     val onUseClosed: () -> Unit = {},
     val onMove: (Long, Int, Int) -> Unit = { _, _, _ -> },
+    /** Lo que se apoya, el mueble y en qué lugar de ese mueble. */
+    val onPutOn: (Long, Long, Int) -> Unit = { _, _, _ -> },
     val onRotate: () -> Unit = {},
     val onStore: () -> Unit = {},
+    val onStoreAll: () -> Unit = {},
     val onFloorSelected: (FloorStyle) -> Unit = {},
     val onResize: (RoomSize) -> Unit = {},
     val onNoticeShown: () -> Unit = {},
@@ -102,7 +108,7 @@ fun HouseScreen(
     val placements = uiState.placements
     // Solo se cargan las vistas que se ven: las de los muebles puestos y el frente de los de la caja.
     val views = remember(placements, uiState.box) {
-        (placements.map { FurnitureView(it.kind, it.facing) } + uiState.box.map { FurnitureView(it, Facing.Front) }).toSet()
+        (placements.map { FurnitureView(it.kind, it.facing) } + uiState.box.map { FurnitureView(it.kind, Facing.Front) }).toSet()
     }
     // El arbolito se dibuja solo si se lo ve (puesto o en la caja).
     val showsTree = views.any { it.kind == FurnitureKind.ChristmasTree }
@@ -111,6 +117,7 @@ fun HouseScreen(
     val scrolls = remember { mutableStateMapOf<RoomId, Float>() }
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     var panelOpen by rememberSaveable { mutableStateOf(true) }
+    var confirmStoreAll by rememberSaveable { mutableStateOf(false) }
     fun centerColumn(room: RoomId = uiState.room) =
         if (canvasSize == Size.Zero) null else RoomGeometry(canvasSize, room, uiState.house.sizeOf(room), scrolls[room] ?: 0f).centerColumn()
     val characterArt = rememberCharacterArt(Resident.entries.map { it.character }, residentPoses)
@@ -154,6 +161,7 @@ fun HouseScreen(
                         fits = uiState::fits,
                         onSelect = actions.onSelect,
                         onMove = actions.onMove,
+                        onPutOn = actions.onPutOn,
                         onScroll = { scrolls[uiState.room] = it },
                         contentDescription = stringResource(uiState.room.label),
                         residents = RoomResidents(
@@ -213,6 +221,7 @@ fun HouseScreen(
                             image = { art.furniture(it, Facing.Front) },
                             onAdd = { actions.onAddFurniture(it, centerColumn()) },
                             hasFurniture = uiState.hasFurniture,
+                            onStoreAll = { confirmStoreAll = true }.takeIf { uiState.placements.isNotEmpty() },
                         )
                         HousePanel.Room -> {
                             RoomSizePicker(uiState.roomSize, actions.onResize)
@@ -223,6 +232,16 @@ fun HouseScreen(
             }
         }
     }
+    if (confirmStoreAll) {
+        StoreAllDialog(
+            room = stringResource(uiState.room.label),
+            onConfirm = {
+                confirmStoreAll = false
+                actions.onStoreAll()
+            },
+            onDismiss = { confirmStoreAll = false },
+        )
+    }
     uiState.using?.let { use ->
         animations.of(use.kind, use.resident)?.let { animation ->
             FurnitureUsePopup(
@@ -231,6 +250,7 @@ fun HouseScreen(
                 room = uiState.room,
                 floor = uiState.floor,
                 floorTexture = art.floor(uiState.floor),
+                wallTexture = art.wall(uiState.room),
                 onClose = actions.onUseClosed,
             )
         }
@@ -247,5 +267,5 @@ private fun PanelChip(panel: HousePanel, text: Int, current: HousePanel, onSelec
 @Preview(widthDp = 800, heightDp = 380)
 @Composable
 private fun HouseScreenPreview() {
-    AdvientoTheme { HouseScreen(HouseUiState(loading = false, box = FurnitureKind.entries), HouseActions()) }
+    AdvientoTheme { HouseScreen(HouseUiState(loading = false, box = FurnitureKind.entries.map { BoxItem(it, it.copies) }), HouseActions()) }
 }

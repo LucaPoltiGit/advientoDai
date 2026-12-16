@@ -28,7 +28,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.toSize
+import com.adviento.calendario.domain.house.FurnitureUse
 import com.adviento.calendario.domain.house.HouseRules
+import com.adviento.calendario.model.house.FurnitureLayer
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
@@ -37,15 +39,16 @@ import com.adviento.calendario.ui.theme.HouseColors
 import kotlin.math.roundToInt
 import com.adviento.calendario.ui.components.game16.HouseArt
 
-/** Un mueble que se está arrastrando: dónde quedaría y si entra ahí. */
-private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: Int, val point: Offset, val x: Int, val y: Int, val fits: Boolean)
+/** Un mueble que se está arrastrando: dónde quedaría ([placed]) y si entra ahí. */
+private data class Drag(val item: PlacedFurniture, val grabX: Int, val grabY: Int, val point: Offset, val placed: PlacedFurniture, val fits: Boolean)
 
 /**
  * Un ambiente de la casa con sus muebles. Sin ningún habitante elegido, tocar un mueble lo elige (para girarlo
  * o guardarlo) y tocar el piso lo suelta; con uno elegido, lo manda a usarlo o a caminar ([RoomResidents]);
  * arrastrarlo lo mueve por la cuadrícula: el lugar se pinta de verde si entra y de rojo si no.
  * Arrastrar el piso (o la pared) corre el ambiente de costado ([scroll], en px); un mueble arrastrado
- * contra un borde también lo corre.
+ * contra un borde también lo corre. Una cosa chica soltada sobre una mesa o un estante queda apoyada ahí
+ * ([onPutOn]). Las alfombras se arrastran solo si ya están elegidas: si no, taparían el piso.
  */
 @Composable
 fun RoomCanvas(
@@ -59,6 +62,7 @@ fun RoomCanvas(
     fits: (PlacedFurniture, Int, Int) -> Boolean,
     onSelect: (Long?) -> Unit,
     onMove: (Long, Int, Int) -> Unit,
+    onPutOn: (Long, Long, Int) -> Unit,
     onScroll: (Float) -> Unit,
     contentDescription: String,
     modifier: Modifier = Modifier,
@@ -68,6 +72,7 @@ fun RoomCanvas(
     val currentResidents by rememberUpdatedState(residents)
     var panning by remember { mutableStateOf(false) }
     val items by rememberUpdatedState(placements)
+    val currentSelected by rememberUpdatedState(selectedId)
     val currentFits by rememberUpdatedState(fits)
     val currentScroll by rememberUpdatedState(scroll)
 
@@ -83,7 +88,8 @@ fun RoomCanvas(
                     when {
                         resident != null -> layer.onTap(resident.resident)
                         layer.selected != null -> {
-                            val item = hit(geometry, items, art, point)
+                            // Lo que no usa nadie no se toca: pasa al mueble en el que está apoyado o al piso.
+                            val item = hit(geometry, items, art, point) { FurnitureUse.usersOf(it.kind).isNotEmpty() }
                             if (item != null) {
                                 layer.onUse(item.id)
                             } else {
@@ -99,14 +105,15 @@ fun RoomCanvas(
                 detectDragGestures(
                     onDragStart = { point ->
                         val geometry = RoomGeometry(size.toSize(), room, roomSize, currentScroll)
-                        val item = hit(geometry, items, art, point)
+                        val item = hit(geometry, items, art, point) { it.kind.layer != FurnitureLayer.Rug || it.id == currentSelected }
                         if (item == null) {
                             panning = true
                             return@detectDragGestures
                         }
                         onSelect(item.id)
-                        val (cx, cy) = geometry.cellAt(point)
-                        drag = Drag(item, cx - item.x, cy - item.y, point, item.x, item.y, fits = true)
+                        val (cx, cy) = if (item.kind.onWall) geometry.wallCellAt(point) else geometry.cellAt(point)
+                        val grab = if (item.on != null) 0 to 0 else cx - item.x to cy - item.y
+                        drag = Drag(item, grab.first, grab.second, point, item, fits = true)
                     },
                     onDrag = { change, amount ->
                         if (panning) {
@@ -130,15 +137,21 @@ fun RoomCanvas(
                             onScroll(next)
                             geometry = RoomGeometry(size.toSize(), room, roomSize, next)
                         }
-                        val (x, y) = snap(geometry, current, point)
-                        drag = current.copy(point = point, x = x, y = y, fits = currentFits(current.item, x, y))
+                        val resting = restingPlace(geometry, current.item, items, art, point)
+                        drag = if (resting != null) {
+                            current.copy(point = point, placed = resting, fits = true)
+                        } else {
+                            val (x, y) = snap(geometry, current, point)
+                            current.copy(point = point, placed = current.item.copy(x = x, y = y, on = null), fits = currentFits(current.item, x, y))
+                        }
                     },
                     onDragEnd = {
                         panning = false
                         val current = drag
                         drag = null
-                        if (current != null && current.fits && (current.x != current.item.x || current.y != current.item.y)) {
-                            onMove(current.item.id, current.x, current.y)
+                        if (current != null && current.fits && current.placed != current.item) {
+                            val placed = current.placed
+                            if (placed.on != null) onPutOn(placed.id, placed.on, placed.spot) else onMove(placed.id, placed.x, placed.y)
                         }
                     },
                     onDragCancel = {
@@ -149,18 +162,20 @@ fun RoomCanvas(
             },
     ) {
         val geometry = RoomGeometry(size, room, roomSize, scroll)
-        drawRoomBackdrop(geometry)
+        drawRoomBackdrop(geometry, art.wall(room))
         drawFloor(geometry, floor, art.floor(floor))
         val moving = drag
         val shown = if (moving == null) {
             placements
         } else {
-            HouseRules.drawOrder(placements.map { if (it.id == moving.item.id) it.copy(x = moving.x, y = moving.y) else it })
+            HouseRules.drawOrder(placements.map { if (it.id == moving.item.id) moving.placed else it })
         }
         if (moving != null || selectedId != null) drawGrid(geometry)
-        for (item in shown) if (!item.kind.onWall) drawShadow(geometry.footprintRect(item))
-        if (moving != null) {
-            val spot = geometry.footprintRect(moving.item, moving.x, moving.y)
+        // Las alfombras van al ras del piso: abajo de las sombras y de todo lo demás.
+        for (item in shown) if (item.kind.layer == FurnitureLayer.Rug) drawFurniture(geometry, item, art, shown)
+        for (item in shown) if (item.kind.layer == FurnitureLayer.Floor && item.on == null) drawShadow(geometry.footprintRect(item), item.kind.spriteScale)
+        if (moving != null && moving.placed.on == null) {
+            val spot = geometry.footprintRect(moving.placed)
             drawRect(if (moving.fits) HouseColors.fits else HouseColors.blocked, spot.topLeft, spot.size)
         }
         for (r in residents.residents) drawResidentShadow(geometry, r)
@@ -174,20 +189,21 @@ fun RoomCanvas(
             }
         }
         for (item in shown) {
-            if (!item.kind.onWall) drawPeopleUpTo(item.y + HouseRules.footprint(item).depth - 0.01f)
-            if (item.id == selectedId && moving == null) {
+            if (item.kind.layer == FurnitureLayer.Rug) continue
+            if (item.kind.layer == FurnitureLayer.Floor && item.on == null) drawPeopleUpTo(item.y + HouseRules.footprint(item).depth - 0.01f)
+            if (item.id == selectedId && moving == null && item.on == null) {
                 val spot = geometry.footprintRect(item)
                 drawRect(HouseColors.fits, spot.topLeft, spot.size)
             }
-            drawFurniture(geometry, item, art)
+            drawFurniture(geometry, item, art, shown)
         }
         drawPeopleUpTo(Float.MAX_VALUE)
         val selected = shown.find { it.id == selectedId }
         if (selected != null) {
             drawRoundRect(
                 HouseColors.selection,
-                spriteBounds(geometry, selected, art).topLeft,
-                spriteBounds(geometry, selected, art).size,
+                spriteBounds(geometry, selected, art, shown).topLeft,
+                spriteBounds(geometry, selected, art, shown).size,
                 CornerRadius(geometry.cell * 0.1f),
                 style = Stroke(geometry.cell * 0.04f),
             )
@@ -224,22 +240,54 @@ private fun DrawScope.drawScrollBar(geometry: RoomGeometry) {
 private const val EDGE_FRACTION = 0.08f
 private const val EDGE_SPEED = 0.12f
 
-/** El mueble de más adelante que está bajo el dedo. */
-private fun hit(geometry: RoomGeometry, items: List<PlacedFurniture>, art: HouseArt, point: Offset): PlacedFurniture? =
-    items.lastOrNull { spriteBounds(geometry, it, art).contains(point) || geometry.footprintRect(it).contains(point) }
+/** El mueble de más adelante que está bajo el dedo, entre los que cumplen [accept]. */
+private fun hit(
+    geometry: RoomGeometry,
+    items: List<PlacedFurniture>,
+    art: HouseArt,
+    point: Offset,
+    accept: (PlacedFurniture) -> Boolean = { true },
+): PlacedFurniture? = items.lastOrNull {
+    accept(it) && (spriteBounds(geometry, it, art, items).contains(point) || (it.on == null && geometry.footprintRect(it).contains(point)))
+}
+
+/** [item] apoyado en el lugar libre más cercano del mueble que está bajo el dedo, si ahí se pueden apoyar cosas. */
+private fun restingPlace(
+    geometry: RoomGeometry,
+    item: PlacedFurniture,
+    items: List<PlacedFurniture>,
+    art: HouseArt,
+    point: Offset,
+): PlacedFurniture? {
+    if (!item.kind.small) return null
+    val support = hit(geometry, items, art, point) { it.id != item.id && it.kind.spots > 0 } ?: return null
+    val bounds = spriteBounds(geometry, support, art, items)
+    val spot = HouseRules.freeSpots(items, support, ignoreId = item.id).minByOrNull {
+        val at = support.kind.spotAt(it, support.facing)
+        (Offset(bounds.left + bounds.width * at.x, bounds.top + bounds.height * at.y) - point).getDistanceSquared()
+    } ?: return null
+    return item.copy(x = support.x, y = support.y, on = support.id, spot = spot)
+}
 
 /** La celda donde queda el mueble arrastrado, sin salirse del ambiente. */
 private fun snap(geometry: RoomGeometry, drag: Drag, point: Offset): Pair<Int, Int> {
-    val (cx, cy) = geometry.cellAt(point)
+    val kind = drag.item.kind
+    val (cx, cy) = if (kind.onWall) geometry.wallCellAt(point) else geometry.cellAt(point)
     val f = HouseRules.footprint(drag.item)
     val room = geometry.roomSize
     val x = (cx - drag.grabX).coerceIn(0, room.columns - f.width)
-    val y = RoomGeometry.rowFor(drag.item.kind, (cy - drag.grabY).coerceIn(0, room.rows - f.depth))
+    val lastRow = (if (kind.onWall) HouseRules.WALL_ROWS else room.rows) - f.depth
+    val y = if (kind.hangs) lastRow else (cy - drag.grabY).coerceIn(0, lastRow)
     return x to y
 }
 
-private fun spriteBounds(geometry: RoomGeometry, item: PlacedFurniture, art: HouseArt): Rect {
+private fun spriteBounds(geometry: RoomGeometry, item: PlacedFurniture, art: HouseArt, items: List<PlacedFurniture>): Rect {
     val image = art.furniture(item.kind, item.facing)
+    val support = item.on?.let { id -> items.find { it.id == id } }
+    if (support != null && image != null) {
+        val own = geometry.spriteRect(item.copy(x = 0, y = 0), image.width, image.height, art.frontWidth(item.kind))
+        return geometry.restingRect(own, spriteBounds(geometry, support, art, items), support.kind, support.facing, item.spot)
+    }
     return if (image != null) {
         geometry.spriteRect(item, image.width, image.height, art.frontWidth(item.kind))
     } else {
@@ -248,9 +296,9 @@ private fun spriteBounds(geometry: RoomGeometry, item: PlacedFurniture, art: Hou
     }
 }
 
-private fun DrawScope.drawFurniture(geometry: RoomGeometry, item: PlacedFurniture, art: HouseArt) {
+private fun DrawScope.drawFurniture(geometry: RoomGeometry, item: PlacedFurniture, art: HouseArt, items: List<PlacedFurniture>) {
     val image = art.furniture(item.kind, item.facing)
-    val rect = spriteBounds(geometry, item, art)
+    val rect = spriteBounds(geometry, item, art, items)
     if (image == null) {
         drawRoundRect(HouseColors.frameShade, rect.topLeft, rect.size, CornerRadius(geometry.cell * 0.1f))
         return
@@ -260,9 +308,9 @@ private fun DrawScope.drawFurniture(geometry: RoomGeometry, item: PlacedFurnitur
     drawImage(image, dstOffset = IntOffset(l, t), dstSize = IntSize(rect.right.roundToInt() - l, rect.bottom.roundToInt() - t))
 }
 
-/** Sombra suave en el piso, igual para todos los muebles (en las hojas se sacó la dibujada). */
-private fun DrawScope.drawShadow(spot: Rect) {
-    val inset = spot.width * 0.06f
+/** Sombra suave en el piso, del ancho del dibujo ([scale] de sus celdas; en las hojas se sacó la dibujada). */
+private fun DrawScope.drawShadow(spot: Rect, scale: Float) {
+    val inset = spot.width * (1 - 0.88f * scale.coerceAtMost(1f)) / 2
     drawOval(
         HouseColors.shadow,
         Offset(spot.left + inset, spot.bottom - spot.height * 0.55f),

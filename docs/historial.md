@@ -2,6 +2,11 @@
 
 Lo que se hizo en cada sesión, de la más nueva a la más vieja. El detalle técnico y las reglas vigentes están en `estado-y-decisiones.md`.
 
+## 16/12/2026 — Siete easter eggs nuevos
+
+- 123 pato, Cuando alguien me amaba, Juan Carlos, La calabaza, Perry, Nonono el coco no y ¿Tú sabes cómo salir de aquí? Detalle en `estado-y-decisiones.md` ("Easter eggs de diciembre").
+- Casa: "Guardar todo" y mesadas más bajas.
+
 ## 15/12/2026 (segunda parte) — Respuestas de la persona a cargo
 
 - **Casa:** ventanita con la pared y el piso del ambiente, entrada y bucle, para 25 muebles. Con un habitante elegido lo usa; sin nadie, opciones. Tamaño de cada ambiente a elección. Ducha con vidrios transparentes.

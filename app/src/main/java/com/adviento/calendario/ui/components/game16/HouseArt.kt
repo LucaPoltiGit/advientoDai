@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.adviento.calendario.model.house.Facing
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.house.RoomId
 import java.io.FileNotFoundException
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +45,7 @@ private fun FurnitureView.asset() = "house/furniture/${kind.key}_${facing.name.l
 class HouseArt internal constructor(
     private val furniture: Map<FurnitureView, ImageBitmap?>,
     private val floors: Map<FloorStyle, ImageBitmap?>,
+    private val walls: Map<RoomId, ImageBitmap?>,
     private val frontWidths: Map<FurnitureKind, Int>,
     /** El arbolito decorado: no es un archivo, lo dibuja la app. */
     private val tree: ImageBitmap? = null,
@@ -60,6 +62,9 @@ class HouseArt internal constructor(
 
     /** Textura de una celda de piso (`house/floors/<key>.webp`), si ya se subió. */
     fun floor(style: FloorStyle): ImageBitmap? = floors[style]
+
+    /** Patrón de la pared de un ambiente (`house/walls/<key>.webp`), si ya se subió. */
+    fun wall(room: RoomId): ImageBitmap? = walls[room]
 }
 
 /** [tree]: el arbolito decorado (`rememberDecoratedTree`), para el mueble que lo muestra. */
@@ -68,6 +73,7 @@ fun rememberHouseArt(views: Set<FurnitureView>, tree: ImageBitmap? = null): Hous
     val context = LocalContext.current.applicationContext
     val furniture = remember { mutableStateMapOf<FurnitureView, ImageBitmap?>() }
     val floors = remember { mutableStateMapOf<FloorStyle, ImageBitmap?>() }
+    val walls = remember { mutableStateMapOf<RoomId, ImageBitmap?>() }
     val frontWidths = remember { mutableStateMapOf<FurnitureKind, Int>() }
     LaunchedEffect(Unit) { frontWidths.putAll(loadFrontWidths(context)) }
     LaunchedEffect(views) {
@@ -77,8 +83,9 @@ fun rememberHouseArt(views: Set<FurnitureView>, tree: ImageBitmap? = null): Hous
     }
     LaunchedEffect(Unit) {
         for (style in FloorStyle.entries) floors[style] = loadImage(context, "house/floors/${style.key}.webp")
+        for (room in RoomId.entries) if (!room.outdoor) walls[room] = loadImage(context, "house/walls/${room.key}.webp")
     }
-    return HouseArt(furniture, floors, frontWidths, tree)
+    return HouseArt(furniture, floors, walls, frontWidths, tree)
 }
 
 private suspend fun loadFrontWidths(context: Context): Map<FurnitureKind, Int> = withContext(Dispatchers.IO) {

@@ -1,6 +1,7 @@
 package com.adviento.calendario.domain.house
 
 import com.adviento.calendario.model.house.Facing
+import com.adviento.calendario.model.house.FurnitureLayer
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
@@ -21,7 +22,7 @@ object HouseWalking {
     /** Las celdas ocupadas por muebles del piso en [room]. */
     fun blocked(state: HouseState, room: RoomId): Set<Cell> = buildSet {
         for (item in state.placements) {
-            if (item.room != room || item.kind.onWall) continue
+            if (item.room != room || item.kind.layer != FurnitureLayer.Floor || item.on != null) continue
             val f = HouseRules.footprint(item)
             for (dx in 0 until f.width) for (dy in 0 until f.depth) add(Cell(item.x + dx, item.y + dy))
         }

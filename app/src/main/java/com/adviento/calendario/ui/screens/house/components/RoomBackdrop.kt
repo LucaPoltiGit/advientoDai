@@ -5,13 +5,18 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.adviento.calendario.model.house.RoomId
 import com.adviento.calendario.ui.theme.HouseColors
+import kotlin.math.roundToInt
 
 /** El corte de la casita: marco crema, losa abajo y la pared del fondo de cada ambiente. */
-fun DrawScope.drawRoomBackdrop(geometry: RoomGeometry) {
+fun DrawScope.drawRoomBackdrop(geometry: RoomGeometry, wallTexture: ImageBitmap?) {
     val g = geometry
     val outer = Offset(g.left - g.frame, g.wallTop - g.frame)
     val outerSize = Size(g.right - g.left + g.frame * 2, g.floorBottom - g.wallTop + g.frame * 2)
@@ -20,12 +25,18 @@ fun DrawScope.drawRoomBackdrop(geometry: RoomGeometry) {
         drawRoundRect(HouseColors.frame, outer, outerSize, CornerRadius(g.frame * 0.4f))
     }
     drawRect(HouseColors.slab, Offset(g.left - g.frame, g.floorBottom), Size(outerSize.width, g.frame * 0.6f))
-    clipRect(g.left, g.wallTop, g.right, g.floorTop) { drawWall(g.room, g.wall, g.cell) }
+    clipRect(g.left, g.wallTop, g.right, g.floorTop) { drawWall(g.room, g.wall, g.cell, wallTexture) }
 }
 
-/** La pared del fondo de [room] llenando [wall]; [cell] es lo que mide una celda, para los dibujos. */
-fun DrawScope.drawWall(room: RoomId, wall: Rect, cell: Float) {
-    when (room) {
+/** Lado de una repetición del patrón de pared, en celdas: entran dos a lo alto. */
+private const val WALL_TILE_CELLS = 1.35f
+
+/**
+ * La pared del fondo de [room] llenando [wall]; [cell] es lo que mide una celda, para los dibujos. Con
+ * [texture] se repite ese patrón en vez del dibujado (el patio no: ahí se ve el cielo).
+ */
+fun DrawScope.drawWall(room: RoomId, wall: Rect, cell: Float, texture: ImageBitmap?) {
+    if (texture != null && !room.outdoor) drawWallPattern(wall, cell, texture) else when (room) {
         RoomId.Bedroom -> {
             drawRect(HouseColors.bedroomWall, wall.topLeft, wall.size)
             var x = wall.left + cell * 0.25f
@@ -78,6 +89,20 @@ fun DrawScope.drawWall(room: RoomId, wall: Rect, cell: Float) {
     val board = cell * 0.16f
     drawRect(HouseColors.baseboard, Offset(wall.left, wall.bottom - board), Size(wall.width, board))
     drawRect(HouseColors.baseboardShade, Offset(wall.left, wall.bottom - board * 0.25f), Size(wall.width, board * 0.25f))
+}
+
+/** El patrón repetido desde el zócalo hacia arriba, en píxeles enteros para que no queden rayitas. */
+private fun DrawScope.drawWallPattern(wall: Rect, cell: Float, texture: ImageBitmap) {
+    val side = (cell * WALL_TILE_CELLS).roundToInt().coerceAtLeast(1)
+    var y = wall.bottom.roundToInt() - side
+    while (y + side > wall.top) {
+        var x = wall.left.roundToInt()
+        while (x < wall.right) {
+            drawImage(texture, dstOffset = IntOffset(x, y), dstSize = IntSize(side, side), filterQuality = FilterQuality.Medium)
+            x += side
+        }
+        y -= side
+    }
 }
 
 /** Cerca de tablitas al fondo del patio. */

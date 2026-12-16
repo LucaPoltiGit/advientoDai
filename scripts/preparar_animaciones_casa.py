@@ -61,13 +61,13 @@ SHEETS = {
     'avocado_tree': ('Arbol_palta.jpg', run(0, 3), [4, 5, 6, 7, 8, 9, 10, 11, 13], 4, 3.5),
     'pool': ('Pileta.jpg', run(0, 7), run(8, 15), 4, 3),
     'lounger': ('Reposera.jpg', run(0, 3), [4, 5, 6, 7, 8, 10, 11, 12, 13, 14], 4, 3),
+    'sink': ('lavamanos.jpg', run(0, 3), run(4, 9), 4, 4),
     'counter': ('Mesada.jpg', run(0, 12), [13, 14, 15, 14], 4, 2),
 }
-PENDING = {'sink': 'Lavamanos.jpg'}
 
 # Muebles (o gatos) blancos: ahí el fondo se busca con más cuidado, porque si no se come el dibujo.
 PALE = {'cat_tower', 'shower', 'toilet', 'washer', 'wardrobe', 'cat_bowls_pistacho', 'cat_bowls_almendra',
-        'cat_bed_almendra', 'pool', 'vanity', 'sofa', 'counter', 'nightstand', 'bed', 'mirror', 'avocado_tree'}
+        'cat_bed_almendra', 'pool', 'vanity', 'sofa', 'counter', 'nightstand', 'bed', 'mirror', 'avocado_tree', 'sink'}
 # Huecos blancos encerrados (entre patas, barrotes o brazos) que se abren: área mínima y máxima, en px de
 # la hoja. En los muebles blancos, ninguno salvo los de acá.
 HOLES_DEFAULT = (22, 100_000)
@@ -225,7 +225,7 @@ def main():
         pool.starmap(build, jobs, chunksize=1)
     with open(os.path.join(OUT, 'animations.json'), 'w', encoding='utf-8') as f:
         json.dump({'animations': entries}, f, indent=1)
-    print(len(entries), 'listas. Faltan:', ', '.join(PENDING.values()))
+    print(len(entries), 'listas')
 
 
 if __name__ == '__main__':

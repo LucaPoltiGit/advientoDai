@@ -3,6 +3,7 @@ package com.adviento.calendario.domain.house
 import com.adviento.calendario.model.house.Facing
 import com.adviento.calendario.model.house.FloorStyle
 import com.adviento.calendario.model.house.FurnitureKind
+import com.adviento.calendario.model.house.FurnitureSource
 import com.adviento.calendario.model.house.HouseState
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
@@ -17,15 +18,15 @@ import org.junit.Test
 class HouseRulesTest {
 
     private fun house(vararg items: PlacedFurniture) =
-        HouseState(placements = items.toList(), nextId = (items.maxOfOrNull { it.id } ?: 0) + 1)
+        HouseState(placements = items.toList(), nextId = (items.maxOfOrNull { it.id } ?: 0) + 1, furnished = true)
 
     private fun item(id: Long, kind: FurnitureKind, x: Int, y: Int, facing: Facing = Facing.Front, room: RoomId = RoomId.Bedroom) =
         PlacedFurniture(id, kind, room, x, y, facing)
 
     @Test
     fun `de costado ocupa las celdas al revés`() {
-        assertEquals(Footprint(1, 2), HouseRules.footprint(FurnitureKind.Toilet, Facing.Front))
-        assertEquals(Footprint(2, 1), HouseRules.footprint(FurnitureKind.Toilet, Facing.Left))
+        assertEquals(Footprint(1, 2), HouseRules.footprint(FurnitureKind.Lounger, Facing.Front))
+        assertEquals(Footprint(2, 1), HouseRules.footprint(FurnitureKind.Lounger, Facing.Left))
     }
 
     @Test
@@ -49,7 +50,7 @@ class HouseRulesTest {
     fun `la tele va en la pared, arriba de un mueble, pero no arriba de otra cosa de la pared`() {
         val state = house(item(1, FurnitureKind.Bookcase, 0, 0))
         assertTrue(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Tv, 0, 0, Facing.Front))
-        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Tv, 0, 1, Facing.Front))
+        assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Tv, 0, 4, Facing.Front))
         assertFalse(HouseRules.fits(state, RoomId.Bedroom, FurnitureKind.Tv, 0, 0, Facing.Left))
     }
 
@@ -94,11 +95,68 @@ class HouseRulesTest {
 
     @Test
     fun `girar contra la pared de la derecha lo corre para que entre`() {
-        // Inodoro de frente en la última columna: de costado ocupa 2 de ancho y se corre una a la izquierda.
-        val state = house(item(1, FurnitureKind.Toilet, RoomId.Bedroom.defaultSize.columns - 1, 0))
+        // Reposera de frente en la última columna: de costado ocupa 2 de ancho y se corre una a la izquierda.
+        val state = house(item(1, FurnitureKind.Lounger, RoomId.Bedroom.defaultSize.columns - 1, 0))
         val turned = checkNotNull(HouseRules.rotate(state, 1)).placements.single()
         assertEquals(Facing.Left, turned.facing)
         assertEquals(RoomId.Bedroom.defaultSize.columns - 2, turned.x)
+    }
+
+    @Test
+    fun `una casa guardada se acomoda si un mueble ahora ocupa más lugar`() {
+        val last = RoomId.Bedroom.defaultSize.columns - 1
+        // La mesada (2 de ancho) contra la pared derecha se corre una celda; lo que entra no se toca.
+        val edge = house(item(1, FurnitureKind.Bed, 0, 0), item(2, FurnitureKind.Counter, last, 3))
+        val settled = HouseRules.settle(edge)
+        assertEquals(listOf(0, last - 1), settled.placements.map { it.x })
+        assertEquals(settled, HouseRules.settle(settled))
+        // Sin lugar a los costados, uno vuelve a la caja.
+        val blocked = house(
+            item(1, FurnitureKind.Counter, 1, 0),
+            item(2, FurnitureKind.Nightstand, 0, 0),
+            item(3, FurnitureKind.Sink, 2, 0),
+            item(4, FurnitureKind.Stove, 3, 0),
+        )
+        assertEquals(listOf(2L, 3L, 4L), HouseRules.settle(blocked).placements.map { it.id })
+    }
+
+    @Test
+    fun `lo apoyado va con su mueble y vuelve a la caja con el`() {
+        val state = house(
+            item(1, FurnitureKind.PlainCounter, 0, 0),
+            item(2, FurnitureKind.Plates, 5, 0),
+            item(3, FurnitureKind.Thermos, 6, 0),
+            item(4, FurnitureKind.Basket, 7, 0),
+        )
+        val one = checkNotNull(HouseRules.putOn(state, 2, 1, 1))
+        assertNull("lugar ocupado", HouseRules.putOn(one, 3, 1, 1))
+        assertNull("no es chico", HouseRules.putOn(one, 4, 1, 0))
+        val both = checkNotNull(HouseRules.putOn(one, 3, 1, 2))
+        // Ya no ocupa el piso y el orden de dibujo lo deja después de la mesada.
+        assertTrue(HouseRules.fits(both, RoomId.Bedroom, FurnitureKind.Fridge, 5, 0, Facing.Front))
+        assertEquals(listOf(1L, 2L, 3L, 4L), HouseRules.drawOrder(both.placements).map { it.id })
+        assertEquals(both, HouseRules.settle(both))
+        assertNull(checkNotNull(HouseRules.move(both, 2, 5, 1)).placements.single { it.id == 2L }.on)
+        assertEquals(listOf(4L), HouseRules.store(both, 1).placements.map { it.id })
+    }
+
+    @Test
+    fun `se ponen tantos iguales como se tienen y la caja descuenta los puestos`() {
+        var state = house()
+        repeat(FurnitureKind.Shelf.copies) { state = checkNotNull(HouseRules.placeAnywhere(state, RoomId.Living, FurnitureKind.Shelf)) }
+        assertNull(HouseRules.placeAnywhere(state, RoomId.Living, FurnitureKind.Shelf))
+        val owned = mapOf(FurnitureKind.Shelf to 5, FurnitureKind.PlainCounter to 6)
+        assertEquals(listOf(BoxItem(FurnitureKind.PlainCounter, 6)), HouseRules.inBox(owned, state))
+    }
+
+    @Test
+    fun `la casa empieza con todos los muebles viejos y no los vuelve a poner`() {
+        val start = HouseRules.settle(HouseState())
+        val old = FurnitureKind.entries.filter { it.source == FurnitureSource.Old }
+        assertEquals(old.toSet(), start.placements.map { it.kind }.toSet())
+        assertEquals(old.size, start.placements.map { it.id }.toSet().size)
+        val stored = HouseRules.store(start, start.placements.first().id)
+        assertEquals(stored, HouseRules.settle(stored))
     }
 
     @Test
@@ -109,11 +167,18 @@ class HouseRulesTest {
     }
 
     @Test
+    fun `guardar todo vacia solo ese ambiente`() {
+        val bed = item(1, FurnitureKind.Bed, 0, 0)
+        val kept = item(2, FurnitureKind.Fridge, 0, 0).copy(room = RoomId.Living)
+        assertEquals(listOf(kept), HouseRules.storeAll(house(bed, kept), RoomId.Bedroom).placements)
+    }
+
+    @Test
     fun `guardar lo devuelve a la caja`() {
         val state = house(item(1, FurnitureKind.Bed, 0, 0))
         val owned = listOf(FurnitureKind.Bed, FurnitureKind.Nightstand)
-        assertEquals(listOf(FurnitureKind.Nightstand), HouseRules.inBox(owned, state))
-        assertEquals(owned, HouseRules.inBox(owned, HouseRules.store(state, 1)))
+        assertEquals(listOf(FurnitureKind.Nightstand), HouseRules.inBox(owned.associateWith { 1 }, state).map { it.kind })
+        assertEquals(owned, HouseRules.inBox(owned.associateWith { 1 }, HouseRules.store(state, 1)).map { it.kind })
     }
 
     @Test

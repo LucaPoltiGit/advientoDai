@@ -4,6 +4,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import com.adviento.calendario.domain.house.HouseRules
+import com.adviento.calendario.model.house.Facing
 import com.adviento.calendario.model.house.FurnitureKind
 import com.adviento.calendario.model.house.PlacedFurniture
 import com.adviento.calendario.model.house.RoomId
@@ -43,6 +44,7 @@ class RoomGeometry(val size: Size, val room: RoomId, val roomSize: RoomSize, scr
         size.height / (WALL_CELLS + max(roomSize.rows, REFERENCE_ROWS) * DEPTH + FRAME_CELLS * 2),
     )
     val rowHeight = cell * DEPTH
+    private val wallRow = cell * WALL_CELLS / HouseRules.WALL_ROWS
     private val contentWidth = (roomSize.columns + FRAME_CELLS * 2) * cell
     val maxScroll: Float = max(0f, contentWidth - size.width)
     val scroll: Float = scroll.coerceIn(0f, maxScroll)
@@ -61,8 +63,7 @@ class RoomGeometry(val size: Size, val room: RoomId, val roomSize: RoomSize, scr
     fun footprintRect(item: PlacedFurniture, x: Int = item.x, y: Int = item.y): Rect {
         val f = HouseRules.footprint(item)
         if (item.kind.onWall) {
-            val bottom = floorTop - cell * 0.75f
-            return Rect(left + x * cell, bottom - cell * 0.25f, left + (x + f.width) * cell, bottom)
+            return Rect(left + x * cell, floorTop - (y + f.depth) * wallRow, left + (x + f.width) * cell, floorTop - y * wallRow)
         }
         return Rect(left + x * cell, floorTop + y * rowHeight, left + (x + f.width) * cell, floorTop + (y + f.depth) * rowHeight)
     }
@@ -74,15 +75,28 @@ class RoomGeometry(val size: Size, val room: RoomId, val roomSize: RoomSize, scr
      */
     fun spriteRect(item: PlacedFurniture, imageWidth: Int, imageHeight: Int, frontWidth: Int?, x: Int = item.x, y: Int = item.y): Rect {
         val spot = footprintRect(item, x, y)
-        val scale = item.kind.spriteScale * FILL * if (frontWidth != null) {
+        if (item.kind.isCarpetPiece) return spot
+        val scale = item.kind.spriteScale * (if (item.kind.fillsCells) 1f else FILL) * if (frontWidth != null) {
             item.kind.width * cell / frontWidth
         } else {
             spot.width / imageWidth
         }
         val width = imageWidth * scale
         val height = imageHeight * scale
-        val bottom = if (item.kind.onWall) spot.bottom else spot.bottom - rowHeight * 0.12f
+        val bottom = when {
+            item.kind.hangs -> spot.top + height
+            item.kind.onWall || item.kind.fillsCells -> spot.bottom
+            else -> spot.bottom - rowHeight * 0.12f
+        }
         return Rect(spot.center.x - width / 2, bottom - height, spot.center.x + width / 2, bottom)
+    }
+
+    /** El dibujo [sprite] de una cosa chica, llevado al lugar [spot] de su mueble, que se ve en [support]. */
+    fun restingRect(sprite: Rect, support: Rect, kind: FurnitureKind, facing: Facing, spot: Int): Rect {
+        val at = kind.spotAt(spot, facing)
+        val x = support.left + support.width * at.x
+        val bottom = support.top + support.height * at.y
+        return Rect(x - sprite.width / 2, bottom - sprite.height, x + sprite.width / 2, bottom)
     }
 
     /** Qué parte del ambiente se ve, de 0 a 1 (para la barrita de abajo). */
@@ -98,12 +112,7 @@ class RoomGeometry(val size: Size, val room: RoomId, val roomSize: RoomSize, scr
     fun cellAt(point: Offset): Pair<Int, Int> =
         floor((point.x - left) / cell).toInt() to floor((point.y - floorTop) / rowHeight).toInt()
 
-    companion object {
-        /** Lo que tiene que verse más grande que su lugar en el piso (la copa del palto sobresale). */
-        private val FurnitureKind.spriteScale: Float
-            get() = if (this == FurnitureKind.AvocadoTree) 1.7f else 1f
-
-        /** Para cosas que no ocupan el piso, como la tele, la fila siempre es 0. */
-        fun rowFor(kind: FurnitureKind, row: Int) = if (kind.onWall) 0 else row
-    }
+    /** La columna y la fila de la pared (contada desde el piso) bajo [point]. */
+    fun wallCellAt(point: Offset): Pair<Int, Int> =
+        floor((point.x - left) / cell).toInt() to floor((floorTop - point.y) / wallRow).toInt()
 }

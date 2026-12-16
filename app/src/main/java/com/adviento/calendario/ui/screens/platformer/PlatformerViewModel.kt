@@ -17,6 +17,8 @@ import com.adviento.calendario.domain.platformer.levels.PlatformerLevels
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import com.adviento.calendario.model.house.FurnitureKind
 
 private const val TAG = "PlatformerViewModel"
 
@@ -59,6 +61,7 @@ class PlatformerViewModel(
         val day = (_uiState.value as? PlatformerUiState.Playing)?.day ?: PlatformerLevels.FIRST_DAY
         world = null
         input = PlatformerInput()
+        sounds.loop(null)
         _uiState.value = PlatformerUiState.Picking(day, chooseLevel)
     }
 
@@ -69,8 +72,9 @@ class PlatformerViewModel(
         current.update(seconds, input)
         val next = current.snapshot()
         PlatformerSoundCues.between(playing.snapshot, next).forEach(sounds::play)
+        sounds.loop(PlatformerSoundCues.steps(next, playing.level.scene))
         if (playing.snapshot.wonTime == null && next.wonTime != null) saveWin(playing.day, next)
-        _uiState.value = playing.copy(snapshot = next)
+        _uiState.update { if (it is PlatformerUiState.Playing) it.copy(snapshot = next) else it }
     }
 
     fun onLeft(pressed: Boolean) { input = input.copy(left = pressed) }
@@ -84,7 +88,16 @@ class PlatformerViewModel(
         val coins = snapshot.coins.withIndex().filter { it.value.collectedAt != null }.mapTo(HashSet()) { it.index }
         viewModelScope.launch {
             try {
-                repository.update { GameRules.recordWin(it, day, coins) }
+                var decor = emptyList<FurnitureKind>()
+                repository.update { before ->
+                    GameRules.recordWin(before, day, coins).also { after ->
+                        decor = if (before.level(day).decor.isEmpty()) after.level(day).decor else emptyList()
+                    }
+                }
+                _uiState.update { state ->
+                    val sameWin = state is PlatformerUiState.Playing && state.day == day && state.snapshot.wonTime != null
+                    if (sameWin) (state as PlatformerUiState.Playing).copy(decorWon = decor) else state
+                }
             } catch (e: IOException) {
                 Log.w(TAG, "No se pudo guardar el nivel $day", e)
             }

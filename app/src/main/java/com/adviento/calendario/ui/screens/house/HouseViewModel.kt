@@ -36,12 +36,12 @@ private const val DEFAULT_COLUMN = 4
 private const val MAX_FRAME_SECONDS = 0.1f
 
 /**
- * Decorar la casa con los muebles de [owned]: los ganados en la máquina de monedas (o todos, desde el
- * Tester).
+ * Decorar la casa con lo que hay en [owned] (cuántos de cada uno): lo viejo, lo de la máquina de monedas y lo de
+ * los niveles (o todo, desde el Tester).
  */
 class HouseViewModel(
     private val repository: HouseRepository,
-    private val owned: Flow<Collection<FurnitureKind>> = flowOf(FurnitureKind.entries),
+    private val owned: Flow<Map<FurnitureKind, Int>> = flowOf(FurnitureKind.entries.associateWith { it.copies }),
     private val sounds: GameSounds = GameSounds.Silent,
 ) : ViewModel() {
 
@@ -108,11 +108,15 @@ class HouseViewModel(
         animated = kinds
     }
 
-    fun onUseClosed() = local.update { it.copy(using = null) }
+    fun onUseClosed() {
+        sounds.loop(null)
+        local.update { it.copy(using = null) }
+    }
 
     private fun openUse(kind: FurnitureKind, resident: Resident) {
         if (kind !in animated) return
-        sounds.play(HouseSoundCues.use(resident, kind))
+        val sound = HouseSoundCues.use(resident, kind)
+        if (sound in HouseSoundCues.repeating) sounds.loop(sound) else sounds.play(sound)
         local.update { it.copy(using = FurnitureInUse(kind, resident)) }
     }
 
@@ -166,9 +170,22 @@ class HouseViewModel(
 
     fun onMove(id: Long, x: Int, y: Int) = edit(null, { HouseRules.move(it, id, x, y) }) { sounds.play(GameSound.FurniturePlace) }
 
+    /** Apoya la cosa chica [id] en el lugar [spot] del mueble [supportId]. */
+    fun onPutOn(id: Long, supportId: Long, spot: Int) =
+        edit(null, { HouseRules.putOn(it, id, supportId, spot) }) { sounds.play(GameSound.FurniturePlace) }
+
     fun onRotate() {
         val id = local.value.selectedId ?: return
         edit(R.string.house_cannot_rotate, { HouseRules.rotate(it, id) }) { sounds.play(GameSound.FurnitureRotate) }
+    }
+
+    /** Vacía el ambiente que se ve: todo vuelve a la caja. */
+    fun onStoreAll() {
+        val room = uiState.value.room
+        edit(null, { HouseRules.storeAll(it, room) }) {
+            sounds.play(GameSound.FurnitureStore)
+            local.update { it.copy(selectedId = null) }
+        }
     }
 
     fun onStore() {
